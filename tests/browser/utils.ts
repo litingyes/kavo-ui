@@ -31,11 +31,11 @@ export async function pageOverflow(page: Page): Promise<number> {
 }
 
 /**
- * WebKit headless only moves focus to buttons with Safari's Option+Tab
- * (Full Keyboard Access). Desktop Chromium/Firefox use plain Tab.
+ * macOS WebKit only moves focus to buttons with Safari's Option+Tab
+ * (Full Keyboard Access). WebKitGTK, Chromium and Firefox use plain Tab.
  */
 export async function pressTab(page: Page, browserName: string, shift = false): Promise<void> {
-  if (browserName === 'webkit') {
+  if (browserName === 'webkit' && process.platform === 'darwin') {
     await page.keyboard.press(shift ? 'Alt+Shift+Tab' : 'Alt+Tab');
     return;
   }
