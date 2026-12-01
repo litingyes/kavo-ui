@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import type { KnowledgeBundle } from '@kavo/knowledge';
+
+export interface LoadedKnowledge {
+  bundle: KnowledgeBundle;
+  knowledgePath: string;
+  repositoryRoot: string;
+}
+
+const require = createRequire(import.meta.url);
+
+export function loadKnowledge(): LoadedKnowledge {
+  const knowledgePath = require.resolve('@kavo/knowledge/knowledge.json');
+  const bundle = JSON.parse(readFileSync(knowledgePath, 'utf8')) as KnowledgeBundle;
+  return {
+    bundle,
+    knowledgePath,
+    repositoryRoot: resolve(dirname(knowledgePath), '../../..'),
+  };
+}
