@@ -1,5 +1,5 @@
-import type { DataAttributes } from '@kavo/core';
-import { useStableId } from '@kavo/core';
+import type { DataAttributes } from '@kavo-ui/core';
+import { useStableId } from '@kavo-ui/core';
 import * as React from 'react';
 import { FieldContext, type FieldContextValue } from './context';
 

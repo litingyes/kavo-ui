@@ -3,7 +3,7 @@ import {
   searchEntries,
   type KnowledgeEntry,
   type RenderSection,
-} from '@kavo/knowledge';
+} from '@kavo-ui/knowledge';
 import { defineCommand } from 'citty';
 import pc from 'picocolors';
 import { loadKnowledge } from '../knowledge';

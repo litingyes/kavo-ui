@@ -1,4 +1,4 @@
-import { hasErrors, validateBundle } from '@kavo/knowledge';
+import { hasErrors, validateBundle } from '@kavo-ui/knowledge';
 import { defineCommand } from 'citty';
 import pc from 'picocolors';
 import { printIssue } from '../format';

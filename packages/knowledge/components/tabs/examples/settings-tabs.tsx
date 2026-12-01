@@ -1,4 +1,4 @@
-import { Button, Tabs } from '@kavo/ui';
+import { Button, Tabs } from '@kavo-ui/react';
 
 export function SettingsTabs(): React.ReactElement {
   return (

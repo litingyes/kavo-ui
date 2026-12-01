@@ -10,7 +10,7 @@ function buildBundle(): KnowledgeBundle {
   const { components, patterns } = loadKnowledgeSources();
   return {
     schemaVersion: '0.1.0',
-    generator: '@kavo/knowledge',
+    generator: '@kavo-ui/knowledge',
     components: components.map((entry) => Object.assign({}, entry, { api: [] })),
     patterns,
   };

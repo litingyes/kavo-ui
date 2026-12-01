@@ -1,7 +1,7 @@
 import {
   Button as PrimitiveButton,
   type ButtonProps as PrimitiveButtonProps,
-} from '@kavo/primitives';
+} from '@kavo-ui/primitives';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 

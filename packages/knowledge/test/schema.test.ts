@@ -24,9 +24,9 @@ const componentFixture = {
     useWhen: ['Submitting a form'],
   },
   implementation: {
-    package: '@kavo/ui',
+    package: '@kavo-ui/react',
     export: 'Button',
-    source: 'packages/ui/src/components/button/button.tsx',
+    source: 'packages/react/src/components/button/button.tsx',
   },
   anatomy: [{ name: 'Root', required: true, description: 'The native button.' }],
   behavior: [

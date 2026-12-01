@@ -1,5 +1,5 @@
 {
-  "name": "@kavo/knowledge",
+  "name": "@kavo-ui/knowledge",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -26,9 +26,9 @@
   },
   "devDependencies": {
     "@storybook/addon-docs": "^10.6.9",
-    "@kavo/core": "workspace:*",
-    "@kavo/primitives": "workspace:*",
-    "@kavo/ui": "workspace:*",
+    "@kavo-ui/core": "workspace:*",
+    "@kavo-ui/primitives": "workspace:*",
+    "@kavo-ui/react": "workspace:*",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

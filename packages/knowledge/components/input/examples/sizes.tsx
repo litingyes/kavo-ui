@@ -1,4 +1,4 @@
-import { Field, Input } from '@kavo/ui';
+import { Field, Input } from '@kavo-ui/react';
 
 export function InputSizes(): React.ReactElement {
   return (

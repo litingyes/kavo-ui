@@ -21,10 +21,10 @@ Positioning:
 
 ## Surfaces
 
-1. **Runtime** — `@kavo/primitives` and `@kavo/ui`: unstyled behavior plus the Ink & Cobalt visual
+1. **Runtime** — `@kavo-ui/primitives` and `@kavo-ui/react`: unstyled behavior plus the Ink & Cobalt visual
    system.
-2. **Knowledge** — `@kavo/knowledge`: manifests, guides, generated API data, patterns and evidence.
-3. **Agent interface** — `@kavo/cli`, `skills/kavo-ui/SKILL.md`, `AGENTS.md`; MCP and a registry are
+2. **Knowledge** — `@kavo-ui/knowledge`: manifests, guides, generated API data, patterns and evidence.
+3. **Agent interface** — `@kavo-ui/cli`, `skills/kavo-ui/SKILL.md`, `AGENTS.md`; MCP and a registry are
    future consumers.
 4. **Quality** — Storybook, Vitest, Playwright, axe, ARIA snapshots and manual assistive-technology
    review.

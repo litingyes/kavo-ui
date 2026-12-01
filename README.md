@@ -8,12 +8,12 @@ Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和�
 
 ## 四层模型
 
-| 层              | 内容                                           | 包                               |
-| --------------- | ---------------------------------------------- | -------------------------------- |
-| Runtime         | 自研 Interaction Runtime + unstyled primitives | `@kavo/core`、`@kavo/primitives` |
-| Design System   | Ink & Cobalt 视觉、组件、主题                  | `@kavo/tokens`、`@kavo/ui`       |
-| Knowledge       | Component/Pattern Schema、manifest、API、验证  | `@kavo/knowledge`                |
-| Agent Interface | CLI、Skill、AGENTS.md；MCP 未来消费者          | `@kavo/cli`、`skills/kavo-ui`    |
+| 层              | 内容                                           | 包                                     |
+| --------------- | ---------------------------------------------- | -------------------------------------- |
+| Runtime         | 自研 Interaction Runtime + unstyled primitives | `@kavo-ui/core`、`@kavo-ui/primitives` |
+| Design System   | Ink & Cobalt 视觉、组件、主题                  | `@kavo-ui/tokens`、`@kavo-ui/react`    |
+| Knowledge       | Component/Pattern Schema、manifest、API、验证  | `@kavo-ui/knowledge`                   |
+| Agent Interface | CLI、Skill、AGENTS.md；MCP 未来消费者          | `@kavo-ui/cli`、`skills/kavo-ui`       |
 
 ## 快速开始（仓库内）
 

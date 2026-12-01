@@ -8,6 +8,6 @@ export default defineConfig({
   sourcemap: true,
   treeshake: true,
   banner: { js: '#!/usr/bin/env node' },
-  external: ['@kavo/knowledge'],
+  external: ['@kavo-ui/knowledge'],
   tsconfig: '../../tsconfig.build.json',
 });

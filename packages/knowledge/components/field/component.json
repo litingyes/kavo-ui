@@ -28,10 +28,10 @@
     ]
   },
   "implementation": {
-    "package": "@kavo/ui",
+    "package": "@kavo-ui/react",
     "export": "Field",
-    "primitive": "@kavo/primitives/field",
-    "source": "packages/ui/src/components/field/field.tsx"
+    "primitive": "@kavo-ui/primitives/field",
+    "source": "packages/react/src/components/field/field.tsx"
   },
   "anatomy": [
     {
@@ -151,11 +151,11 @@
     "examples": ["./examples/with-input.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/field/field.stories.tsx",
+    "storyFile": "packages/react/src/components/field/field.stories.tsx",
     "stories": ["Default", "WithDescription", "Required", "Invalid", "Disabled", "ReadOnly"],
     "testFiles": [
       "packages/primitives/src/field/field.test.tsx",
-      "packages/ui/src/components/field/field.test.tsx"
+      "packages/react/src/components/field/field.test.tsx"
     ],
     "tests": [
       "field.label-association",

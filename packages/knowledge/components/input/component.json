@@ -28,10 +28,10 @@
     ]
   },
   "implementation": {
-    "package": "@kavo/ui",
+    "package": "@kavo-ui/react",
     "export": "Input",
-    "primitive": "@kavo/primitives/input",
-    "source": "packages/ui/src/components/input/input.tsx"
+    "primitive": "@kavo-ui/primitives/input",
+    "source": "packages/react/src/components/input/input.tsx"
   },
   "anatomy": [
     {
@@ -156,11 +156,11 @@
     "examples": ["./examples/sizes.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/input/input.stories.tsx",
+    "storyFile": "packages/react/src/components/input/input.stories.tsx",
     "stories": ["Default", "Sizes", "Invalid", "Disabled", "ReadOnly", "WithField"],
     "testFiles": [
       "packages/primitives/src/field/field.test.tsx",
-      "packages/ui/src/components/field/field.test.tsx"
+      "packages/react/src/components/field/field.test.tsx"
     ],
     "tests": [
       "input.standalone",

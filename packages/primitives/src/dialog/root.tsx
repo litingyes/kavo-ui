@@ -1,4 +1,4 @@
-import { useControllableState, useStableId } from '@kavo/core';
+import { useControllableState, useStableId } from '@kavo-ui/core';
 import * as React from 'react';
 import { DialogContext, type DialogContextValue } from './context';
 

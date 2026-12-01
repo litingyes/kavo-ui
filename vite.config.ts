@@ -120,7 +120,7 @@ export default defineConfig({
       // Deliberate, documented exceptions:
       // - react-in-jsx-scope: React 17+ automatic JSX runtime.
       // - no-redeclare: zod value + inferred type declaration merging is valid TS.
-      // - no-underscore-dangle: @kavo/core exposes __*ForTests internals on purpose.
+      // - no-underscore-dangle: @kavo-ui/core exposes __*ForTests internals on purpose.
       // - valid-expect: Vitest supports expect(value, message); the rule misreports it.
       // - prefer-number-coercion: CSS values carry units, so parseFloat is intentional.
       // - The pedantic type-aware rules below fight React/Playwright idioms: effects

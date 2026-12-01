@@ -18,7 +18,7 @@ export default defineConfig({
       {
         test: {
           name: 'dom',
-          include: ['packages/{primitives,ui}/src/**/*.test.{ts,tsx}'],
+          include: ['packages/{primitives,react}/src/**/*.test.{ts,tsx}'],
           environment: 'jsdom',
           setupFiles: ['./vitest.setup.ts'],
           environmentOptions: { jsdom: { url: 'http://localhost/' } },

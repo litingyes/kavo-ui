@@ -35,10 +35,10 @@
     ]
   },
   "implementation": {
-    "package": "@kavo/ui",
+    "package": "@kavo-ui/react",
     "export": "Dialog",
-    "primitive": "@kavo/primitives/dialog",
-    "source": "packages/ui/src/components/dialog/dialog.tsx"
+    "primitive": "@kavo-ui/primitives/dialog",
+    "source": "packages/react/src/components/dialog/dialog.tsx"
   },
   "anatomy": [
     {
@@ -273,11 +273,11 @@
     "examples": ["./examples/confirmation.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/dialog/dialog.stories.tsx",
+    "storyFile": "packages/react/src/components/dialog/dialog.stories.tsx",
     "stories": ["Default", "Open", "Confirmation", "Form", "LongContent", "Nested"],
     "testFiles": [
       "packages/primitives/src/dialog/dialog.test.tsx",
-      "packages/ui/src/components/dialog/dialog.test.tsx"
+      "packages/react/src/components/dialog/dialog.test.tsx"
     ],
     "tests": [
       "dialog.open",

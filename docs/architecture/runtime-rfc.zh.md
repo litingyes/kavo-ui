@@ -11,7 +11,7 @@
 - 弹层层级、Escape、Outside Press、inert、scroll lock 一致。
 - 复合组件的方向键导航一致。
 
-Runtime 是内部实现；公共契约在 `@kavo/primitives` 和 `@kavo/ui`。
+Runtime 是内部实现；公共契约在 `@kavo-ui/primitives` 和 `@kavo-ui/react`。
 
 ## 2. 不变量
 

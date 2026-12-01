@@ -6,14 +6,14 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Kavo is split into four layers. Each layer has one owner and one source of truth.
 
-| Layer         | Package                    | Responsibility                                                                 |
-| ------------- | -------------------------- | ------------------------------------------------------------------------------ |
-| Runtime       | `@kavo/core`               | state, events, refs, ids, focus scope, layers, portals, presence, roving focus |
-| Primitives    | `@kavo/primitives`         | unstyled, accessible component behavior and stable `data-*` contracts          |
-| Design system | `@kavo/tokens`, `@kavo/ui` | DTCG tokens, themes, Ink & Cobalt styles, variants and stories                 |
-| Knowledge     | `@kavo/knowledge`          | Zod/JSON Schema, manifests, guides, generated API data, validation             |
+| Layer         | Package                             | Responsibility                                                                 |
+| ------------- | ----------------------------------- | ------------------------------------------------------------------------------ |
+| Runtime       | `@kavo-ui/core`                     | state, events, refs, ids, focus scope, layers, portals, presence, roving focus |
+| Primitives    | `@kavo-ui/primitives`               | unstyled, accessible component behavior and stable `data-*` contracts          |
+| Design system | `@kavo-ui/tokens`, `@kavo-ui/react` | DTCG tokens, themes, Ink & Cobalt styles, variants and stories                 |
+| Knowledge     | `@kavo-ui/knowledge`                | Zod/JSON Schema, manifests, guides, generated API data, validation             |
 
-`@kavo/cli` and the Storybook docs are consumers of the same `knowledge.json`.
+`@kavo-ui/cli` and the Storybook docs are consumers of the same `knowledge.json`.
 
 ## Data flow
 

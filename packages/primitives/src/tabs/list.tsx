@@ -1,5 +1,5 @@
-import type { DataAttributes } from '@kavo/core';
-import { composeEventHandlers, useComposedRefs, useRovingFocus } from '@kavo/core';
+import type { DataAttributes } from '@kavo-ui/core';
+import { composeEventHandlers, useComposedRefs, useRovingFocus } from '@kavo-ui/core';
 import * as React from 'react';
 import { useTabsContext } from './context';
 

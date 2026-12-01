@@ -1,4 +1,4 @@
-import { Button } from '@kavo/ui';
+import { Button } from '@kavo-ui/react';
 
 export function ButtonVariants(): React.ReactElement {
   return (

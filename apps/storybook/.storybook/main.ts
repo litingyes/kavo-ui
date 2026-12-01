@@ -7,7 +7,7 @@ const repositoryRoot = fileURLToPath(new URL('../../../', import.meta.url));
 const config: StorybookConfig = {
   stories: [
     '../stories/**/*.mdx',
-    '../../../packages/ui/src/**/*.stories.@(ts|tsx)',
+    '../../../packages/react/src/**/*.stories.@(ts|tsx)',
     '../../../packages/knowledge/**/*.mdx',
   ],
   addons: [

@@ -2,7 +2,7 @@ import {
   __resetLayerStackForTests,
   __resetPortalRootForTests,
   __resetScrollLockForTests,
-} from '@kavo/core';
+} from '@kavo-ui/core';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as React from 'react';

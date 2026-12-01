@@ -7,7 +7,7 @@ import {
   type TabsListProps as PrimitiveTabsListProps,
   type TabsRootProps as PrimitiveTabsRootProps,
   type TabsTriggerProps as PrimitiveTabsTriggerProps,
-} from '@kavo/primitives';
+} from '@kavo-ui/primitives';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 

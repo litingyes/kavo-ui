@@ -7,6 +7,6 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   treeshake: true,
-  external: ['react', 'react-dom', '@kavo/core'],
+  external: ['react', 'react-dom', '@kavo-ui/core'],
   tsconfig: '../../tsconfig.build.json',
 });

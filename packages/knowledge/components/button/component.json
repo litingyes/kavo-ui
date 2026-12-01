@@ -29,10 +29,10 @@
     ]
   },
   "implementation": {
-    "package": "@kavo/ui",
+    "package": "@kavo-ui/react",
     "export": "Button",
-    "primitive": "@kavo/primitives/button",
-    "source": "packages/ui/src/components/button/button.tsx"
+    "primitive": "@kavo-ui/primitives/button",
+    "source": "packages/react/src/components/button/button.tsx"
   },
   "anatomy": [
     {
@@ -168,7 +168,7 @@
     "examples": ["./examples/variants.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/button/button.stories.tsx",
+    "storyFile": "packages/react/src/components/button/button.stories.tsx",
     "stories": [
       "Primary",
       "Secondary",
@@ -181,7 +181,7 @@
     ],
     "testFiles": [
       "packages/primitives/src/button/button.test.tsx",
-      "packages/ui/src/components/button/button.test.tsx"
+      "packages/react/src/components/button/button.test.tsx"
     ],
     "tests": [
       "button.native-element",

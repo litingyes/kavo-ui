@@ -1,4 +1,4 @@
-import { searchEntries } from '@kavo/knowledge';
+import { searchEntries } from '@kavo-ui/knowledge';
 import { defineCommand } from 'citty';
 import pc from 'picocolors';
 import { printTable } from '../format';

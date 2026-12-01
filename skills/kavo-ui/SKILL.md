@@ -1,6 +1,6 @@
 ---
 name: kavo-ui
-description: Build production UI with Kavo, an agent-native design system. Use when creating or modifying UI in a project that depends on @kavo/ui, or when the user asks for Kavo components, tokens, patterns, or validation.
+description: Build production UI with Kavo, an agent-native design system. Use when creating or modifying UI in a project that depends on @kavo-ui/react, or when the user asks for Kavo components, tokens, patterns, or validation.
 ---
 
 # Kavo UI
@@ -10,7 +10,7 @@ from them. Do not reimplement a component that Kavo already provides.
 
 ## Workflow
 
-1. **Inspect the project.** Confirm it uses Kavo (`@kavo/ui`, `@kavo/tokens`) and which components
+1. **Inspect the project.** Confirm it uses Kavo (`@kavo-ui/react`, `@kavo-ui/tokens`) and which components
    are available. If not, do not add Kavo silently.
 2. **Search before building.** Use the CLI to find a component or pattern:
    ```bash
@@ -20,8 +20,8 @@ from them. Do not reimplement a component that Kavo already provides.
    ```bash
    pnpm kavo inspect dialog --section intent,behavior,accessibility,api
    ```
-4. **Compose existing parts.** Prefer `@kavo/ui` components and documented compositions. Use
-   `@kavo/primitives` only when you need unstyled behavior.
+4. **Compose existing parts.** Prefer `@kavo-ui/react` components and documented compositions. Use
+   `@kavo-ui/primitives` only when you need unstyled behavior.
 5. **Use tokens.** No raw colors, radii, shadows or durations when a token exists. Theme through
    `data-kavo-theme` and semantic tokens.
 6. **Validate.**

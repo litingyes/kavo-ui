@@ -87,7 +87,7 @@
     "examples": ["./examples/delete-project.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/dialog/dialog.stories.tsx",
+    "storyFile": "packages/react/src/components/dialog/dialog.stories.tsx",
     "stories": ["Confirmation"],
     "testFiles": [],
     "tests": [],

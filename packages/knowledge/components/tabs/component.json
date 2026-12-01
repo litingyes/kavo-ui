@@ -29,10 +29,10 @@
     ]
   },
   "implementation": {
-    "package": "@kavo/ui",
+    "package": "@kavo-ui/react",
     "export": "Tabs",
-    "primitive": "@kavo/primitives/tabs",
-    "source": "packages/ui/src/components/tabs/tabs.tsx"
+    "primitive": "@kavo-ui/primitives/tabs",
+    "source": "packages/react/src/components/tabs/tabs.tsx"
   },
   "anatomy": [
     {
@@ -196,7 +196,7 @@
     "examples": ["./examples/settings-tabs.tsx"]
   },
   "verification": {
-    "storyFile": "packages/ui/src/components/tabs/tabs.stories.tsx",
+    "storyFile": "packages/react/src/components/tabs/tabs.stories.tsx",
     "stories": [
       "Underline",
       "Pill",
@@ -208,7 +208,7 @@
     ],
     "testFiles": [
       "packages/primitives/src/tabs/tabs.test.tsx",
-      "packages/ui/src/components/tabs/tabs.test.tsx"
+      "packages/react/src/components/tabs/tabs.test.tsx"
     ],
     "tests": [
       "tabs.roles",

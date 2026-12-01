@@ -68,7 +68,7 @@ Storybook 作为组件工作台、状态画廊和视觉/a11y 检查入口。中�
 
 ## 4. 设计决策
 
-- 品牌工作名：`kavo`；包 scope `@kavo/*`；CSS `kavo-` / `--kavo-*`；主题属性 `data-kavo-theme`。
+- 品牌工作名：`kavo`；npm scope `@kavo-ui/*`（styled 组件主入口 `@kavo-ui/react`）；CSS `kavo-` / `--kavo-*`；主题属性 `data-kavo-theme`。2026-12-01 修正：`@kavo` scope 属 kavo-labs，全部包迁移到 `@kavo-ui`，品牌前缀保持 `kavo`。
 - React 18.2+/19；TypeScript 6.0.3（typescript-eslint peer `<6.1`）；pnpm 12；Node 26。
 - 视觉：Ink & Cobalt。冷调中性色、近黑主操作、钴蓝 focus/link、Geist 字体、8px 控制件、克制阴影。
 - 三轴状态矩阵：Appearance / Interaction / Data。每个状态都要有 story 和测试。

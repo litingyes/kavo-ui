@@ -1,5 +1,5 @@
 {
-  "name": "@kavo/cli",
+  "name": "@kavo-ui/cli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -20,7 +20,7 @@
     "dev": "tsx src/index.ts"
   },
   "dependencies": {
-    "@kavo/knowledge": "workspace:*",
+    "@kavo-ui/knowledge": "workspace:*",
     "citty": "^0.2.2",
     "picocolors": "^1.1.1",
     "tinyglobby": "^0.2.17"

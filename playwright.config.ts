@@ -69,7 +69,7 @@ export default defineConfig({
   webServer: {
     command: useStaticServer
       ? 'pnpm storybook:serve'
-      : 'STORYBOOK_DISABLE_A11Y=1 pnpm --filter @kavo/storybook storybook --ci --no-open',
+      : 'STORYBOOK_DISABLE_A11Y=1 pnpm --filter @kavo-ui/storybook storybook --ci --no-open',
     url: 'http://127.0.0.1:6006',
     reuseExistingServer: !isCI,
     timeout: 240_000,

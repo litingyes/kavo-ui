@@ -1,4 +1,4 @@
-import { Button, Dialog } from '@kavo/ui';
+import { Button, Dialog } from '@kavo-ui/react';
 
 export function DeleteProjectDialog(): React.ReactElement {
   return (

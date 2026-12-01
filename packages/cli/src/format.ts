@@ -1,5 +1,5 @@
 import pc from 'picocolors';
-import type { KnowledgeEntry } from '@kavo/knowledge';
+import type { KnowledgeEntry } from '@kavo-ui/knowledge';
 
 export function printTable(headers: string[], rows: string[][]): string {
   const widths = headers.map((header, index) =>

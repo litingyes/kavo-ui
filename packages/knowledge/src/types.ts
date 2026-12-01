@@ -43,7 +43,7 @@ export type KnowledgeEntry = ComponentEntry | PatternEntry;
 
 export interface KnowledgeBundle {
   schemaVersion: '0.1.0';
-  generator: '@kavo/knowledge';
+  generator: '@kavo-ui/knowledge';
   components: ComponentEntry[];
   patterns: PatternEntry[];
 }

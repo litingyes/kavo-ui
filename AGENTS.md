@@ -6,10 +6,10 @@ Repository-level guidance for humans and coding agents working on Kavo UI.
 
 Kavo is an agent-native UI system. It has four layers:
 
-1. `@kavo/core` + `@kavo/primitives` — interaction runtime and unstyled components.
-2. `@kavo/tokens` + `@kavo/ui` — design tokens, themes, and styled components.
-3. `@kavo/knowledge` — schemas, manifests, guides, generated API data.
-4. `@kavo/cli` + `skills/kavo-ui` — agent-facing retrieval and validation.
+1. `@kavo-ui/core` + `@kavo-ui/primitives` — interaction runtime and unstyled components.
+2. `@kavo-ui/tokens` + `@kavo-ui/react` — design tokens, themes, and styled components.
+3. `@kavo-ui/knowledge` — schemas, manifests, guides, generated API data.
+4. `@kavo-ui/cli` + `skills/kavo-ui` — agent-facing retrieval and validation.
 
 ## Commands
 
@@ -59,7 +59,7 @@ pnpm kavo <command>
 ## Rules
 
 - **Knowledge first.** Before building a component, inspect the manifest and guide in `packages/knowledge/components/`.
-- **Do not reimplement an existing component.** Use `@kavo/ui` or `@kavo/primitives`.
+- **Do not reimplement an existing component.** Use `@kavo-ui/react` or `@kavo-ui/primitives`.
 - **Use tokens.** No raw colors, radii, shadows, or durations in component CSS when a token exists.
 - **Use native HTML first.** No `div role="button"`; no ARIA that duplicates native semantics.
 - **Every behavior has a test.** Add the behavior id to the manifest and a matching test id.
@@ -72,20 +72,23 @@ pnpm kavo <command>
 ## Package conventions
 
 - All packages are `private: true` in v0.1.
-- Public packages: `@kavo/tokens`, `@kavo/ui`, `@kavo/primitives`, `@kavo/knowledge`, `@kavo/cli`.
-- Internal: `@kavo/core`.
+- npm scope is `@kavo-ui`; the styled component entry is `@kavo-ui/react`. Create the `@kavo-ui` npm org before the first publish.
+- Public packages: `@kavo-ui/tokens`, `@kavo-ui/react`, `@kavo-ui/primitives`, `@kavo-ui/knowledge`, `@kavo-ui/cli`.
+- Internal: `@kavo-ui/core`.
+- The brand prefix `kavo` stays on runtime surfaces that are not npm scopes: `--kavo-*` custom properties, `kavo-*` classes, `@layer kavo.*`, `data-kavo-theme`, the `kavo` CLI command, and the `kavo-ui` skill name.
+- Package directories match package names (`packages/react` → `@kavo-ui/react`).
 - React peer range: `^18.2.0 || ^19.0.0`.
 - TypeScript 6.0.3 is pinned for a reproducible `tsc` / `tsrs` toolchain across the workspace.
 - Use `forwardRef` for all public components.
-- Stories live next to components in `packages/ui/src/components/<name>/`.
+- Stories live next to components in `packages/react/src/components/<name>/`.
 - Component tests use `getByRole` / `getByLabelText`, never CSS class selectors for behavior.
 
 ## Adding a component
 
 1. Add a manifest and guide under `packages/knowledge/components/<id>/`.
 2. Add the primitive under `packages/primitives/src/<id>/`.
-3. Add the styled component, CSS, stories, and tests under `packages/ui/src/components/<id>/`.
-4. Add the component to `packages/ui/src/index.ts` and `packages/knowledge/components/index.ts` if needed.
+3. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.
+4. Add the component to `packages/react/src/index.ts` and reference it from the manifest under `packages/knowledge/components/<id>/`.
 5. Add browser coverage under `tests/browser/`.
 6. Run `pnpm kavo validate --trace`.
 

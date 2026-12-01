@@ -14,7 +14,7 @@ const componentsWithApi: ComponentEntry[] = components.map((entry) =>
 
 const bundle: KnowledgeBundle = {
   schemaVersion: '0.1.0',
-  generator: '@kavo/knowledge',
+  generator: '@kavo-ui/knowledge',
   components: componentsWithApi.toSorted((a, b) => a.id.localeCompare(b.id)),
   patterns: patterns.toSorted((a, b) => a.id.localeCompare(b.id)),
 };

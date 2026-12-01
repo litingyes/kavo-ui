@@ -12,15 +12,29 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 
 ## 2. 四层模型
 
-| 层              | 包                            | 职责                                                                          |
-| --------------- | ----------------------------- | ----------------------------------------------------------------------------- |
-| Runtime         | `@kavo/core`                  | state / events / refs / id / focus / layer / portal / presence / roving focus |
-| Primitives      | `@kavo/primitives`            | 无样式组件、行为契约、稳定 `data-*`                                           |
-| Design System   | `@kavo/tokens`、`@kavo/ui`    | DTCG token、Ink & Cobalt 主题、样式、变体                                     |
-| Knowledge       | `@kavo/knowledge`             | Zod/JSON Schema、manifest、guide、API 提取、验证                              |
-| Agent Interface | `@kavo/cli`、`skills/kavo-ui` | 检索、安装/检查、Agent 工作流                                                 |
+| 层              | 包                                  | 职责                                                                          |
+| --------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
+| Runtime         | `@kavo-ui/core`                     | state / events / refs / id / focus / layer / portal / presence / roving focus |
+| Primitives      | `@kavo-ui/primitives`               | 无样式组件、行为契约、稳定 `data-*`                                           |
+| Design System   | `@kavo-ui/tokens`、`@kavo-ui/react` | DTCG token、Ink & Cobalt 主题、样式、变体                                     |
+| Knowledge       | `@kavo-ui/knowledge`                | Zod/JSON Schema、manifest、guide、API 提取、验证                              |
+| Agent Interface | `@kavo-ui/cli`、`skills/kavo-ui`    | 检索、安装/检查、Agent 工作流                                                 |
 
-`@kavo/cli` 和 Storybook 都消费同一份 `knowledge.json`；未来的 MCP、Registry 也应如此。
+`@kavo-ui/cli` 和 Storybook 都消费同一份 `knowledge.json`；未来的 MCP、Registry 也应如此。
+
+### 包命名
+
+npm scope 统一为 `@kavo-ui`，styled 组件主入口为 `@kavo-ui/react`。`kavo` 品牌前缀保留在非 npm 的运行时表面：`--kavo-*` 自定义属性、`kavo-*` class、`@layer kavo.*`、`data-kavo-theme`、`kavo` CLI 命令与 `kavo-ui` skill 名。目录名与包名保持一致。
+
+| 目录                  | 包                    | 说明                                 |
+| --------------------- | --------------------- | ------------------------------------ |
+| `packages/core`       | `@kavo-ui/core`       | 内部包，未来随 primitives 发布或内联 |
+| `packages/primitives` | `@kavo-ui/primitives` | 无样式组件与行为契约                 |
+| `packages/tokens`     | `@kavo-ui/tokens`     | DTCG token、主题与 CSS 变量          |
+| `packages/react`      | `@kavo-ui/react`      | styled 组件主入口，含 `./styles.css` |
+| `packages/knowledge`  | `@kavo-ui/knowledge`  | schema、manifest、guide 与生成产物   |
+| `packages/cli`        | `@kavo-ui/cli`        | `kavo` 命令，消费 `knowledge.json`   |
+| `apps/storybook`      | `@kavo-ui/storybook`  | 私有工作台，不发布                   |
 
 ## 3. 包依赖
 
@@ -28,14 +42,14 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 tokens
 core
 primitives ──> core
-ui ──────────> primitives, core
-knowledge ───> (dev) ui, primitives, core
+react ────────> primitives, core
+knowledge ───> (dev) react, primitives, core
 cli ─────────> knowledge
-storybook ───> tokens, ui, primitives, knowledge
+storybook ───> tokens, react, primitives, knowledge
 tests ───────> storybook (runtime)
 ```
 
-所有包在 v0.1 都是 `private: true`，不发布 npm。`@kavo/core` 是内部包；未来要么发布，要么被 primitives 内联。
+所有包在 v0.1 都是 `private: true`，不发布 npm。`@kavo-ui/core` 是内部包；未来要么发布，要么被 primitives 内联。
 
 ## 4. 数据流
 

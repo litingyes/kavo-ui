@@ -4,7 +4,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../../../packages/tokens/dist/tokens.css';
-import '../../../packages/ui/src/styles/index.css';
+import '../../../packages/react/src/styles/index.css';
 import './preview.css';
 
 const preview: Preview = {

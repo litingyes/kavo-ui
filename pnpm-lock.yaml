@@ -254,18 +254,18 @@ importers:
       '@fontsource-variable/geist-mono':
         specifier: ^5.3.0
         version: 5.3.0
-      '@kavo/knowledge':
+      '@kavo-ui/knowledge':
         specifier: workspace:*
         version: link:../../packages/knowledge
-      '@kavo/primitives':
+      '@kavo-ui/primitives':
         specifier: workspace:*
         version: link:../../packages/primitives
-      '@kavo/tokens':
+      '@kavo-ui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@kavo-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@kavo/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
     devDependencies:
       '@storybook/addon-a11y':
         specifier: ^10.6.9
@@ -312,7 +312,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@kavo/knowledge':
+      '@kavo-ui/knowledge':
         specifier: workspace:*
         version: link:../knowledge
       citty:
@@ -377,15 +377,15 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@kavo/core':
+      '@kavo-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@kavo/primitives':
+      '@kavo-ui/primitives':
         specifier: workspace:*
         version: link:../primitives
-      '@kavo/ui':
+      '@kavo-ui/react':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../react
       '@storybook/addon-docs':
         specifier: ^10.6.9
         version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)(vite-plus@1.8.0(@types/node@26.6.11)(esbuild@0.28.2)(jsdom@31.0.1)(playwright@1.65.1)(tsx@4.23.15)(typescript@6.0.3)))
@@ -425,7 +425,7 @@ importers:
 
   packages/primitives:
     dependencies:
-      '@kavo/core':
+      '@kavo-ui/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -478,12 +478,12 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(jsdom@31.0.1)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15))
 
-  packages/ui:
+  packages/react:
     dependencies:
-      '@kavo/core':
+      '@kavo-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@kavo/primitives':
+      '@kavo-ui/primitives':
         specifier: workspace:*
         version: link:../primitives
     devDependencies:

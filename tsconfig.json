@@ -17,15 +17,14 @@
     "noEmit": true,
     "types": ["node", "vite/client"],
     "paths": {
-      "@kavo/core": ["./packages/core/src/index.ts"],
-      "@kavo/core/*": ["./packages/core/src/*"],
-      "@kavo/primitives": ["./packages/primitives/src/index.ts"],
-      "@kavo/primitives/*": ["./packages/primitives/src/*"],
-      "@kavo/ui": ["./packages/ui/src/index.ts"],
-      "@kavo/ui/*": ["./packages/ui/src/*"],
-      "@kavo/knowledge": ["./packages/knowledge/src/index.ts"],
-      "@kavo/knowledge/*": ["./packages/knowledge/*"],
-      "@kavo/test-utils": ["./packages/test-utils/src/index.ts"]
+      "@kavo-ui/core": ["./packages/core/src/index.ts"],
+      "@kavo-ui/core/*": ["./packages/core/src/*"],
+      "@kavo-ui/primitives": ["./packages/primitives/src/index.ts"],
+      "@kavo-ui/primitives/*": ["./packages/primitives/src/*"],
+      "@kavo-ui/react": ["./packages/react/src/index.ts"],
+      "@kavo-ui/react/*": ["./packages/react/src/*"],
+      "@kavo-ui/knowledge": ["./packages/knowledge/src/index.ts"],
+      "@kavo-ui/knowledge/*": ["./packages/knowledge/*"]
     }
   },
   "include": [

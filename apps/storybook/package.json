@@ -1,5 +1,5 @@
 {
-  "name": "@kavo/storybook",
+  "name": "@kavo-ui/storybook",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,10 +11,10 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
-    "@kavo/knowledge": "workspace:*",
-    "@kavo/primitives": "workspace:*",
-    "@kavo/tokens": "workspace:*",
-    "@kavo/ui": "workspace:*"
+    "@kavo-ui/knowledge": "workspace:*",
+    "@kavo-ui/primitives": "workspace:*",
+    "@kavo-ui/react": "workspace:*",
+    "@kavo-ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^10.6.9",

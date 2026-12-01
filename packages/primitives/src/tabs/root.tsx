@@ -1,10 +1,10 @@
-import type { DataAttributes } from '@kavo/core';
+import type { DataAttributes } from '@kavo-ui/core';
 import {
   useComposedRefs,
   useControllableState,
   useIsomorphicLayoutEffect,
   useStableId,
-} from '@kavo/core';
+} from '@kavo-ui/core';
 import * as React from 'react';
 import {
   sanitizeTabsId,

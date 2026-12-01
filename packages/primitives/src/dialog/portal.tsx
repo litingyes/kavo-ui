@@ -1,4 +1,4 @@
-import { Portal } from '@kavo/core';
+import { Portal } from '@kavo-ui/core';
 import type * as React from 'react';
 import { useDialogContext } from './context';
 

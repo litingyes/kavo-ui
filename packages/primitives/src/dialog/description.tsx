@@ -1,5 +1,5 @@
-import type { DataAttributes } from '@kavo/core';
-import { useIsomorphicLayoutEffect } from '@kavo/core';
+import type { DataAttributes } from '@kavo-ui/core';
+import { useIsomorphicLayoutEffect } from '@kavo-ui/core';
 import * as React from 'react';
 import { useDialogContext } from './context';
 

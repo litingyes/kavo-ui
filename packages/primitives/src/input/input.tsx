@@ -1,4 +1,4 @@
-import type { DataAttributes } from '@kavo/core';
+import type { DataAttributes } from '@kavo-ui/core';
 import { useFieldContext } from '../field/context';
 import * as React from 'react';
 
