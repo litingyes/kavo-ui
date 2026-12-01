@@ -6,5 +6,5 @@ import * as React from 'react';
  */
 export function useStableId(providedId?: string): string {
   const generated = React.useId();
-  return providedId ?? generated.replace(/:/g, '');
+  return providedId ?? generated.replaceAll(':', '');
 }

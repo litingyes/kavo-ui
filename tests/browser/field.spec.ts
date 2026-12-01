@@ -4,7 +4,7 @@ import { gotoStory } from './utils';
 test.describe('Field and Input', () => {
   test('invalid field wires the error and aria-invalid', async ({ page }) => {
     await gotoStory(page, 'components-field--invalid');
-    const input = page.getByLabel(/Email/);
+    const input = page.getByLabel(/Email/u);
     const alert = page.getByRole('alert');
 
     await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -24,7 +24,7 @@ test.describe('Field and Input', () => {
 
   test('disabled and read-only states use native attributes', async ({ page }) => {
     await gotoStory(page, 'components-field--disabled');
-    await expect(page.getByLabel(/Workspace slug/)).toBeDisabled();
+    await expect(page.getByLabel(/Workspace slug/u)).toBeDisabled();
 
     await gotoStory(page, 'components-input--read-only');
     await expect(page.getByLabel('Read only input')).toHaveAttribute('readonly', '');

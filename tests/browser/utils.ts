@@ -6,25 +6,32 @@ export async function gotoStory(page: Page, id: string, theme: Theme = 'light'):
   await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`);
   await page.locator('#storybook-root').waitFor({ state: 'visible' });
   await page.waitForFunction(
-    (expected) => document.documentElement.getAttribute('data-kavo-theme') === expected,
+    (expected) => document.documentElement.dataset.kavoTheme === expected,
     theme,
   );
-  await page.waitForTimeout(50);
+  // Wait for a real paint signal instead of a fixed delay: fonts loaded plus
+  // two animation frames, so screenshots and focus assertions see final styles.
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    });
+  });
 }
 
-export async function isInsideDialog(page: Page): Promise<boolean> {
+export function isInsideDialog(page: Page): Promise<boolean> {
   return page.evaluate(
     () => document.activeElement?.closest('[role="dialog"], [role="alertdialog"]') !== null,
   );
 }
 
-export async function isStoryRootInert(page: Page): Promise<boolean> {
+export function isStoryRootInert(page: Page): Promise<boolean> {
   return page.evaluate(
     () => document.querySelector('#storybook-root')?.closest('[inert]') !== null,
   );
 }
 
-export async function pageOverflow(page: Page): Promise<number> {
+export function pageOverflow(page: Page): Promise<number> {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

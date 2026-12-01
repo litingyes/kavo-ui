@@ -120,7 +120,7 @@ describe('Dialog', () => {
     const background = document.createElement('div');
     background.id = 'background-content';
     background.innerHTML = '<button type="button">Background action</button>';
-    document.body.appendChild(background);
+    document.body.append(background);
 
     render(<BasicDialog />);
     await user.click(screen.getByRole('button', { name: 'Open dialog' }));
@@ -157,7 +157,6 @@ describe('Dialog', () => {
 
     fireEvent.keyDown(document, { key: 'Escape' });
     fireEvent.pointerDown(document.body);
-    await new Promise((resolve) => setTimeout(resolve, 20));
 
     expect(dialog).toBeInTheDocument();
     expect(screen.getByRole('dialog')).toBe(dialog);
@@ -227,7 +226,7 @@ describe('Dialog', () => {
 
   it('dialog.controlled: supports controlled open state', async () => {
     const user = userEvent.setup();
-    const onOpenChange = vi.fn();
+    const onOpenChange = vi.fn<(open: boolean) => void>();
 
     function Controlled(): React.ReactElement {
       const [open, setOpen] = React.useState(false);
@@ -262,7 +261,9 @@ describe('Dialog', () => {
 
   it('dialog.accessible-name: warns when the dialog has no accessible name', async () => {
     const user = userEvent.setup();
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    // Observation-only spy: keep the real console.warn so the test sees the
+    // warning the component actually emits.
+    const warn = vi.spyOn(console, 'warn');
 
     render(<BasicDialog withTitle={false} withDescription={false} />);
     await user.click(screen.getByRole('button', { name: 'Open dialog' }));

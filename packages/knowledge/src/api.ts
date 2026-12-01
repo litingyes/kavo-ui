@@ -13,7 +13,7 @@ function getParser(): Parser {
   parser ??= withCustomConfig(join(REPOSITORY_ROOT, 'tsconfig.json'), {
     shouldExtractLiteralValuesFromEnum: true,
     shouldRemoveUndefinedFromOptional: true,
-    propFilter: (prop: PropItem) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
+    propFilter: (prop: PropItem) => !prop.parent || !/node_modules/u.test(prop.parent.fileName),
   });
   return parser;
 }
@@ -25,7 +25,7 @@ function toProp(prop: PropItem): ApiProp {
   return {
     name: prop.name,
     type,
-    required: Boolean(prop.required),
+    required: prop.required,
     defaultValue: defaultValue === undefined || defaultValue === null ? null : String(defaultValue),
     description: prop.description ?? '',
   };
@@ -36,8 +36,8 @@ function toApiComponent(doc: ComponentDoc): ApiComponent {
     name: doc.displayName || '(anonymous)',
     description: doc.description ?? '',
     props: Object.values(doc.props)
-      .map(toProp)
-      .sort((a, b) => a.name.localeCompare(b.name)),
+      .map((prop) => toProp(prop))
+      .toSorted((a, b) => a.name.localeCompare(b.name)),
   };
 }
 
@@ -55,11 +55,11 @@ export function extractApi(source: string): ApiComponent[] {
   try {
     const docs = getParser().parse(absoluteSource);
     return docs
-      .map(toApiComponent)
+      .map((doc) => toApiComponent(doc))
       .filter((doc) => doc.props.length > 0 || doc.name !== '(anonymous)')
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .toSorted((a, b) => a.name.localeCompare(b.name));
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Failed to extract API from ${source}: ${message}`);
+    throw new Error(`Failed to extract API from ${source}: ${message}`, { cause: error });
   }
 }

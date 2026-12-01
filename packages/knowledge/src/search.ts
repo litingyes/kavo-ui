@@ -8,7 +8,7 @@ export interface SearchHit {
 function scoreEntry(entry: KnowledgeEntry, query: string): number {
   const tokens = query
     .toLowerCase()
-    .split(/\s+/)
+    .split(/\s+/u)
     .map((token) => token.trim())
     .filter(Boolean);
 
@@ -49,6 +49,6 @@ export function searchEntries(entries: KnowledgeEntry[], query: string): SearchH
   return entries
     .map((entry) => ({ entry, score: scoreEntry(entry, query) }))
     .filter((hit) => hit.score > 0)
-    .sort((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id))
+    .toSorted((a, b) => b.score - a.score || a.entry.id.localeCompare(b.entry.id))
     .slice(0, 8);
 }

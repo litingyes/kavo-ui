@@ -51,6 +51,7 @@ export function useControllableState<T>({
   const setState = React.useCallback(
     (next: SetStateAction<T>) => {
       const previous = stateRef.current;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot narrow a generic T to the updater branch.
       const resolved = typeof next === 'function' ? (next as (previous: T) => T)(previous) : next;
       if (Object.is(resolved, previous)) return;
 

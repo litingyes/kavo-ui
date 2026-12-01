@@ -19,7 +19,14 @@ pnpm tokens:build
 pnpm knowledge:schemas
 pnpm knowledge:build
 pnpm typecheck
+pnpm check
+pnpm check:fix
 pnpm lint
+pnpm format
+pnpm format:check
+pnpm staged
+pnpm hooks:enable
+pnpm hooks:status
 pnpm test
 pnpm test:a11y
 pnpm test:browser
@@ -30,6 +37,14 @@ pnpm build-storybook:test
 pnpm storybook
 pnpm kavo <command>
 ```
+
+## Tooling
+
+- Formatting, linting, and static checks run through Vite+ (`vite.config.ts`). Do not add ESLint or Prettier configs or dependencies.
+- `pnpm check` runs Oxfmt, Oxlint, and type-aware lint rules. `pnpm typecheck` remains the authoritative TypeScript gate.
+- `pnpm install` installs the Git hook dispatcher (`vp config --no-agent`); commits run `vp staged` from `.vite-hooks/pre-commit`.
+- `@interfere/landmines` rules are errors. Do not reintroduce fixed sleeps, test retries, module mocks, or conditional assertions to make a test pass; fix the signal or the dependency instead.
+- Generated schema is excluded from formatting. Never hand-edit `packages/knowledge/schema/*`; regenerate with `pnpm knowledge:schemas`.
 
 ## Browser tests
 
@@ -60,7 +75,7 @@ pnpm kavo <command>
 - Public packages: `@kavo/tokens`, `@kavo/ui`, `@kavo/primitives`, `@kavo/knowledge`, `@kavo/cli`.
 - Internal: `@kavo/core`.
 - React peer range: `^18.2.0 || ^19.0.0`.
-- TypeScript 6.0.3 is pinned because `typescript-eslint` currently supports `<6.1.0`.
+- TypeScript 6.0.3 is pinned for a reproducible `tsc` / `tsrs` toolchain across the workspace.
 - Use `forwardRef` for all public components.
 - Stories live next to components in `packages/ui/src/components/<name>/`.
 - Component tests use `getByRole` / `getByLabelText`, never CSS class selectors for behavior.

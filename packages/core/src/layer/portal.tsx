@@ -14,7 +14,7 @@ export function getPortalRoot(): HTMLElement | null {
   if (!portalRoot) {
     portalRoot = document.createElement('div');
     portalRoot.setAttribute(PORTAL_ROOT_ATTRIBUTE, '');
-    document.body.appendChild(portalRoot);
+    document.body.append(portalRoot);
   }
   return portalRoot;
 }

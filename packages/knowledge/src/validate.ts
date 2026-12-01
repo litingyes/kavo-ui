@@ -28,8 +28,8 @@ function readStoryExports(path: string): Set<string> {
   if (!existsSync(path)) return new Set();
   const content = readFileSync(path, 'utf8');
   const exports = new Set<string>();
-  const constPattern = /export\s+const\s+([A-Za-z0-9_]+)/g;
-  const functionPattern = /export\s+function\s+([A-Za-z0-9_]+)/g;
+  const constPattern = /export\s+const\s+([A-Za-z0-9_]+)/gu;
+  const functionPattern = /export\s+function\s+([A-Za-z0-9_]+)/gu;
   for (const pattern of [constPattern, functionPattern]) {
     let match: RegExpExecArray | null;
     while ((match = pattern.exec(content)) !== null) {

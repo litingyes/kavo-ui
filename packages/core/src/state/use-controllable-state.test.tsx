@@ -4,7 +4,7 @@ import { useControllableState } from './use-controllable-state';
 
 describe('useControllableState', () => {
   it('manages uncontrolled state and calls onChange', () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: number) => void>();
     const { result } = renderHook(() =>
       useControllableState({ defaultValue: 0, onChange, name: 'count' }),
     );
@@ -23,7 +23,7 @@ describe('useControllableState', () => {
   });
 
   it('does not write internal state when controlled', () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: number) => void>();
     const { result, rerender } = renderHook(
       ({ value }: { value: number }) =>
         useControllableState({ value, defaultValue: 0, onChange, name: 'count' }),
@@ -39,7 +39,7 @@ describe('useControllableState', () => {
   });
 
   it('does not call onChange for identical values', () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: number) => void>();
     const { result } = renderHook(() => useControllableState({ defaultValue: 1, onChange }));
 
     act(() => result.current[1](1));

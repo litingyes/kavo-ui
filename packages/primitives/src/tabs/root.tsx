@@ -54,16 +54,14 @@ export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps>(function
     if (!root) return;
 
     const triggers = Array.from(root.querySelectorAll<HTMLElement>('[role="tab"]'));
-    const hasCurrent = triggers.some(
-      (trigger) => trigger.getAttribute('data-value') === currentValue,
-    );
+    const hasCurrent = triggers.some((trigger) => trigger.dataset.value === currentValue);
     if (currentValue && hasCurrent) return;
 
     const firstEnabled = triggers.find(
       (trigger) =>
         !trigger.hasAttribute('disabled') && trigger.getAttribute('aria-disabled') !== 'true',
     );
-    const firstValue = firstEnabled?.getAttribute('data-value');
+    const firstValue = firstEnabled?.dataset.value;
     if (firstValue && firstValue !== currentValue) setCurrentValue(firstValue);
   }, [currentValue, isControlled, setCurrentValue]);
 

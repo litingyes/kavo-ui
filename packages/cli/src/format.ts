@@ -14,7 +14,7 @@ export function printTable(headers: string[], rows: string[][]): string {
   return [
     pc.bold(renderRow(headers)),
     pc.dim(widths.map((width) => '─'.repeat(width)).join('  ')),
-    ...rows.map(renderRow),
+    ...rows.map((row) => renderRow(row)),
   ].join('\n');
 }
 

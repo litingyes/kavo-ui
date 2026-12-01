@@ -19,13 +19,13 @@ export const ComponentCategory = z.enum([
 export const StandardReference = z.object({
   source: z.enum(['html', 'wai-aria', 'apg', 'wcag']),
   title: z.string().min(1),
-  url: z.string().url(),
+  url: z.url(),
   version: z.string().min(1),
-  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
 });
 
 export const BehaviorRule = z.object({
-  id: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/),
+  id: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u),
   description: z.string().min(1),
   source: RequirementSource,
   level: RequirementLevel,
@@ -46,7 +46,7 @@ export const StateMatrix = z.object({
 });
 
 export const ManualAccessibilityCheck = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   environment: z.string().min(1),
   reviewer: z.string().min(1),
   result: z.enum(['pass', 'fail']),

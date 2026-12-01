@@ -21,6 +21,7 @@ Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和�
 pnpm install
 pnpm tokens:build
 pnpm storybook          # http://127.0.0.1:6006
+pnpm check              # Oxlint + Oxfmt + landmines
 pnpm test               # Vitest
 pnpm build-storybook:test
 pnpm test:browser       # Playwright（CI 用静态 Storybook）
@@ -38,16 +39,16 @@ pnpm kavo validate --trace
 
 ## 验证状态
 
-| 项                | 结果                                                   |
-| ----------------- | ------------------------------------------------------ |
-| TypeScript        | `tsc --noEmit` 通过                                    |
-| ESLint + Prettier | 通过                                                   |
-| Vitest            | 138 tests / 25 files                                   |
-| Playwright        | 227 passed（Chromium、Firefox、WebKit、mobile-webkit） |
-| axe               | 31 个组件级扫描（light/dark）零 violation              |
-| ARIA snapshot     | Dialog、Tabs、Field                                    |
-| Knowledge trace   | 5 components + 1 pattern；46 个 must 行为，0 missing   |
-| Token             | 172 tokens，含 light/dark 对比度测试                   |
+| 项               | 结果                                                   |
+| ---------------- | ------------------------------------------------------ |
+| TypeScript       | `tsc --noEmit` 通过                                    |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                        |
+| Vitest           | 138 tests / 25 files                                   |
+| Playwright       | 227 passed（Chromium、Firefox、WebKit、mobile-webkit） |
+| axe              | 31 个组件级扫描（light/dark）零 violation              |
+| ARIA snapshot    | Dialog、Tabs、Field                                    |
+| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing   |
+| Token            | 172 tokens，含 light/dark 对比度测试                   |
 
 人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。
 

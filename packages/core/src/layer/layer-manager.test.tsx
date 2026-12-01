@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   registerLayer,
+  type DismissReason,
   __getLayerCountForTests,
   __getModalCountForTests,
   __resetLayerStackForTests,
@@ -27,16 +28,16 @@ function setup(): Setup {
 
   const node = document.createElement('div');
   node.innerHTML = '<button type="button">Inside</button>';
-  portal.appendChild(node);
+  portal.append(node);
 
   const secondNode = document.createElement('div');
   secondNode.innerHTML = '<button type="button">Second</button>';
-  portal.appendChild(secondNode);
+  portal.append(secondNode);
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.textContent = 'Trigger';
-  background.appendChild(trigger);
+  background.append(trigger);
 
   return { background, node, secondNode, trigger };
 }
@@ -59,8 +60,8 @@ describe('layer manager', () => {
 
   it('only dismisses the topmost layer on Escape', () => {
     const { node, secondNode } = setup();
-    const first = vi.fn();
-    const second = vi.fn();
+    const first = vi.fn<(reason: DismissReason) => void>();
+    const second = vi.fn<(reason: DismissReason) => void>();
     const unregisterFirst = registerLayer({
       nodeRef: { current: node },
       closeOnEscape: true,
@@ -85,8 +86,8 @@ describe('layer manager', () => {
 
   it('does not close lower layers when the top layer disables Escape', () => {
     const { node, secondNode } = setup();
-    const first = vi.fn();
-    const second = vi.fn();
+    const first = vi.fn<(reason: DismissReason) => void>();
+    const second = vi.fn<(reason: DismissReason) => void>();
     const unregisterFirst = registerLayer({
       nodeRef: { current: node },
       closeOnEscape: true,
@@ -108,7 +109,7 @@ describe('layer manager', () => {
 
   it('dismisses on outside pointer down and ignores inside/trigger presses', () => {
     const { node, trigger } = setup();
-    const onDismiss = vi.fn();
+    const onDismiss = vi.fn<(reason: DismissReason) => void>();
     const unregister = registerLayer({
       nodeRef: { current: node },
       triggerRef: { current: trigger },
@@ -130,9 +131,9 @@ describe('layer manager', () => {
 
   it('honors closeOnOutsidePress and onPointerDownOutside', () => {
     const { node } = setup();
-    const disabled = vi.fn();
-    const prevented = vi.fn();
-    const preventedDismiss = vi.fn();
+    const disabled = vi.fn<(reason: DismissReason) => void>();
+    const prevented = vi.fn<() => void>();
+    const preventedDismiss = vi.fn<(reason: DismissReason) => void>();
 
     const unregisterDisabled = registerLayer({
       nodeRef: { current: node },

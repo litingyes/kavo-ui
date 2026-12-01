@@ -12,7 +12,7 @@ describe('UI Field and Input', () => {
       </Field.Root>,
     );
 
-    const input = screen.getByLabelText(/Email/);
+    const input = screen.getByLabelText(/Email/u);
     const label = screen.getByText('Email').closest('label');
     expect(input).toHaveClass('kavo-input');
     expect(input).toHaveAttribute('data-size', 'md');

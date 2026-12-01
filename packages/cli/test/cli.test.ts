@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { entryKindLabel, entrySummary, printTable, statusLabel } from '../src/format';
 import { loadKnowledge } from '../src/knowledge';
 
+function requireFirst<T>(values: T[]): T {
+  const [first] = values;
+  if (first === undefined) throw new Error('Expected at least one item.');
+  return first;
+}
+
 describe('CLI knowledge loading', () => {
   it('resolves the generated knowledge bundle and repository root', () => {
     const { bundle, knowledgePath, repositoryRoot } = loadKnowledge();
@@ -28,9 +34,8 @@ describe('CLI formatting', () => {
 
   it('labels status and entry metadata', () => {
     const { bundle } = loadKnowledge();
-    const entry = bundle.components[0];
+    const entry = requireFirst(bundle.components);
     expect(entry).toBeDefined();
-    if (!entry) return;
 
     expect(statusLabel(entry.manifest.status)).toBe(entry.manifest.status);
     expect(entryKindLabel(entry)).toBe('component');

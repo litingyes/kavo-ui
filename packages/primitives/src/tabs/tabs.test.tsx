@@ -47,6 +47,12 @@ function Fixture({
   );
 }
 
+function ControlledTabs(): React.ReactElement {
+  const [value, setValue] = React.useState('overview');
+
+  return <Fixture value={value} onValueChange={setValue} />;
+}
+
 describe('Tabs', () => {
   it('tabs.roles tabs.selection: renders the APG roles and wires tabs to panels', () => {
     render(<Fixture />);
@@ -65,7 +71,7 @@ describe('Tabs', () => {
 
   it('tabs.selection: changes selection on click and hides inactive panels', async () => {
     const user = userEvent.setup();
-    const onValueChange = vi.fn();
+    const onValueChange = vi.fn<(value: string) => void>();
     render(<Fixture onValueChange={onValueChange} />);
 
     await user.click(screen.getByRole('tab', { name: 'Billing' }));
@@ -134,12 +140,7 @@ describe('Tabs', () => {
   it('tabs.controlled: supports controlled values', async () => {
     const user = userEvent.setup();
 
-    function Controlled(): React.ReactElement {
-      const [value, setValue] = React.useState('overview');
-      return <Fixture value={value} onValueChange={setValue} />;
-    }
-
-    render(<Controlled />);
+    render(<ControlledTabs />);
     await user.click(screen.getByRole('tab', { name: 'Billing' }));
     expect(screen.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true');
   });

@@ -13,6 +13,7 @@ const require = createRequire(import.meta.url);
 
 export function loadKnowledge(): LoadedKnowledge {
   const knowledgePath = require.resolve('@kavo/knowledge/knowledge.json');
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- generated bundle is validated by @kavo/knowledge before publish.
   const bundle = JSON.parse(readFileSync(knowledgePath, 'utf8')) as KnowledgeBundle;
   return {
     bundle,

@@ -16,7 +16,7 @@
 pnpm tokens:build
 pnpm knowledge:build
 pnpm typecheck
-pnpm lint
+pnpm check
 pnpm test
 pnpm build
 pnpm build-storybook
@@ -25,17 +25,17 @@ pnpm test:a11y
 pnpm kavo validate --trace
 ```
 
-| 层        | 工具                               | 阻断条件                                                |
-| --------- | ---------------------------------- | ------------------------------------------------------- |
-| 类型      | TypeScript                         | 任何错误                                                |
-| 静态      | ESLint + jsx-a11y                  | 任何 error                                              |
-| Token     | Vitest + culori                    | 对比度低于阈值                                          |
-| 单元/组件 | Vitest + Testing Library           | 任何失败                                                |
-| 知识      | Zod + Ajv + trace                  | schema 失败、文件缺失、story 缺失、testId 未命中        |
-| 浏览器    | Playwright Chromium/Firefox/WebKit | 任何失败                                                |
-| 无障碍    | axe-core                           | 组件相关规则任何 violation                              |
-| ARIA      | `toMatchAriaSnapshot`              | snapshot 不匹配                                         |
-| 自适应    | Playwright                         | 320px 横向滚动、RTL、forced-colors、reduced-motion 失败 |
+| 层        | 工具                                | 阻断条件                                                |
+| --------- | ----------------------------------- | ------------------------------------------------------- |
+| 类型      | TypeScript                          | 任何错误                                                |
+| 静态      | Vite+（Oxlint + Oxfmt + landmines） | 任何 error 或格式差异                                   |
+| Token     | Vitest + culori                     | 对比度低于阈值                                          |
+| 单元/组件 | Vitest + Testing Library            | 任何失败                                                |
+| 知识      | Zod + Ajv + trace                   | schema 失败、文件缺失、story 缺失、testId 未命中        |
+| 浏览器    | Playwright Chromium/Firefox/WebKit  | 任何失败                                                |
+| 无障碍    | axe-core                            | 组件相关规则任何 violation                              |
+| ARIA      | `toMatchAriaSnapshot`               | snapshot 不匹配                                         |
+| 自适应    | Playwright                          | 320px 横向滚动、RTL、forced-colors、reduced-motion 失败 |
 
 ## 3. 人工门禁
 
@@ -56,7 +56,7 @@ Stable 之前必须完成：
 checkout
   → pnpm install --frozen-lockfile
   → pnpm typecheck
-  → pnpm lint
+  → pnpm check
   → pnpm test（含 traceability + contrast）
   → pnpm build
   → pnpm build-storybook:test
@@ -64,6 +64,8 @@ checkout
   → pnpm test:browser（CI=1，静态 Storybook；axe/ARIA/keyboard/adapt）
   → pnpm kavo validate --trace
 ```
+
+提交前由 `.vite-hooks/pre-commit` 执行 `vp staged`，只检查暂存文件；CI 运行全量 `pnpm check`。
 
 `build-storybook:test` 与 `build-storybook` 的区别：
 

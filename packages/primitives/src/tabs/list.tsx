@@ -36,7 +36,7 @@ export const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(function
           event.target instanceof HTMLElement
             ? event.target.closest<HTMLElement>('[role="tab"]')
             : null;
-        const nextValue = target?.getAttribute('data-value');
+        const nextValue = target?.dataset.value;
         if (nextValue && !target?.hasAttribute('disabled')) {
           event.preventDefault();
           setValue(nextValue);

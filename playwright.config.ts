@@ -21,14 +21,15 @@ export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: true,
   forbidOnly: isCI,
-  retries: isCI ? 1 : 0,
+  // Landmines policy: a test that passes on rerun is a flake to fix, not retry.
+  retries: 0,
   workers: isCI ? 2 : undefined,
   reporter: isCI
     ? [['github'], ['html', { open: 'never' }]]
     : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://127.0.0.1:6006',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
   },
   expect: {
     toHaveScreenshot: {

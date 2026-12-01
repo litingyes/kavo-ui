@@ -35,6 +35,14 @@ function Form({
   );
 }
 
+function ControlledInput(): React.ReactElement {
+  const [value, setValue] = React.useState('hello');
+
+  return (
+    <Input aria-label="Name" value={value} onChange={(event) => setValue(event.target.value)} />
+  );
+}
+
 describe('Field and Input', () => {
   it('field.label-association input.label-association: associates the label with the input', () => {
     render(<Form />);
@@ -84,14 +92,7 @@ describe('Field and Input', () => {
   });
 
   it('input.controlled: supports controlled input values', () => {
-    function Controlled(): React.ReactElement {
-      const [value, setValue] = React.useState('hello');
-      return (
-        <Input aria-label="Name" value={value} onChange={(event) => setValue(event.target.value)} />
-      );
-    }
-
-    render(<Controlled />);
+    render(<ControlledInput />);
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('hello');
   });
 });

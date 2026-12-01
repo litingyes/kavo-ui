@@ -14,7 +14,7 @@ export interface TraceResult {
 export function traceEntry(entry: KnowledgeEntry, root = process.cwd()): TraceResult {
   const rules =
     entry.manifest.kind === 'component' ? entry.manifest.behavior : entry.manifest.behaviors;
-  const ids = [...new Set(rules.flatMap((rule) => rule.testIds))].sort();
+  const ids = [...new Set(rules.flatMap((rule) => rule.testIds))].toSorted();
 
   const contents = entry.paths.testFiles.map((file) => {
     try {

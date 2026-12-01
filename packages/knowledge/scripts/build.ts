@@ -8,16 +8,15 @@ import { hasErrors, validateBundle } from '../src/validate';
 const outputDirectory = join(REPOSITORY_ROOT, 'packages/knowledge/dist');
 const { components, patterns } = loadKnowledgeSources();
 
-const componentsWithApi: ComponentEntry[] = components.map((entry) => ({
-  ...entry,
-  api: extractApi(entry.paths.source),
-}));
+const componentsWithApi: ComponentEntry[] = components.map((entry) =>
+  Object.assign({}, entry, { api: extractApi(entry.paths.source) }),
+);
 
 const bundle: KnowledgeBundle = {
   schemaVersion: '0.1.0',
   generator: '@kavo/knowledge',
-  components: componentsWithApi.sort((a, b) => a.id.localeCompare(b.id)),
-  patterns: patterns.sort((a, b) => a.id.localeCompare(b.id)),
+  components: componentsWithApi.toSorted((a, b) => a.id.localeCompare(b.id)),
+  patterns: patterns.toSorted((a, b) => a.id.localeCompare(b.id)),
 };
 
 const results = validateBundle(bundle, { root: REPOSITORY_ROOT });
@@ -49,7 +48,7 @@ await Promise.all([
   ),
   ...bundle.patterns.map((entry) =>
     writeFile(
-      join(outputDirectory, 'patterns', `${entry.id.replace(/\//g, '-')}.json`),
+      join(outputDirectory, 'patterns', `${entry.id.replaceAll('/', '-')}.json`),
       `${JSON.stringify(entry, null, 2)}\n`,
     ),
   ),

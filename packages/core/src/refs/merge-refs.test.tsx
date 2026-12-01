@@ -6,7 +6,7 @@ import { mergeRefs, useComposedRefs } from './merge-refs';
 describe('mergeRefs', () => {
   it('writes to object refs and calls callback refs', () => {
     const objectRef = React.createRef<HTMLDivElement>();
-    const callbackRef = vi.fn();
+    const callbackRef = vi.fn<(node: HTMLDivElement | null) => void>();
     const ref = mergeRefs(objectRef, callbackRef);
 
     const { unmount } = render(<div ref={ref} data-testid="target" />);
@@ -21,7 +21,7 @@ describe('mergeRefs', () => {
 
   it('composes refs in a hook', () => {
     const objectRef = React.createRef<HTMLButtonElement>();
-    const callbackRef = vi.fn();
+    const callbackRef = vi.fn<(node: HTMLButtonElement | null) => void>();
 
     function Fixture(): React.ReactElement {
       const ref = useComposedRefs(objectRef, callbackRef);

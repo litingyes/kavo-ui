@@ -34,7 +34,7 @@ function childDirectories(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => join(directory, entry.name))
-    .sort();
+    .toSorted();
 }
 
 function formatIssues(
@@ -76,9 +76,9 @@ export function loadComponentDirectory(directory: string): ComponentEntry {
       directory: repoRelative(directory),
       source: repoRelative(source),
       guide: repoRelative(guide),
-      examples: examples.map(repoRelative),
+      examples: examples.map((example) => repoRelative(example)),
       storyFile: repoRelative(storyFile),
-      testFiles: testFiles.map(repoRelative),
+      testFiles: testFiles.map((file) => repoRelative(file)),
     },
   };
 }
@@ -111,9 +111,9 @@ export function loadPatternDirectory(directory: string): PatternEntry {
       directory: repoRelative(directory),
       source: '',
       guide: repoRelative(guide),
-      examples: examples.map(repoRelative),
+      examples: examples.map((example) => repoRelative(example)),
       storyFile: repoRelative(storyFile),
-      testFiles: testFiles.map(repoRelative),
+      testFiles: testFiles.map((file) => repoRelative(file)),
     },
   };
 }
@@ -127,8 +127,12 @@ export function loadKnowledgeSources(options: LoadOptions = {}): {
   const patternsDirectory =
     options.patternsDirectory ?? join(REPOSITORY_ROOT, 'packages/knowledge/patterns');
 
-  const components = childDirectories(componentsDirectory).map(loadComponentDirectory);
-  const patterns = childDirectories(patternsDirectory).map(loadPatternDirectory);
+  const components = childDirectories(componentsDirectory).map((directory) =>
+    loadComponentDirectory(directory),
+  );
+  const patterns = childDirectories(patternsDirectory).map((directory) =>
+    loadPatternDirectory(directory),
+  );
 
   return { components, patterns };
 }

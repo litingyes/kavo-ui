@@ -11,9 +11,15 @@ function buildBundle(): KnowledgeBundle {
   return {
     schemaVersion: '0.1.0',
     generator: '@kavo/knowledge',
-    components: components.map((entry) => ({ ...entry, api: [] })),
+    components: components.map((entry) => Object.assign({}, entry, { api: [] })),
     patterns,
   };
+}
+
+function requireEntry<T extends { id: string }>(entries: T[], id: string): T {
+  const entry = entries.find((candidate) => candidate.id === id);
+  if (!entry) throw new Error(`Expected the ${id} entry in the knowledge bundle.`);
+  return entry;
 }
 
 describe('knowledge bundle', () => {
@@ -45,9 +51,7 @@ describe('knowledge bundle', () => {
 
   it('traces all dialog behaviors to test files', () => {
     const bundle = buildBundle();
-    const dialog = bundle.components.find((entry) => entry.id === 'dialog');
-    expect(dialog).toBeDefined();
-    if (!dialog) return;
+    const dialog = requireEntry(bundle.components, 'dialog');
 
     const trace = traceEntry(dialog, REPOSITORY_ROOT);
     expect(trace.missing).toEqual([]);
@@ -68,9 +72,7 @@ describe('knowledge bundle', () => {
 
   it('renders focused markdown sections', () => {
     const bundle = buildBundle();
-    const dialog = bundle.components.find((entry) => entry.id === 'dialog');
-    expect(dialog).toBeDefined();
-    if (!dialog) return;
+    const dialog = requireEntry(bundle.components, 'dialog');
 
     const markdown = renderEntryMarkdown(dialog, ['intent', 'accessibility', 'verification']);
     expect(markdown).toContain('# Dialog');

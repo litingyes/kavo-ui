@@ -2,11 +2,7 @@ import { expect, test } from '@playwright/test';
 import { gotoStory, isInsideDialog, isStoryRootInert, pressTab } from './utils';
 
 test.describe('Dialog', () => {
-  test('opens with focus management, inert background and scroll lock', async ({
-    page,
-    browserName,
-    isMobile,
-  }) => {
+  test('opens with focus management, inert background and scroll lock', async ({ page }) => {
     await gotoStory(page, 'components-dialog--default');
     const trigger = page.getByRole('button', { name: 'Open dialog' });
     await trigger.click();
@@ -20,19 +16,27 @@ test.describe('Dialog', () => {
     expect(await isStoryRootInert(page)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('hidden');
 
-    if (!isMobile) {
-      await pressTab(page, browserName);
-      await expect(page.getByRole('button', { name: 'Send invite' })).toBeFocused();
-      await pressTab(page, browserName);
-      await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
-      await pressTab(page, browserName, true);
-      await expect(page.getByRole('button', { name: 'Send invite' })).toBeFocused();
-    }
-
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
     expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  });
+
+  test('traps focus inside the dialog', async ({ page, browserName, isMobile }) => {
+    test.skip(isMobile, 'Mobile Safari does not expose button focus through Tab.');
+
+    await gotoStory(page, 'components-dialog--default');
+    await page.getByRole('button', { name: 'Open dialog' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
+
+    await pressTab(page, browserName);
+    await expect(page.getByRole('button', { name: 'Send invite' })).toBeFocused();
+    await pressTab(page, browserName);
+    await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await pressTab(page, browserName, true);
+    await expect(page.getByRole('button', { name: 'Send invite' })).toBeFocused();
   });
 
   test('defaultOpen story is already modal', async ({ page }) => {

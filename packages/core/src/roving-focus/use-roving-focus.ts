@@ -59,10 +59,10 @@ export function useRovingFocus({
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
           const visualStep = event.key === 'ArrowRight' ? 1 : -1;
           const direction = dir === 'rtl' ? -1 : 1;
-          nextIndex = (currentIndex < 0 ? 0 : currentIndex) + visualStep * direction;
+          nextIndex = Math.max(0, currentIndex) + visualStep * direction;
         }
       } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-        nextIndex = (currentIndex < 0 ? 0 : currentIndex) + (event.key === 'ArrowDown' ? 1 : -1);
+        nextIndex = Math.max(0, currentIndex) + (event.key === 'ArrowDown' ? 1 : -1);
       }
 
       if (event.key === 'Home') nextIndex = 0;

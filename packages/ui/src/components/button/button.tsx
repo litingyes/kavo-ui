@@ -30,6 +30,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   },
   ref,
 ) {
+  // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- boolean OR: either flag disables the button.
   const isDisabled = disabled || loading;
 
   return (

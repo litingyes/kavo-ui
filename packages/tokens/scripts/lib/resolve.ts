@@ -22,7 +22,7 @@ export function resolveValue(
   stack: string[] = [],
 ): unknown {
   if (typeof value === 'string') {
-    const match = /^\{([^}]+)\}$/.exec(value);
+    const match = /^\{([^}]+)\}$/u.exec(value);
     if (!match) return value;
 
     const reference = match[1];

@@ -20,7 +20,7 @@ describe('DTCG flattening', () => {
     expect(all.length).toBeGreaterThan(100);
     for (const token of all) {
       expect(token.type, token.path).toBeTruthy();
-      expect(token.path, token.path).not.toMatch(/^\$/);
+      expect(token.path, token.path).not.toMatch(/^\$/u);
     }
   });
 
@@ -47,9 +47,9 @@ describe('DTCG flattening', () => {
 describe('alias resolution', () => {
   it('resolves semantic aliases to primitive values', () => {
     const records = buildTokenRecords(sources);
-    expect(records['color.canvas']?.value).toMatch(/^oklch\(/);
-    expect(records['color.canvas']?.darkValue).toMatch(/^oklch\(/);
-    expect(records['color.text-primary']?.value).toMatch(/^oklch\(/);
+    expect(records['color.canvas']?.value).toMatch(/^oklch\(/u);
+    expect(records['color.canvas']?.darkValue).toMatch(/^oklch\(/u);
+    expect(records['color.text-primary']?.value).toMatch(/^oklch\(/u);
     expect(records['button.radius']?.value).toBe(records['radius.md']?.value);
   });
 
@@ -58,18 +58,18 @@ describe('alias resolution', () => {
       a: { $type: 'color', $value: '{b}' },
       b: { $type: 'color', $value: '{a}' },
     });
-    expect(() => resolveTokens(tokens, createLookup(tokens))).toThrow(/Circular token reference/);
+    expect(() => resolveTokens(tokens, createLookup(tokens))).toThrow(/Circular token reference/u);
   });
 
   it('detects missing references', () => {
     const tokens = flattenTokens({
       a: { $type: 'color', $value: '{color.missing}' },
     });
-    expect(() => resolveTokens(tokens, createLookup(tokens))).toThrow(/Unknown token reference/);
+    expect(() => resolveTokens(tokens, createLookup(tokens))).toThrow(/Unknown token reference/u);
   });
 
   it('detects tokens without a type', () => {
-    expect(() => flattenTokens({ a: { $value: '#fff' } })).toThrow(/missing a \$type/);
+    expect(() => flattenTokens({ a: { $value: '#fff' } })).toThrow(/missing a \$type/u);
   });
 });
 

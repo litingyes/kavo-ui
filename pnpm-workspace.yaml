@@ -4,3 +4,9 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+# @interfere/landmines declares an `oxlint` peer, but Oxlint ships inside
+# vite-plus and is not a direct dependency by design.
+peerDependencyRules:
+  ignoreMissing:
+    - oxlint

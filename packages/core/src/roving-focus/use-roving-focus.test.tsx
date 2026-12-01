@@ -42,7 +42,7 @@ function focusA(): void {
 describe('useRovingFocus', () => {
   it('moves horizontally and skips disabled items', async () => {
     const user = userEvent.setup();
-    const onMove = vi.fn();
+    const onMove = vi.fn<(value: string, element: HTMLElement) => void>();
     render(<Fixture onMove={onMove} />);
     focusA();
 

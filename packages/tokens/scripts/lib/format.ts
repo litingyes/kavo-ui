@@ -88,7 +88,7 @@ function formatShadow(value: unknown): string {
       const { color, offsetX, offsetY, blur, spread } = record;
       for (const field of [color, offsetX, offsetY, blur, spread]) {
         if (typeof field !== 'string' && typeof field !== 'number') {
-          throw new Error('Shadow fields must be strings or numbers.');
+          throw new TypeError('Shadow fields must be strings or numbers.');
         }
       }
       return `${String(offsetX)} ${String(offsetY)} ${String(blur)} ${String(spread)} ${String(color)}`;
@@ -150,7 +150,7 @@ export function buildTokenRecords(sources: TokenSources): TokenRecord {
   add(resolved.component, 'component');
 
   const sorted: TokenRecord = {};
-  for (const path of Object.keys(records).sort()) {
+  for (const path of Object.keys(records).toSorted()) {
     const record = records[path];
     if (record) sorted[path] = record;
   }

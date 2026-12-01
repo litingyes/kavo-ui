@@ -4,7 +4,7 @@ import { getCollectionItems } from './collection';
 function createContainer(html: string): HTMLElement {
   const container = document.createElement('div');
   container.innerHTML = html;
-  document.body.appendChild(container);
+  document.body.append(container);
   return container;
 }
 

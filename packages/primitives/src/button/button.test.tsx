@@ -20,7 +20,7 @@ describe('Button', () => {
 
   it('button.keyboard-activation: calls onClick and composes native keyboard activation', async () => {
     const user = userEvent.setup();
-    const onClick = vi.fn();
+    const onClick = vi.fn<(event: React.MouseEvent<HTMLButtonElement>) => void>();
     render(<Button onClick={onClick}>Save</Button>);
 
     await user.click(screen.getByRole('button', { name: 'Save' }));
@@ -33,7 +33,7 @@ describe('Button', () => {
 
   it('button.disabled: exposes disabled state and does not fire', async () => {
     const user = userEvent.setup();
-    const onClick = vi.fn();
+    const onClick = vi.fn<(event: React.MouseEvent<HTMLButtonElement>) => void>();
     render(
       <Button disabled onClick={onClick}>
         Save

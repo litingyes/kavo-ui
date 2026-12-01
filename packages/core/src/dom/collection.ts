@@ -17,9 +17,9 @@ export function getCollectionItems(
   return Array.from(container.querySelectorAll<HTMLElement>(selector))
     .map((element) => ({
       element,
-      value: element.getAttribute('data-value') ?? '',
+      value: element.dataset.value ?? '',
       disabled:
-        element.hasAttribute('data-disabled') ||
+        element.dataset.disabled !== undefined ||
         element.hasAttribute('disabled') ||
         element.getAttribute('aria-disabled') === 'true',
     }))

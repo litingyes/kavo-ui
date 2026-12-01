@@ -22,7 +22,7 @@ describe('Portal', () => {
 
   it('supports a custom container', () => {
     const container = document.createElement('div');
-    document.body.appendChild(container);
+    document.body.append(container);
 
     render(
       <Portal container={container}>

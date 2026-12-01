@@ -11,7 +11,7 @@ import {
 export const PatternManifest = z
   .object({
     $schema: z.string().min(1),
-    id: z.string().regex(/^[a-z0-9]+(?:[/-][a-z0-9]+)*$/),
+    id: z.string().regex(/^[a-z0-9]+(?:[/-][a-z0-9]+)*$/u),
     kind: z.literal('pattern'),
     version: z.string().min(1),
     status: ComponentStatus,

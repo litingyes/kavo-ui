@@ -44,13 +44,13 @@ export function flattenTokens(tree: TokenNode, inheritedType?: string): FlatToke
   };
 
   walk(tree, '', inheritedType);
-  return tokens.sort((a, b) => a.path.localeCompare(b.path));
+  return tokens.toSorted((a, b) => a.path.localeCompare(b.path));
 }
 
 export function cssVarFor(path: string): string {
   const normalized = path
     .toLowerCase()
-    .replace(/[^a-z0-9-]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replaceAll(/[^a-z0-9-]+/gu, '-')
+    .replaceAll(/^-+|-+$/gu, '');
   return `--kavo-${normalized}`;
 }

@@ -19,6 +19,12 @@ const SECTIONS: RenderSection[] = [
   'verification',
 ];
 
+const SECTION_SET: ReadonlySet<string> = new Set(SECTIONS);
+
+function isRenderSection(value: string): value is RenderSection {
+  return SECTION_SET.has(value);
+}
+
 function findEntry(entries: KnowledgeEntry[], id: string): KnowledgeEntry | undefined {
   return entries.find((entry) => entry.id === id);
 }
@@ -69,13 +75,13 @@ export const inspectCommand = defineCommand({
         .split(',')
         .map((section) => section.trim())
         .filter(Boolean);
-      const unknown = requested.filter((section) => !SECTIONS.includes(section as RenderSection));
+      const unknown = requested.filter((section) => !isRenderSection(section));
       if (unknown.length > 0) {
         console.error(pc.red(`Unknown section(s): ${unknown.join(', ')}`));
         process.exitCode = 1;
         return;
       }
-      sections = requested as RenderSection[];
+      sections = requested.filter((section) => isRenderSection(section));
     }
 
     console.log(renderEntryMarkdown(entry, sections));

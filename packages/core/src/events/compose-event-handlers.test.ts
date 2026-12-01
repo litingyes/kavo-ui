@@ -18,7 +18,7 @@ describe('composeEventHandlers', () => {
   });
 
   it('skips the internal handler when the consumer prevents default', () => {
-    const internal = vi.fn();
+    const internal = vi.fn<(event: FakeEvent) => void>();
     const handler = composeEventHandlers<FakeEvent>(undefined, internal);
 
     handler({ defaultPrevented: true });
@@ -26,7 +26,7 @@ describe('composeEventHandlers', () => {
   });
 
   it('can opt out of the default-prevented check', () => {
-    const internal = vi.fn();
+    const internal = vi.fn<(event: FakeEvent) => void>();
     const handler = composeEventHandlers<FakeEvent>(undefined, internal, {
       checkForDefaultPrevented: false,
     });
@@ -37,6 +37,7 @@ describe('composeEventHandlers', () => {
 
   it('tolerates missing handlers', () => {
     expect(() =>
+      // oxlint-disable-next-line unicorn/no-useless-undefined -- passing no handlers is the case under test.
       composeEventHandlers<FakeEvent>(undefined, undefined)({ defaultPrevented: false }),
     ).not.toThrow();
   });

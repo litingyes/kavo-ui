@@ -16,7 +16,7 @@ import {
 export const ComponentManifest = z
   .object({
     $schema: z.string().min(1),
-    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u),
     kind: z.literal('component'),
     version: z.string().min(1),
     status: ComponentStatus,
