@@ -1,0 +1,79 @@
+---
+name: kavo-ui
+description: Build production UI with Kavo, an agent-native design system. Use when creating or modifying UI in a project that depends on @kavo/ui, or when the user asks for Kavo components, tokens, patterns, or validation.
+---
+
+# Kavo UI
+
+Kavo is an agent-native design system. Components are crafted and maintained; pages are composed
+from them. Do not reimplement a component that Kavo already provides.
+
+## Workflow
+
+1. **Inspect the project.** Confirm it uses Kavo (`@kavo/ui`, `@kavo/tokens`) and which components
+   are available. If not, do not add Kavo silently.
+2. **Search before building.** Use the CLI to find a component or pattern:
+   ```bash
+   pnpm kavo search "confirmation dialog"
+   ```
+3. **Read the focused knowledge.** Inspect only what the task needs:
+   ```bash
+   pnpm kavo inspect dialog --section intent,behavior,accessibility,api
+   ```
+4. **Compose existing parts.** Prefer `@kavo/ui` components and documented compositions. Use
+   `@kavo/primitives` only when you need unstyled behavior.
+5. **Use tokens.** No raw colors, radii, shadows or durations when a token exists. Theme through
+   `data-kavo-theme` and semantic tokens.
+6. **Validate.**
+   ```bash
+   pnpm kavo validate --trace
+   ```
+   Also run the project's typecheck, tests and Storybook/browser checks.
+7. **Check accessibility behavior.** Do not delete focus styles, do not put `role="button"` on a
+   `div`, and make sure Dialog has a Title or `aria-label`.
+
+## Rules
+
+- **Never reimplement** Button, Field, Input, Tabs, Dialog or their documented behavior.
+- **Native first.** Use a native button/input; ARIA is for composite and overlay widgets.
+- **Dialog.** Render `Dialog.Title` or pass `aria-label`. Put `Dialog.Content` inside
+  `Dialog.Portal`. Use `role="alertdialog"`, `closeOnOutsidePress={false}` and `initialFocusRef` for
+  destructive confirmations.
+- **Tabs.** Give `Tabs.List` an `aria-label`. Use tabs for related panels, not page navigation.
+- **Field.** Always render a label. Do not use placeholder text as a label. Keep `Field.Error`
+  content specific about how to fix the value.
+- **Button.** Keep the accessible name stable while loading. Icon-only buttons need `aria-label`.
+- **State hooks.** Style with `data-variant`, `data-size`, `data-state`, `data-disabled`,
+  `data-loading`, `data-invalid`, `data-orientation`.
+- **Do not add `asChild`/polymorphic APIs** in v0.1; compose with explicit parts.
+- **Do not mark a component stable** without manual evidence.
+
+## Component index (v0.1 beta)
+
+| id                       | Use for                                      |
+| ------------------------ | -------------------------------------------- |
+| `button`                 | actions, submit, dialog footer               |
+| `field`                  | label + description + error + control wiring |
+| `input`                  | single-line text/email/password/search       |
+| `tabs`                   | related panels, settings sections            |
+| `dialog`                 | focused forms, confirmations, modal content  |
+| `confirmation` (pattern) | destructive/irreversible confirmation        |
+
+## Anti-patterns
+
+- A raw `<button>` where `<Button>` exists.
+- A `div` with `role="button"` and a click handler.
+- Hardcoded hex colors or px radii instead of tokens.
+- Placeholder-only labels.
+- Dialog without an accessible name.
+- Positive `tabIndex` values.
+- `aria-hidden` on a focusable element.
+- Removing focus outlines without an equally visible replacement.
+- Using tabs for page navigation.
+- Assuming axe passing means the component is accessible.
+
+## Status
+
+The pilot components are **beta**. Stable requires automated checks plus a recorded
+VoiceOver/Safari review. If the project pins an older Kavo version, inspect the generated
+`knowledge.json` rather than relying on this file.

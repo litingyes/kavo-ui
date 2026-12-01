@@ -1,0 +1,79 @@
+# AGENTS.md
+
+Repository-level guidance for humans and coding agents working on Kavo UI.
+
+## What this repo is
+
+Kavo is an agent-native UI system. It has four layers:
+
+1. `@kavo/core` + `@kavo/primitives` — interaction runtime and unstyled components.
+2. `@kavo/tokens` + `@kavo/ui` — design tokens, themes, and styled components.
+3. `@kavo/knowledge` — schemas, manifests, guides, generated API data.
+4. `@kavo/cli` + `skills/kavo-ui` — agent-facing retrieval and validation.
+
+## Commands
+
+```bash
+pnpm install
+pnpm tokens:build
+pnpm knowledge:schemas
+pnpm knowledge:build
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm test:a11y
+pnpm test:browser
+pnpm test:browser:ci
+pnpm build
+pnpm build-storybook
+pnpm build-storybook:test
+pnpm storybook
+pnpm kavo <command>
+```
+
+## Browser tests
+
+- Playwright browsers live in `node_modules/.playwright-browsers` locally. Install with
+  `PLAYWRIGHT_BROWSERS_PATH=node_modules/.playwright-browsers pnpm exec playwright install chromium firefox webkit`.
+- Run against a test Storybook build: `pnpm build-storybook:test && pnpm test:browser`. The test build
+  disables the Storybook a11y addon because its in-preview axe run crashes Firefox on some Dialog
+  stories; Playwright runs axe itself, so the gate is not weakened.
+- WebKit headless only tabs to buttons with Option+Tab. Tests use `pressTab` in `tests/browser/utils.ts`.
+- Firefox in restricted local sandboxes needs the sandbox prefs in `playwright.config.ts`; CI does not.
+
+## Rules
+
+- **Knowledge first.** Before building a component, inspect the manifest and guide in `packages/knowledge/components/`.
+- **Do not reimplement an existing component.** Use `@kavo/ui` or `@kavo/primitives`.
+- **Use tokens.** No raw colors, radii, shadows, or durations in component CSS when a token exists.
+- **Use native HTML first.** No `div role="button"`; no ARIA that duplicates native semantics.
+- **Every behavior has a test.** Add the behavior id to the manifest and a matching test id.
+- **Accessibility is a gate, not a checkbox.** axe is necessary but not sufficient; keyboard, focus, ARIA snapshot, and manual evidence matter.
+- **Update the manifest with the code.** If a prop, state, data attribute, or behavior changes, update `component.json`, `guide.mdx`, stories, and tests in the same change.
+- **Do not hand-edit generated files.** `packages/knowledge/schema/*.schema.json`, `packages/tokens/dist/*`, and `packages/knowledge/dist/*` are generated. Change the source schema or token JSON instead.
+- **Do not use `asChild` or polymorphic APIs in v0.1.** Compose with explicit parts.
+- **Do not mark a component `stable` without manual VoiceOver evidence.**
+
+## Package conventions
+
+- All packages are `private: true` in v0.1.
+- Public packages: `@kavo/tokens`, `@kavo/ui`, `@kavo/primitives`, `@kavo/knowledge`, `@kavo/cli`.
+- Internal: `@kavo/core`.
+- React peer range: `^18.2.0 || ^19.0.0`.
+- TypeScript 6.0.3 is pinned because `typescript-eslint` currently supports `<6.1.0`.
+- Use `forwardRef` for all public components.
+- Stories live next to components in `packages/ui/src/components/<name>/`.
+- Component tests use `getByRole` / `getByLabelText`, never CSS class selectors for behavior.
+
+## Adding a component
+
+1. Add a manifest and guide under `packages/knowledge/components/<id>/`.
+2. Add the primitive under `packages/primitives/src/<id>/`.
+3. Add the styled component, CSS, stories, and tests under `packages/ui/src/components/<id>/`.
+4. Add the component to `packages/ui/src/index.ts` and `packages/knowledge/components/index.ts` if needed.
+5. Add browser coverage under `tests/browser/`.
+6. Run `pnpm kavo validate --trace`.
+
+## Commit style
+
+Conventional Commits, one logical change per commit. Do not push or publish unless explicitly asked.

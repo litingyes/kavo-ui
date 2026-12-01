@@ -1,0 +1,67 @@
+# Kavo Roadmap
+
+## v0.1 — 已完成（Pilot Slice）
+
+已交付：
+
+- pnpm monorepo、TypeScript、ESLint、Prettier、Vitest、Playwright、CI。
+- DTCG token 三层 + Ink & Cobalt light/dark。
+- Interaction Runtime：state/events/refs/id/focus/layer/portal/presence/roving focus。
+- Button、Field、Input、Tabs、Dialog primitives + styled UI。
+- Knowledge Schema v0.1、5 个 component manifest、confirmation pattern。
+- API 从 TypeScript 源码生成，`knowledge.json` 供 CLI/Storybook 消费。
+- CLI：list/search/inspect/validate --trace。
+- Storybook 组件工作台、英文组件指南、中文战略文档。
+- 质量门槛：beta；stable 需要人工 VoiceOver 证据。
+- 验证：138 Vitest、227 Playwright（四项目）、31 个 axe 扫描、3 个 ARIA snapshot、46 个 must 行为 0 missing。
+
+**明确不包含**：Select、Combobox、DatePicker、DataTable、Checkbox、Switch、RadioGroup、Accordion、Popover、Tooltip、DropdownMenu、MCP、Registry、npm 发布、独立 docs 站点、视觉回归 CI。
+
+## v0.2 — 第二批组件与 Pattern
+
+组件：
+
+- Checkbox、Switch、RadioGroup、Accordion、ToggleGroup。
+- Popover、Tooltip、DropdownMenu。
+- Select、Combobox；这是对 Collection / Typeahead / positioning 的真正压力测试。
+
+Pattern：
+
+- Settings Form。
+- CRUD / User Management（依赖 DataTable、Checkbox、Dropdown）。
+- 多步表单 / Onboarding。
+
+基础设施：
+
+- registration-based Collection（如果 Select/Menu 证明需要）。
+- Floating UI positioning adapter（仅内部，不暴露上游 API）。
+- 更完整的 `kavo lint`：检查 raw button/input、硬编码颜色、缺失 label、Dialog 无 Title。
+- Registry 兼容层：Patterns/Blocks 通过 shadcn 兼容 registry 安装。
+
+## v0.3 — Agent Interface
+
+- MCP Server：`search`、`get_component`、`get_pattern`、`get_recipe`、`get_project_context`、`validate`。
+- Skills 打包与安装流程。
+- CLI `init`（项目初始化）与项目级 `validate`。
+- `knowledge.json` 的版本/兼容性策略。
+
+## v0.4 — Production Validation
+
+- Visual regression：本地 + CI Linux baseline；Playwright/Storybook。
+- 跨浏览器 CI 矩阵扩大；Safari/VoiceOver 人工抽查。
+- NVDA + Firefox（Windows）、TalkBack + Android、iOS VoiceOver 真机。
+- Agent UI Evaluation Benchmark：20 个真实业务任务，对比使用/不使用 Kavo 的产出质量。
+- 组件健康度面板：registry/status/evidence 可视化。
+
+## 长期方向
+
+- 从 Base UI/React Aria 参考实现逐步转向自研 interaction kernel；保持公共 API 稳定。
+- 多框架评估（仅在 React 版本成熟后）。
+- 主题/品牌定制基于 token，不无限增加组件变体。
+
+## 原则
+
+- 先质量，后数量。
+- 先契约，后抽象。
+- 先证据，后 stable。
+- Agent Context 是核心产品能力，不是文档附属品。
