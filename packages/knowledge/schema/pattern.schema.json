@@ -22,7 +22,12 @@
     },
     "status": {
       "type": "string",
-      "enum": ["experimental", "beta", "stable", "deprecated"]
+      "enum": [
+        "experimental",
+        "beta",
+        "stable",
+        "deprecated"
+      ]
     },
     "identity": {
       "type": "object",
@@ -43,7 +48,10 @@
           }
         }
       },
-      "required": ["name", "summary"]
+      "required": [
+        "name",
+        "summary"
+      ]
     },
     "intent": {
       "type": "object",
@@ -82,11 +90,16 @@
                 "type": "boolean"
               }
             },
-            "required": ["id", "reason"]
+            "required": [
+              "id",
+              "reason"
+            ]
           }
         }
       },
-      "required": ["useWhen"]
+      "required": [
+        "useWhen"
+      ]
     },
     "requirements": {
       "type": "object",
@@ -107,7 +120,9 @@
           }
         }
       },
-      "required": ["components"]
+      "required": [
+        "components"
+      ]
     },
     "structure": {
       "minItems": 1,
@@ -124,7 +139,10 @@
             "minLength": 1
           }
         },
-        "required": ["part", "description"]
+        "required": [
+          "part",
+          "description"
+        ]
       }
     },
     "behaviors": {
@@ -143,11 +161,22 @@
           },
           "source": {
             "type": "string",
-            "enum": ["html", "wai-aria", "apg", "wcag", "kavo", "optional"]
+            "enum": [
+              "html",
+              "wai-aria",
+              "apg",
+              "wcag",
+              "kavo",
+              "optional"
+            ]
           },
           "level": {
             "type": "string",
-            "enum": ["must", "should", "may"]
+            "enum": [
+              "must",
+              "should",
+              "may"
+            ]
           },
           "configurable": {
             "default": false,
@@ -162,7 +191,12 @@
             }
           }
         },
-        "required": ["id", "description", "source", "level"]
+        "required": [
+          "id",
+          "description",
+          "source",
+          "level"
+        ]
       }
     },
     "responsive": {
@@ -197,7 +231,9 @@
           }
         }
       },
-      "required": ["guide"]
+      "required": [
+        "guide"
+      ]
     },
     "verification": {
       "type": "object",
@@ -256,7 +292,10 @@
                   },
                   "result": {
                     "type": "string",
-                    "enum": ["pass", "fail"]
+                    "enum": [
+                      "pass",
+                      "fail"
+                    ]
                   },
                   "notes": {
                     "default": "",
@@ -270,18 +309,29 @@
                     }
                   }
                 },
-                "required": ["date", "environment", "reviewer", "result"]
+                "required": [
+                  "date",
+                  "environment",
+                  "reviewer",
+                  "result"
+                ]
               }
             }
           },
-          "required": ["axe"]
+          "required": [
+            "axe"
+          ]
         },
         "visual": {
           "default": false,
           "type": "boolean"
         }
       },
-      "required": ["storyFile", "stories", "a11y"]
+      "required": [
+        "storyFile",
+        "stories",
+        "a11y"
+      ]
     }
   },
   "required": [

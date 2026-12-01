@@ -22,7 +22,12 @@
     },
     "status": {
       "type": "string",
-      "enum": ["experimental", "beta", "stable", "deprecated"]
+      "enum": [
+        "experimental",
+        "beta",
+        "stable",
+        "deprecated"
+      ]
     },
     "identity": {
       "type": "object",
@@ -56,7 +61,11 @@
           }
         }
       },
-      "required": ["name", "category", "summary"]
+      "required": [
+        "name",
+        "category",
+        "summary"
+      ]
     },
     "intent": {
       "type": "object",
@@ -95,11 +104,16 @@
                 "type": "boolean"
               }
             },
-            "required": ["id", "reason"]
+            "required": [
+              "id",
+              "reason"
+            ]
           }
         }
       },
-      "required": ["useWhen"]
+      "required": [
+        "useWhen"
+      ]
     },
     "implementation": {
       "type": "object",
@@ -120,7 +134,11 @@
           "minLength": 1
         }
       },
-      "required": ["package", "export", "source"]
+      "required": [
+        "package",
+        "export",
+        "source"
+      ]
     },
     "anatomy": {
       "minItems": 1,
@@ -140,7 +158,11 @@
             "minLength": 1
           }
         },
-        "required": ["name", "required", "description"]
+        "required": [
+          "name",
+          "required",
+          "description"
+        ]
       }
     },
     "behavior": {
@@ -159,11 +181,22 @@
           },
           "source": {
             "type": "string",
-            "enum": ["html", "wai-aria", "apg", "wcag", "kavo", "optional"]
+            "enum": [
+              "html",
+              "wai-aria",
+              "apg",
+              "wcag",
+              "kavo",
+              "optional"
+            ]
           },
           "level": {
             "type": "string",
-            "enum": ["must", "should", "may"]
+            "enum": [
+              "must",
+              "should",
+              "may"
+            ]
           },
           "configurable": {
             "default": false,
@@ -178,7 +211,12 @@
             }
           }
         },
-        "required": ["id", "description", "source", "level"]
+        "required": [
+          "id",
+          "description",
+          "source",
+          "level"
+        ]
       }
     },
     "states": {
@@ -208,7 +246,11 @@
           }
         }
       },
-      "required": ["appearance", "interaction", "data"]
+      "required": [
+        "appearance",
+        "interaction",
+        "data"
+      ]
     },
     "accessibility": {
       "type": "object",
@@ -225,7 +267,12 @@
             "properties": {
               "source": {
                 "type": "string",
-                "enum": ["html", "wai-aria", "apg", "wcag"]
+                "enum": [
+                  "html",
+                  "wai-aria",
+                  "apg",
+                  "wcag"
+                ]
               },
               "title": {
                 "type": "string",
@@ -244,7 +291,13 @@
                 "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
               }
             },
-            "required": ["source", "title", "url", "version", "reviewedAt"]
+            "required": [
+              "source",
+              "title",
+              "url",
+              "version",
+              "reviewedAt"
+            ]
           }
         },
         "requiresAccessibleName": {
@@ -275,7 +328,10 @@
                 "type": "string"
               }
             },
-            "required": ["key", "action"]
+            "required": [
+              "key",
+              "action"
+            ]
           }
         },
         "notes": {
@@ -286,7 +342,12 @@
           }
         }
       },
-      "required": ["pattern", "standards", "requiresAccessibleName", "focusManagement"]
+      "required": [
+        "pattern",
+        "standards",
+        "requiresAccessibleName",
+        "focusManagement"
+      ]
     },
     "design": {
       "type": "object",
@@ -345,7 +406,9 @@
           }
         }
       },
-      "required": ["guide"]
+      "required": [
+        "guide"
+      ]
     },
     "verification": {
       "type": "object",
@@ -404,7 +467,10 @@
                   },
                   "result": {
                     "type": "string",
-                    "enum": ["pass", "fail"]
+                    "enum": [
+                      "pass",
+                      "fail"
+                    ]
                   },
                   "notes": {
                     "default": "",
@@ -418,18 +484,29 @@
                     }
                   }
                 },
-                "required": ["date", "environment", "reviewer", "result"]
+                "required": [
+                  "date",
+                  "environment",
+                  "reviewer",
+                  "result"
+                ]
               }
             }
           },
-          "required": ["axe"]
+          "required": [
+            "axe"
+          ]
         },
         "visual": {
           "default": false,
           "type": "boolean"
         }
       },
-      "required": ["storyFile", "stories", "a11y"]
+      "required": [
+        "storyFile",
+        "stories",
+        "a11y"
+      ]
     }
   },
   "required": [

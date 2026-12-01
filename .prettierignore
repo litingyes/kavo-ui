@@ -6,3 +6,6 @@ test-results
 playwright-report
 pnpm-lock.yaml
 *.tsbuildinfo
+
+# Machine-generated JSON Schema; keep byte-stable with knowledge:schemas.
+packages/knowledge/schema
