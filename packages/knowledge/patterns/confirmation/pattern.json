@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/pattern.schema.json",
+  "id": "confirmation",
+  "kind": "pattern",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Confirmation",
+    "summary": "Ask for explicit confirmation before a destructive or irreversible action.",
+    "tags": ["confirmation", "destructive", "alertdialog", "pattern"]
+  },
+  "intent": {
+    "useWhen": [
+      "Deleting a project, workspace or account",
+      "Revoking access or rotating a secret",
+      "Any action that cannot be undone"
+    ],
+    "avoidWhen": [
+      "The action is easily reversible — use an undo affordance instead",
+      "The action is routine and non-destructive — do not interrupt the user",
+      "The user is already in a focused form and the action can be validated inline"
+    ],
+    "alternatives": [
+      {
+        "id": "dialog",
+        "reason": "Use a regular dialog when the content is informational rather than a decision."
+      }
+    ]
+  },
+  "requirements": {
+    "components": ["dialog", "button"],
+    "tokens": ["color.danger", "color.text-on-action", "dialog.width.sm"]
+  },
+  "structure": [
+    { "part": "Dialog.Root", "description": "Modal root with closeOnOutsidePress disabled." },
+    { "part": "Dialog.Backdrop", "description": "Scrim behind the confirmation." },
+    { "part": "Dialog.Content", "description": "role=alertdialog with initialFocusRef on Cancel." },
+    { "part": "Dialog.Title", "description": "A direct question naming the object and action." },
+    { "part": "Dialog.Description", "description": "The consequence and irreversibility." },
+    { "part": "Cancel", "description": "A non-destructive action that closes the dialog." },
+    { "part": "Confirm", "description": "A destructive button that performs the action." }
+  ],
+  "behaviors": [
+    {
+      "id": "confirmation.explicit-action",
+      "description": "The destructive action requires an explicit confirm click; it never fires from opening the dialog.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": []
+    },
+    {
+      "id": "confirmation.initial-focus-cancel",
+      "description": "Initial focus lands on Cancel, the least destructive action.",
+      "source": "apg",
+      "level": "must",
+      "testIds": []
+    },
+    {
+      "id": "confirmation.no-outside-dismiss",
+      "description": "Outside press does not dismiss the confirmation; Escape and Cancel remain available.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": []
+    },
+    {
+      "id": "confirmation.description-required",
+      "description": "The dialog describes the object and the irreversible consequence.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": []
+    }
+  ],
+  "responsive": {
+    "desktop": "Centered dialog, max width 360px, actions in a row.",
+    "mobile": "Dialog width constrained by the viewport, actions stacked with the destructive action first."
+  },
+  "constraints": [
+    "Use role=alertdialog on Dialog.Content.",
+    "Pass closeOnOutsidePress={false}.",
+    "Cancel must always be available.",
+    "Name the object and the action in the title; describe the consequence in the description.",
+    "The destructive action uses the destructive button variant.",
+    "Do not use this pattern for reversible actions; prefer undo."
+  ],
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/delete-project.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/dialog/dialog.stories.tsx",
+    "stories": ["Confirmation"],
+    "testFiles": [],
+    "tests": [],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Input" />
+
+# Input
+
+`Input` is a native text input. It is usually composed inside `Field.Root`, which supplies the label,
+description and error wiring.
+
+## Sizes
+
+```tsx
+<Field.Root>
+  <Field.Label>Email</Field.Label>
+  <Input type="email" size="md" />
+</Field.Root>
+```
+
+| Size | Height | Use                          |
+| ---- | ------ | ---------------------------- |
+| `sm` | 28px   | dense toolbars               |
+| `md` | 36px   | default forms                |
+| `lg` | 40px   | prominent single-field forms |
+
+## Accessibility
+
+- Always provide a label through `Field.Label` or `aria-label`.
+- Use `type` and `autocomplete` that match the collected data.
+- Do not use placeholder text as the only label.
+- Invalid state is conveyed by `aria-invalid` plus visible error text, not color alone.
+- Keep the native `disabled` and `readOnly` semantics; do not simulate them with CSS.

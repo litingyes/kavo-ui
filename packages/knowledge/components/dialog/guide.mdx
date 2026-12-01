@@ -1,0 +1,52 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Dialog" />
+
+# Dialog
+
+`Dialog` is a modal surface with focus entry, focus trapping, focus restoration, inert background,
+scroll lock, Escape and outside-press handling. It composes from explicit parts.
+
+## Structure
+
+```tsx
+<Dialog.Root>
+  <Dialog.Trigger>Open dialog</Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop />
+    <Dialog.Content>
+      <Dialog.Header>
+        <Dialog.Title>Delete project?</Dialog.Title>
+        <Dialog.Description>This action cannot be undone.</Dialog.Description>
+      </Dialog.Header>
+      <Dialog.Footer>
+        <Dialog.Close>Cancel</Dialog.Close>
+        <Button variant="destructive">Delete</Button>
+      </Dialog.Footer>
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+## Rules
+
+- Always render `Dialog.Title` or pass `aria-label` to `Dialog.Content`.
+- `Dialog.Content` must be inside `Dialog.Portal` so it renders outside the inert background.
+- Use `role="alertdialog"`, `closeOnOutsidePress={false}` and `initialFocusRef` for destructive
+  confirmations.
+- Do not nest interactive content behind another modal without a nested `Dialog.Root`.
+- Keep the primary action in `Dialog.Footer`.
+
+## Focus and dismissal
+
+- Focus enters the dialog on open and returns to the trigger on close.
+- Tab and Shift+Tab cycle inside the dialog.
+- Escape and outside pointer down dismiss the topmost dialog by default; both are configurable.
+- The background is inert and document scroll is locked while a modal dialog is open.
+- Nested dialogs form a layer stack; only the topmost layer handles dismissal.
+
+## Accessibility
+
+- Name the dialog with `Dialog.Title`; describe the consequence with `Dialog.Description`.
+- Destructive confirmations should start focus on Cancel, not the destructive action.
+- Do not remove the focus ring or make the dialog content the only focusable element.

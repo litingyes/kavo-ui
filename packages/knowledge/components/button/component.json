@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "button",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Button",
+    "category": "action",
+    "summary": "Triggers an action or submits a form.",
+    "tags": ["action", "submit", "loading", "native"]
+  },
+  "intent": {
+    "useWhen": [
+      "Submitting a form",
+      "Confirming an action in a dialog footer",
+      "Triggering a non-blocking command"
+    ],
+    "avoidWhen": [
+      "Navigating to another page — use a link",
+      "Toggling a persistent setting — use a switch or checkbox",
+      "Choosing one option from a list — use a select or tabs"
+    ],
+    "alternatives": [
+      {
+        "id": "dialog-trigger",
+        "reason": "Use Dialog.Trigger when the button opens a modal surface."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo/ui",
+    "export": "Button",
+    "primitive": "@kavo/primitives/button",
+    "source": "packages/ui/src/components/button/button.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "A native button with data-variant, data-size and state hooks."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "button.native-element",
+      "description": "Render a native button and default type to button so it does not accidentally submit a form.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["button.native-element"]
+    },
+    {
+      "id": "button.accessible-name",
+      "description": "The button must expose an accessible name from its content or aria-label.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["button.accessible-name"]
+    },
+    {
+      "id": "button.keyboard-activation",
+      "description": "Enter and Space activate the button through native button behavior.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["button.keyboard-activation"]
+    },
+    {
+      "id": "button.disabled",
+      "description": "A disabled button is not focusable and does not fire click.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["button.disabled"]
+    },
+    {
+      "id": "button.loading-state",
+      "description": "Loading disables the button and exposes aria-busy until the action completes.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["button.loading-state"]
+    },
+    {
+      "id": "button.variants",
+      "description": "Expose primary, secondary, ghost and destructive variants through data-variant.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["button.variants"]
+    },
+    {
+      "id": "button.icons",
+      "description": "Icon slots are decorative by default and do not replace the accessible name.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["button.icons"]
+    },
+    {
+      "id": "button.focus-visible",
+      "description": "Keyboard focus renders a visible 2px ring with an offset in both themes.",
+      "source": "wcag",
+      "level": "should",
+      "testIds": []
+    },
+    {
+      "id": "button.ref",
+      "description": "Forward the DOM ref to the underlying button.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["button.ref"]
+    },
+    {
+      "id": "button.submit-type",
+      "description": "Allow type=\"submit\" when the button submits a form.",
+      "source": "html",
+      "level": "should",
+      "testIds": ["button.submit-type"]
+    }
+  ],
+  "states": {
+    "appearance": ["primary", "secondary", "ghost", "destructive"],
+    "interaction": ["default", "hover", "focus-visible", "active", "disabled", "loading"],
+    "data": []
+  },
+  "accessibility": {
+    "pattern": "button",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML button element",
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element",
+        "version": "living",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-11-30"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      { "key": "Enter", "action": "Activate the button." },
+      { "key": "Space", "action": "Activate the button." }
+    ],
+    "notes": [
+      "Icon-only buttons need an aria-label.",
+      "The loading spinner is decorative and the button remains the accessible name source."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.action-primary",
+      "color.action-primary-hover",
+      "color.text-on-action",
+      "color.focus-ring",
+      "button.height.md",
+      "button.radius"
+    ],
+    "dataAttributes": ["data-variant", "data-size", "data-disabled", "data-loading"]
+  },
+  "relationships": {
+    "related": ["dialog"],
+    "composedWith": ["dialog", "field"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/variants.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/button/button.stories.tsx",
+    "stories": [
+      "Primary",
+      "Secondary",
+      "Ghost",
+      "Destructive",
+      "Sizes",
+      "WithIcons",
+      "Loading",
+      "Disabled"
+    ],
+    "testFiles": [
+      "packages/primitives/src/button/button.test.tsx",
+      "packages/ui/src/components/button/button.test.tsx"
+    ],
+    "tests": [
+      "button.native-element",
+      "button.accessible-name",
+      "button.keyboard-activation",
+      "button.disabled",
+      "button.loading-state"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

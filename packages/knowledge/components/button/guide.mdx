@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Button" />
+
+# Button
+
+`Button` is a native `<button>` with Ink & Cobalt variants, sizes, loading state and icon slots.
+
+## Use it when
+
+- The user is submitting a form or confirming an action.
+- The action is immediate and does not require a separate page.
+- You need a visible primary or destructive action in a toolbar or dialog footer.
+
+## Do not use it when
+
+- The user is navigating to another page. Use a link with button styling if necessary.
+- The control toggles a persistent setting. Use a switch or checkbox.
+- The control chooses one option from a list. Use tabs, select or radio group.
+
+## Composition
+
+```tsx
+import { Button } from '@kavo/ui';
+
+<Button variant="primary" size="md" startIcon={<PlusIcon />}>
+  New project
+</Button>;
+```
+
+| Prop                    | Values                                         |
+| ----------------------- | ---------------------------------------------- |
+| `variant`               | `primary`, `secondary`, `ghost`, `destructive` |
+| `size`                  | `sm`, `md`, `lg`                               |
+| `loading`               | disables the button and sets `aria-busy`       |
+| `startIcon` / `endIcon` | decorative icon slots                          |
+
+## Accessibility
+
+- Always provide an accessible name from content or `aria-label`.
+- Keep the accessible name stable while loading; use `loading` plus a stable label instead of replacing it with a spinner-only state.
+- Icon-only buttons must have an `aria-label`.
+- The disabled state is native and not focusable. Do not rely on color alone.

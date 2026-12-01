@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "input",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Input",
+    "category": "form",
+    "summary": "A native text input with Ink & Cobalt sizing and validation states.",
+    "tags": ["form", "text", "email", "search", "validation"]
+  },
+  "intent": {
+    "useWhen": [
+      "Collecting a single line of text, email, password or search input",
+      "A form field needs native input semantics",
+      "A Field.Root should provide the label and error wiring"
+    ],
+    "avoidWhen": [
+      "The value is selected from a fixed list — use a select or combobox",
+      "The text is long-form — use a textarea"
+    ],
+    "alternatives": [
+      {
+        "id": "field",
+        "reason": "Use Field.Root around Input to get labels, descriptions and errors."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo/ui",
+    "export": "Input",
+    "primitive": "@kavo/primitives/input",
+    "source": "packages/ui/src/components/input/input.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "A native input with data-size, data-invalid, data-disabled and data-readonly hooks."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "input.native-element",
+      "description": "Render a native input and forward all native input props and the ref.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["input.standalone"]
+    },
+    {
+      "id": "input.label-association",
+      "description": "Inside Field.Root, Input uses the Field control id and is labelled by Field.Label.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["input.label-association"]
+    },
+    {
+      "id": "input.description-error-association",
+      "description": "Description and error ids are merged into aria-describedby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["input.description-error-association"]
+    },
+    {
+      "id": "input.invalid-state",
+      "description": "Invalid state sets aria-invalid and suppresses it when valid.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["input.invalid-state"]
+    },
+    {
+      "id": "input.required-state",
+      "description": "Required state uses the native required attribute.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["input.required-state"]
+    },
+    {
+      "id": "input.disabled-readonly",
+      "description": "Disabled and readOnly state use native attributes.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["input.disabled-readonly"]
+    },
+    {
+      "id": "input.controlled",
+      "description": "Controlled value and onChange continue to work through the wrapper.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["input.controlled"]
+    },
+    {
+      "id": "input.sizes",
+      "description": "Expose sm, md and lg sizes through data-size.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["input.sizes"]
+    },
+    {
+      "id": "input.focus-visible",
+      "description": "Keyboard focus renders a visible ring and border in both themes.",
+      "source": "wcag",
+      "level": "should",
+      "testIds": []
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "hover", "focus-visible", "disabled", "readOnly"],
+    "data": ["empty", "filled", "invalid", "required"]
+  },
+  "accessibility": {
+    "pattern": "textbox",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML input element",
+        "url": "https://html.spec.whatwg.org/multipage/input.html",
+        "version": "living",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-11-30"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Placeholders are hints, not labels.",
+      "Use the correct input type and autocomplete value for the data being collected."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.border-control",
+      "color.focus-ring",
+      "color.danger",
+      "input.height.md",
+      "input.radius"
+    ],
+    "dataAttributes": ["data-size", "data-invalid", "data-disabled", "data-readonly"]
+  },
+  "relationships": {
+    "related": ["field"],
+    "composedWith": ["field"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/sizes.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/input/input.stories.tsx",
+    "stories": ["Default", "Sizes", "Invalid", "Disabled", "ReadOnly", "WithField"],
+    "testFiles": [
+      "packages/primitives/src/field/field.test.tsx",
+      "packages/ui/src/components/field/field.test.tsx"
+    ],
+    "tests": [
+      "input.standalone",
+      "input.label-association",
+      "input.invalid-state",
+      "input.disabled-readonly"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

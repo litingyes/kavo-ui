@@ -1,0 +1,44 @@
+{
+  "name": "@kavo/knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "schema"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    },
+    "./knowledge.json": "./dist/knowledge.json",
+    "./schema/component.schema.json": "./schema/component.schema.json",
+    "./schema/pattern.schema.json": "./schema/pattern.schema.json"
+  },
+  "scripts": {
+    "schemas": "tsx scripts/export-schemas.ts",
+    "build": "tsx scripts/build.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.6.9",
+    "@kavo/core": "workspace:*",
+    "@kavo/primitives": "workspace:*",
+    "@kavo/ui": "workspace:*",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-docgen-typescript": "^2.4.0",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

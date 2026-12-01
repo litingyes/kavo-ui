@@ -1,0 +1,227 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "tabs",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Tabs",
+    "category": "navigation",
+    "summary": "Switches between related panels with an APG-compliant tablist.",
+    "tags": ["tabs", "navigation", "keyboard", "roving-focus", "apg"]
+  },
+  "intent": {
+    "useWhen": [
+      "Switching between related views in the same context",
+      "A settings page has grouped sections",
+      "The user should see one panel at a time without a page navigation"
+    ],
+    "avoidWhen": [
+      "Navigating to different routes — use navigation links",
+      "Comparing content side by side — show both",
+      "The content is a sequence of steps — use a stepper or wizard"
+    ],
+    "alternatives": [
+      {
+        "id": "navigation-menu",
+        "reason": "Use navigation links when each item is a different page."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo/ui",
+    "export": "Tabs",
+    "primitive": "@kavo/primitives/tabs",
+    "source": "packages/ui/src/components/tabs/tabs.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns value, orientation, activation mode and direction."
+    },
+    {
+      "name": "List",
+      "required": true,
+      "description": "A role=tablist container with roving focus and an aria-label."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "A role=tab button with aria-selected and aria-controls."
+    },
+    { "name": "Content", "required": true, "description": "A role=tabpanel linked to its trigger." }
+  ],
+  "behavior": [
+    {
+      "id": "tabs.roles",
+      "description": "Use tablist, tab and tabpanel roles with the correct ARIA relationships.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["tabs.roles"]
+    },
+    {
+      "id": "tabs.selection",
+      "description": "The selected tab has aria-selected=true, tabIndex 0 and controls the visible panel.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["tabs.selection"]
+    },
+    {
+      "id": "tabs.keyboard-navigation",
+      "description": "Arrow keys move focus; Home and End jump to the first and last enabled tabs; disabled tabs are skipped.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["tabs.keyboard-navigation"]
+    },
+    {
+      "id": "tabs.manual-activation",
+      "description": "In manual activation mode, arrow keys move focus but only Enter or Space selects the tab.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["tabs.manual-activation"]
+    },
+    {
+      "id": "tabs.orientation",
+      "description": "Vertical tabs use Up and Down and expose aria-orientation=vertical.",
+      "source": "apg",
+      "level": "should",
+      "testIds": ["tabs.orientation"]
+    },
+    {
+      "id": "tabs.rtl",
+      "description": "Horizontal arrow keys follow visual direction in RTL.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.rtl"]
+    },
+    {
+      "id": "tabs.disabled-skip",
+      "description": "Disabled tabs cannot be activated and are skipped by roving focus.",
+      "source": "apg",
+      "level": "should",
+      "testIds": ["tabs.disabled-skip"]
+    },
+    {
+      "id": "tabs.controlled",
+      "description": "Value and onValueChange support controlled selection.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.controlled"]
+    },
+    {
+      "id": "tabs.first-tab-selection",
+      "description": "Uncontrolled tabs without a defaultValue select the first enabled tab after mount.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.first-tab-selection"]
+    },
+    {
+      "id": "tabs.variants",
+      "description": "Expose underline and pill list variants through data-variant.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.variants"]
+    }
+  ],
+  "states": {
+    "appearance": ["underline", "pill"],
+    "interaction": ["default", "hover", "focus-visible", "active", "disabled"],
+    "data": ["horizontal", "vertical", "automatic", "manual", "controlled"]
+  },
+  "accessibility": {
+    "pattern": "tabs",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA 1.2",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/",
+        "version": "1.2",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "apg",
+        "title": "ARIA Authoring Practices — Tabs",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+        "version": "APG",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-11-30"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      { "key": "ArrowRight", "action": "Next tab (RTL: previous visually)." },
+      { "key": "ArrowLeft", "action": "Previous tab (RTL: next visually)." },
+      { "key": "Home", "action": "First enabled tab." },
+      { "key": "End", "action": "Last enabled tab." },
+      { "key": "Enter / Space", "action": "Activate the focused tab in manual mode." }
+    ],
+    "notes": [
+      "The tablist needs an aria-label or aria-labelledby.",
+      "Do not use tabs for page navigation.",
+      "Keep one selected tab when uncontrolled; pass defaultValue or value."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.border-subtle",
+      "color.text-secondary",
+      "color.text-primary",
+      "color.action-primary",
+      "tabs.height",
+      "tabs.indicator-size"
+    ],
+    "dataAttributes": [
+      "data-state",
+      "data-orientation",
+      "data-disabled",
+      "data-variant",
+      "data-value"
+    ]
+  },
+  "relationships": {
+    "related": ["button"],
+    "composedWith": ["button", "field"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/settings-tabs.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/tabs/tabs.stories.tsx",
+    "stories": [
+      "Underline",
+      "Pill",
+      "Vertical",
+      "ManualActivation",
+      "Disabled",
+      "Controlled",
+      "Rtl"
+    ],
+    "testFiles": [
+      "packages/primitives/src/tabs/tabs.test.tsx",
+      "packages/ui/src/components/tabs/tabs.test.tsx"
+    ],
+    "tests": [
+      "tabs.roles",
+      "tabs.selection",
+      "tabs.keyboard-navigation",
+      "tabs.manual-activation",
+      "tabs.orientation",
+      "tabs.rtl"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

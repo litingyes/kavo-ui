@@ -1,0 +1,299 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "dialog",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Dialog",
+    "category": "overlay",
+    "summary": "A modal surface for focused tasks that require the user's full attention.",
+    "tags": ["modal", "overlay", "confirmation", "form", "focus", "portal"]
+  },
+  "intent": {
+    "useWhen": [
+      "Confirming a destructive action",
+      "Presenting a focused form that should not be interrupted",
+      "Showing important context that must be acted on before continuing"
+    ],
+    "avoidWhen": [
+      "Showing non-blocking notifications — use a toast or inline message",
+      "Displaying simple supplementary information — use a popover or disclosure",
+      "The task needs a full page — use a dedicated route"
+    ],
+    "alternatives": [
+      {
+        "id": "popover",
+        "reason": "Use a popover for lightweight contextual content.",
+        "available": false
+      },
+      {
+        "id": "drawer",
+        "reason": "Use a drawer for mobile-first secondary navigation.",
+        "available": false
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo/ui",
+    "export": "Dialog",
+    "primitive": "@kavo/primitives/dialog",
+    "source": "packages/ui/src/components/dialog/dialog.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state, modal and dismiss configuration."
+    },
+    {
+      "name": "Trigger",
+      "required": false,
+      "description": "A button that opens the dialog; can be omitted for programmatic open."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Renders the overlay into the shared portal root."
+    },
+    {
+      "name": "Backdrop",
+      "required": true,
+      "description": "A decorative aria-hidden scrim."
+    },
+    {
+      "name": "Content",
+      "required": true,
+      "description": "The dialog surface with role, name, description, focus and layer behavior."
+    },
+    {
+      "name": "Header",
+      "required": false,
+      "description": "Layout container for Title and Description."
+    },
+    {
+      "name": "Title",
+      "required": true,
+      "description": "The dialog's accessible name; rendered as an h2."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Optional supporting text linked with aria-describedby."
+    },
+    {
+      "name": "Footer",
+      "required": false,
+      "description": "Layout container for actions."
+    },
+    {
+      "name": "Close",
+      "required": false,
+      "description": "A button that closes the dialog."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "dialog.open",
+      "description": "Trigger and controlled open state open the dialog and set aria-expanded/aria-controls.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog.open"]
+    },
+    {
+      "id": "dialog.accessible-name",
+      "description": "The dialog is named by Dialog.Title or aria-label; the name is linked with aria-labelledby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["dialog.accessible-name"]
+    },
+    {
+      "id": "dialog.focus-enters",
+      "description": "Focus moves into the dialog on open, using initialFocusRef or the first focusable element.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["dialog.focus-enters"]
+    },
+    {
+      "id": "dialog.focus-trap",
+      "description": "Tab and Shift+Tab cycle inside the dialog while it is open.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["dialog.focus-trap"]
+    },
+    {
+      "id": "dialog.focus-restore",
+      "description": "Closing restores focus to the trigger or previously focused element.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["dialog.focus-restore"]
+    },
+    {
+      "id": "dialog.escape-to-close",
+      "description": "Escape closes the topmost dismissible dialog and can be disabled per dialog.",
+      "source": "apg",
+      "level": "must",
+      "configurable": true,
+      "testIds": ["dialog.escape-to-close"]
+    },
+    {
+      "id": "dialog.outside-press",
+      "description": "Pointer down outside the content closes the topmost dialog and can be disabled per dialog.",
+      "source": "kavo",
+      "level": "must",
+      "configurable": true,
+      "testIds": ["dialog.outside-press"]
+    },
+    {
+      "id": "dialog.scroll-lock",
+      "description": "While a modal dialog is open, document scroll is locked with reference counting.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog.scroll-lock"]
+    },
+    {
+      "id": "dialog.background-inert",
+      "description": "While a modal dialog is open, the rest of the document is inert and cannot receive focus or pointer input.",
+      "source": "wai-aria",
+      "level": "must",
+      "configurable": false,
+      "testIds": ["dialog.background-inert"]
+    },
+    {
+      "id": "dialog.nested-layers",
+      "description": "Nested dialogs register as layers; only the topmost responds and the parent stays open.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog.nested-layers"]
+    },
+    {
+      "id": "dialog.alertdialog",
+      "description": "Destructive confirmations use role=alertdialog with no outside-press dismissal and initial focus on Cancel.",
+      "source": "apg",
+      "level": "should",
+      "testIds": ["dialog.alertdialog"]
+    },
+    {
+      "id": "dialog.controlled",
+      "description": "open/defaultOpen/onOpenChange support controlled and uncontrolled usage.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.controlled"]
+    },
+    {
+      "id": "dialog.exit-animation",
+      "description": "Content remains mounted until the exit animation ends; reduced motion unmounts immediately.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": []
+    },
+    {
+      "id": "dialog.mobile",
+      "description": "On narrow screens the dialog width is constrained by the viewport and the footer stacks.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": []
+    }
+  ],
+  "states": {
+    "appearance": ["default", "confirmation"],
+    "interaction": ["closed", "open", "opening", "closing", "submitting"],
+    "data": ["short", "long", "form", "nested", "mobile"]
+  },
+  "accessibility": {
+    "pattern": "dialog-modal",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA 1.2",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/",
+        "version": "1.2",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "apg",
+        "title": "ARIA Authoring Practices — Dialog (Modal)",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "version": "APG",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-11-30"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Next focusable element inside the dialog; wraps at the end."
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "Previous focusable element inside the dialog; wraps at the start."
+      },
+      {
+        "key": "Escape",
+        "action": "Close the topmost dialog when closeOnEscape is true."
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Activate the focused button."
+      }
+    ],
+    "notes": [
+      "Always render Dialog.Title unless an aria-label is provided.",
+      "Background content is inert while a modal dialog is open.",
+      "Use role=alertdialog and initialFocusRef for destructive confirmations.",
+      "Focus restoration is deferred a microtask so inert cleanup happens first."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.scrim",
+      "color.surface-overlay",
+      "color.border-subtle",
+      "dialog.radius",
+      "dialog.shadow",
+      "dialog.width.md"
+    ],
+    "dataAttributes": ["data-state", "data-size", "data-kavo-dialog-content"]
+  },
+  "relationships": {
+    "related": ["button", "tabs"],
+    "composedWith": ["button", "field", "input"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/confirmation.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/dialog/dialog.stories.tsx",
+    "stories": ["Default", "Open", "Confirmation", "Form", "LongContent", "Nested"],
+    "testFiles": [
+      "packages/primitives/src/dialog/dialog.test.tsx",
+      "packages/ui/src/components/dialog/dialog.test.tsx"
+    ],
+    "tests": [
+      "dialog.open",
+      "dialog.accessible-name",
+      "dialog.focus-enters",
+      "dialog.focus-trap",
+      "dialog.focus-restore",
+      "dialog.escape-to-close",
+      "dialog.outside-press",
+      "dialog.scroll-lock",
+      "dialog.nested-layers"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

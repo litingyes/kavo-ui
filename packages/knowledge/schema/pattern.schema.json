@@ -1,0 +1,301 @@
+{
+  "$id": "https://kavo.dev/schema/pattern.v1.json",
+  "title": "Kavo Pattern Manifest v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[/-][a-z0-9]+)*$"
+    },
+    "kind": {
+      "type": "string",
+      "const": "pattern"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["experimental", "beta", "stable", "deprecated"]
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tags": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["name", "summary"]
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "useWhen": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "avoidWhen": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "available": {
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": ["id", "reason"]
+          }
+        }
+      },
+      "required": ["useWhen"]
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "components": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tokens": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["components"]
+    },
+    "structure": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["part", "description"]
+      }
+    },
+    "behaviors": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": ["html", "wai-aria", "apg", "wcag", "kavo", "optional"]
+          },
+          "level": {
+            "type": "string",
+            "enum": ["must", "should", "may"]
+          },
+          "configurable": {
+            "default": false,
+            "type": "boolean"
+          },
+          "testIds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": ["id", "description", "source", "level"]
+      }
+    },
+    "responsive": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "properties": {
+        "guide": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["guide"]
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "storyFile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stories": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "testFiles": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tests": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "a11y": {
+          "type": "object",
+          "properties": {
+            "axe": {
+              "type": "boolean"
+            },
+            "manual": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "environment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reviewer": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "result": {
+                    "type": "string",
+                    "enum": ["pass", "fail"]
+                  },
+                  "notes": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "issues": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["date", "environment", "reviewer", "result"]
+              }
+            }
+          },
+          "required": ["axe"]
+        },
+        "visual": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": ["storyFile", "stories", "a11y"]
+    }
+  },
+  "required": [
+    "$schema",
+    "id",
+    "kind",
+    "version",
+    "status",
+    "identity",
+    "intent",
+    "requirements",
+    "structure",
+    "documentation",
+    "verification"
+  ],
+  "additionalProperties": false
+}

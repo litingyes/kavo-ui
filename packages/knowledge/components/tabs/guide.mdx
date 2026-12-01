@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Tabs" />
+
+# Tabs
+
+`Tabs` switches between related panels. It implements the APG tablist/tab/tabpanel pattern with
+roving focus, automatic and manual activation, vertical orientation and RTL support.
+
+## Structure
+
+```tsx
+<Tabs.Root defaultValue="overview">
+  <Tabs.List aria-label="Account sections" variant="underline">
+    <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+    <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Content value="overview">Overview panel</Tabs.Content>
+  <Tabs.Content value="settings">Settings panel</Tabs.Content>
+</Tabs.Root>
+```
+
+## Rules
+
+- Give `Tabs.List` an `aria-label` or `aria-labelledby`.
+- Use tabs for related views, not for page navigation.
+- In automatic mode (default), moving focus selects the tab. In manual mode, the user presses
+  Enter or Space.
+- Disabled tabs are skipped by arrow navigation.
+- Prefer a controlled `value` when the selected tab is part of application state.
+
+## Accessibility
+
+- One tab is selected; its `tabIndex` is 0 and all others are -1.
+- The tab controls its panel with `aria-controls`; the panel is labelled by its tab.
+- The panel is focusable (`tabIndex=0`) so keyboard users can reach content without focusable
+  children.
+- Horizontal arrow keys follow the document direction in RTL.

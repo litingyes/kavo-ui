@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Confirmation Pattern" />
+
+# Confirmation pattern
+
+A confirmation pattern interrupts the user only when an action is destructive or irreversible. It
+uses the Dialog component with `role="alertdialog"`, no outside-press dismissal, and initial focus on
+Cancel.
+
+## Composition
+
+```tsx
+<Dialog.Root closeOnOutsidePress={false}>
+  <Dialog.Trigger variant="destructive">Delete project</Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop />
+    <Dialog.Content role="alertdialog" size="sm" initialFocusRef={cancelRef}>
+      <Dialog.Header>
+        <Dialog.Title>Delete project?</Dialog.Title>
+        <Dialog.Description>
+          This permanently deletes the project and all of its data.
+        </Dialog.Description>
+      </Dialog.Header>
+      <Dialog.Footer>
+        <Dialog.Close ref={cancelRef}>Cancel</Dialog.Close>
+        <Button variant="destructive">Delete project</Button>
+      </Dialog.Footer>
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+## Rules
+
+- Title names the object and the action.
+- Description states the consequence and whether it can be undone.
+- Initial focus is on Cancel.
+- Outside press does not dismiss the dialog.
+- The destructive action is visually distinct and is never the default focus.
+- Cancel is always available.
+
+## When not to use it
+
+- The action is reversible — use undo instead.
+- The action is routine — do not interrupt.
+- The user can fix the problem inline — show validation instead.

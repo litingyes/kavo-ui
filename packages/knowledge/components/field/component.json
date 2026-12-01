@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "field",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Field",
+    "category": "form",
+    "summary": "Connects a label, description, error and control into one accessible form field.",
+    "tags": ["form", "label", "validation", "error", "description"]
+  },
+  "intent": {
+    "useWhen": [
+      "A form control needs a visible label",
+      "A field needs helper text or a validation error",
+      "Multiple parts must share generated ids and aria-describedby"
+    ],
+    "avoidWhen": [
+      "The control is a standalone search box with an aria-label",
+      "The label is already provided by a table header or surrounding landmark"
+    ],
+    "alternatives": [
+      {
+        "id": "input",
+        "reason": "Use Input for the control itself; Field supplies the label and error wiring."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo/ui",
+    "export": "Field",
+    "primitive": "@kavo/primitives/field",
+    "source": "packages/ui/src/components/field/field.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns ids, invalid/disabled/required/readOnly state and context."
+    },
+    {
+      "name": "Label",
+      "required": true,
+      "description": "A native label linked to the control id."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Helper text linked through aria-describedby."
+    },
+    {
+      "name": "Error",
+      "required": false,
+      "description": "Validation message with role=alert, linked through aria-describedby."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "field.label-association",
+      "description": "Field.Label uses htmlFor and the control id so the input has the label as its accessible name.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["field.label-association"]
+    },
+    {
+      "id": "field.description-error-association",
+      "description": "Description and error ids are merged into the control's aria-describedby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["field.description-error-association"]
+    },
+    {
+      "id": "field.invalid-state",
+      "description": "Invalid state sets aria-invalid on the control and renders the error with role=alert.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["field.invalid-state"]
+    },
+    {
+      "id": "field.required-state",
+      "description": "Required state uses the native required attribute and a visible required indicator.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["field.required-state"]
+    },
+    {
+      "id": "field.disabled-readonly",
+      "description": "Disabled and readOnly state are passed to the control without removing the label.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["field.disabled-readonly"]
+    },
+    {
+      "id": "field.control-id",
+      "description": "Field.Root controlId overrides the generated control id so label and input stay associated.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["field.control-id"]
+    },
+    {
+      "id": "field.required-indicator-hidden",
+      "description": "The visual required star is aria-hidden; required is conveyed by the native attribute.",
+      "source": "wcag",
+      "level": "should",
+      "testIds": ["field.required-indicator-hidden"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "focus", "disabled", "readOnly"],
+    "data": ["valid", "invalid", "required", "with-description", "with-error"]
+  },
+  "accessibility": {
+    "pattern": "field",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms — label and input",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-11-30"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-11-30"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Do not use placeholder text as the only label.",
+      "Error text should describe how to fix the problem, not only that the value is invalid."
+    ]
+  },
+  "design": {
+    "tokens": ["field.gap", "color.text-muted", "color.danger-text", "font.size.sm"],
+    "dataAttributes": ["data-invalid", "data-disabled", "data-required", "data-readonly"]
+  },
+  "relationships": {
+    "related": ["input"],
+    "composedWith": ["input"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/with-input.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/ui/src/components/field/field.stories.tsx",
+    "stories": ["Default", "WithDescription", "Required", "Invalid", "Disabled", "ReadOnly"],
+    "testFiles": [
+      "packages/primitives/src/field/field.test.tsx",
+      "packages/ui/src/components/field/field.test.tsx"
+    ],
+    "tests": [
+      "field.label-association",
+      "field.description-error-association",
+      "field.invalid-state",
+      "field.required-state"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}
