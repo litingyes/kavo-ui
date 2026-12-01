@@ -1,0 +1,94 @@
+@layer kavo.components {
+  .kavo-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--kavo-input-height-md);
+    padding-inline: var(--kavo-input-padding-inline);
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-input-radius);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-primary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-base);
+    line-height: var(--kavo-font-line-height-normal);
+    appearance: none;
+    transition:
+      border-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      box-shadow var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-input::placeholder {
+    color: var(--kavo-color-text-muted);
+    opacity: 1;
+  }
+
+  .kavo-input[data-size='sm'] {
+    height: var(--kavo-input-height-sm);
+    font-size: var(--kavo-font-size-sm);
+  }
+
+  .kavo-input[data-size='lg'] {
+    height: var(--kavo-input-height-lg);
+    font-size: var(--kavo-font-size-md);
+  }
+
+  .kavo-input:hover:not(:disabled, [readonly]) {
+    border-color: var(--kavo-color-border-strong);
+  }
+
+  .kavo-input:focus-visible {
+    border-color: var(--kavo-color-focus-ring);
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-input[data-invalid] {
+    border-color: var(--kavo-color-danger);
+  }
+
+  .kavo-input[data-invalid]:focus-visible {
+    border-color: var(--kavo-color-danger);
+    outline-color: var(--kavo-color-danger);
+  }
+
+  .kavo-input:disabled {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .kavo-input[readonly] {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-input {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-input {
+      border-color: FieldText;
+      background: Field;
+      color: FieldText;
+    }
+
+    .kavo-input:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .kavo-input[data-invalid] {
+      border-color: Mark;
+    }
+
+    .kavo-input:disabled {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

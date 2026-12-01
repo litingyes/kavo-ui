@@ -1,0 +1,159 @@
+@layer kavo.components {
+  .kavo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kavo-button-gap);
+    height: var(--kavo-button-height-md);
+    min-width: 0;
+    padding-inline: var(--kavo-button-padding-inline-md);
+    border: 1px solid transparent;
+    border-radius: var(--kavo-button-radius);
+    background: transparent;
+    color: var(--kavo-color-text-primary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-base);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: 1;
+    letter-spacing: var(--kavo-font-letter-spacing-normal);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      border-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      box-shadow var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-button[data-size='sm'] {
+    height: var(--kavo-button-height-sm);
+    padding-inline: var(--kavo-button-padding-inline-sm);
+    font-size: var(--kavo-font-size-sm);
+  }
+
+  .kavo-button[data-size='lg'] {
+    height: var(--kavo-button-height-lg);
+    padding-inline: var(--kavo-button-padding-inline-lg);
+    font-size: var(--kavo-font-size-md);
+  }
+
+  .kavo-button[data-variant='primary'] {
+    background: var(--kavo-color-action-primary);
+    color: var(--kavo-color-text-on-action);
+    border-color: transparent;
+  }
+
+  .kavo-button[data-variant='primary']:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-action-primary-hover);
+  }
+
+  .kavo-button[data-variant='primary']:active:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-action-primary-active);
+  }
+
+  .kavo-button[data-variant='secondary'] {
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-primary);
+    border-color: var(--kavo-color-border-default);
+    box-shadow: var(--kavo-shadow-xs);
+  }
+
+  .kavo-button[data-variant='secondary']:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-surface-sunken);
+    border-color: var(--kavo-color-border-strong);
+  }
+
+  .kavo-button[data-variant='ghost'] {
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+  }
+
+  .kavo-button[data-variant='ghost']:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-button[data-variant='destructive'] {
+    background: var(--kavo-color-danger);
+    color: var(--kavo-color-text-on-danger);
+  }
+
+  .kavo-button[data-variant='destructive']:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-danger-hover);
+  }
+
+  .kavo-button:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-button:disabled,
+  .kavo-button[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .kavo-button[data-loading] {
+    cursor: progress;
+  }
+
+  .kavo-button-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--kavo-button-icon-size);
+    height: var(--kavo-button-icon-size);
+  }
+
+  .kavo-button-icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .kavo-button-spinner {
+    display: inline-block;
+    flex: none;
+    width: var(--kavo-button-icon-size);
+    height: var(--kavo-button-icon-size);
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: kavo-button-spin 700ms linear infinite;
+  }
+
+  @keyframes kavo-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-button {
+      transition: none;
+    }
+
+    .kavo-button-spinner {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-button {
+      border-color: ButtonText;
+    }
+
+    .kavo-button:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .kavo-button:disabled,
+    .kavo-button[data-disabled] {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

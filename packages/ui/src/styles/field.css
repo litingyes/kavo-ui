@@ -1,0 +1,51 @@
+@layer kavo.components {
+  .kavo-field {
+    display: grid;
+    align-content: start;
+    gap: var(--kavo-field-gap);
+    min-width: 0;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-field-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--kavo-field-label-gap);
+    color: var(--kavo-color-text-primary);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: var(--kavo-font-line-height-snug);
+  }
+
+  .kavo-field-required {
+    color: var(--kavo-color-danger-text);
+    font-weight: var(--kavo-font-weight-regular);
+  }
+
+  .kavo-field-description {
+    margin: 0;
+    color: var(--kavo-color-text-muted);
+    font-size: var(--kavo-font-size-sm);
+    line-height: var(--kavo-font-line-height-normal);
+  }
+
+  .kavo-field-error {
+    margin: 0;
+    color: var(--kavo-color-danger-text);
+    font-size: var(--kavo-font-size-sm);
+    line-height: var(--kavo-font-line-height-normal);
+  }
+
+  .kavo-field[data-disabled] .kavo-field-label,
+  .kavo-field[data-readonly] .kavo-field-label {
+    color: var(--kavo-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-field-error,
+    .kavo-field-required {
+      color: Mark;
+    }
+  }
+}

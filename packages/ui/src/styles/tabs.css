@@ -1,0 +1,155 @@
+@layer kavo.components {
+  .kavo-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kavo-space-4);
+    min-width: 0;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-tabs-list {
+    display: flex;
+    align-items: center;
+    gap: var(--kavo-tabs-gap);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--kavo-color-border-subtle);
+    scrollbar-width: none;
+  }
+
+  .kavo-tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kavo-tabs-list[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: 0;
+    border-inline-start: 1px solid var(--kavo-color-border-subtle);
+    overflow-x: visible;
+  }
+
+  .kavo-tabs-trigger {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    height: var(--kavo-tabs-height);
+    padding-inline: var(--kavo-tabs-padding-inline);
+    border: 0;
+    border-radius: var(--kavo-tabs-radius);
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+    font: inherit;
+    font-size: var(--kavo-font-size-base);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-tabs-trigger:hover:not(:disabled) {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-tabs-trigger[data-state='active'] {
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-tabs-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-tabs-trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .kavo-tabs-list[data-variant='underline'] .kavo-tabs-trigger[data-state='active']::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--kavo-space-2);
+    bottom: -1px;
+    height: var(--kavo-tabs-indicator-size);
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-action-primary);
+  }
+
+  .kavo-tabs-list[data-variant='underline'][data-orientation='vertical']
+    .kavo-tabs-trigger[data-state='active']::after {
+    inset-inline: auto;
+    inset-block: var(--kavo-space-2);
+    inset-inline-start: -1px;
+    bottom: auto;
+    width: var(--kavo-tabs-indicator-size);
+    height: auto;
+  }
+
+  .kavo-tabs-list[data-orientation='vertical'] .kavo-tabs-trigger {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .kavo-tabs-list[data-variant='pill'] {
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: calc(var(--kavo-tabs-radius) + 2px);
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-tabs-list[data-variant='pill'][data-orientation='vertical'] {
+    border-inline-start: 1px solid var(--kavo-color-border-subtle);
+  }
+
+  .kavo-tabs-list[data-variant='pill'] .kavo-tabs-trigger[data-state='active'] {
+    background: var(--kavo-color-surface);
+    box-shadow: var(--kavo-shadow-xs);
+  }
+
+  .kavo-tabs-content {
+    min-width: 0;
+    padding-block: var(--kavo-space-2);
+    outline: none;
+  }
+
+  .kavo-tabs-content:focus-visible {
+    border-radius: var(--kavo-radius-sm);
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-tabs-content[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-tabs-trigger {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-tabs-list {
+      border-color: CanvasText;
+    }
+
+    .kavo-tabs-trigger[data-state='active'] {
+      outline: 1px solid Highlight;
+    }
+
+    .kavo-tabs-trigger:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .kavo-tabs-list[data-variant='underline'] .kavo-tabs-trigger[data-state='active']::after {
+      background: Highlight;
+    }
+  }
+}

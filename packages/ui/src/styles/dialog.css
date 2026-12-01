@@ -1,0 +1,158 @@
+@layer kavo.components {
+  .kavo-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--kavo-z-modal);
+    background: var(--kavo-color-scrim);
+    animation: kavo-dialog-fade-in var(--kavo-motion-duration-base) var(--kavo-motion-easing-enter);
+  }
+
+  .kavo-dialog-backdrop[data-state='closed'] {
+    animation: kavo-dialog-fade-out var(--kavo-motion-duration-fast) var(--kavo-motion-easing-exit)
+      forwards;
+  }
+
+  .kavo-dialog-content {
+    position: fixed;
+    z-index: calc(var(--kavo-z-modal) + 1);
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kavo-dialog-gap);
+    width: min(var(--kavo-dialog-width-md), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+    max-height: min(85vh, 48rem);
+    max-height: min(85dvh, 48rem);
+    padding: var(--kavo-dialog-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-dialog-radius);
+    background: var(--kavo-color-surface-overlay);
+    color: var(--kavo-color-text-primary);
+    box-shadow: var(--kavo-dialog-shadow);
+    outline: none;
+    transform: translate(-50%, -50%);
+    animation: kavo-dialog-in var(--kavo-motion-duration-base) var(--kavo-motion-easing-enter);
+  }
+
+  .kavo-dialog-content[data-size='sm'] {
+    width: min(var(--kavo-dialog-width-sm), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+  }
+
+  .kavo-dialog-content[data-size='lg'] {
+    width: min(var(--kavo-dialog-width-lg), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+  }
+
+  .kavo-dialog-content:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-dialog-content[data-state='closed'] {
+    animation: kavo-dialog-out var(--kavo-motion-duration-fast) var(--kavo-motion-easing-exit)
+      forwards;
+  }
+
+  .kavo-dialog-header {
+    display: grid;
+    gap: var(--kavo-dialog-header-gap);
+  }
+
+  .kavo-dialog-title {
+    margin: 0;
+    color: var(--kavo-color-text-primary);
+    font-size: var(--kavo-font-size-lg);
+    font-weight: var(--kavo-font-weight-semibold);
+    line-height: var(--kavo-font-line-height-tight);
+    letter-spacing: var(--kavo-font-letter-spacing-tight);
+  }
+
+  .kavo-dialog-description {
+    margin: 0;
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-base);
+    line-height: var(--kavo-font-line-height-normal);
+  }
+
+  .kavo-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--kavo-dialog-footer-gap);
+    padding-block-start: var(--kavo-space-2);
+  }
+
+  @keyframes kavo-dialog-fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes kavo-dialog-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes kavo-dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 8px)) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @keyframes kavo-dialog-out {
+    to {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 4px)) scale(0.99);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .kavo-dialog-content {
+      padding: var(--kavo-space-5);
+    }
+
+    .kavo-dialog-footer {
+      flex-direction: column-reverse;
+    }
+
+    .kavo-dialog-footer .kavo-button {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-dialog-backdrop,
+    .kavo-dialog-content,
+    .kavo-dialog-backdrop[data-state='closed'],
+    .kavo-dialog-content[data-state='closed'] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-dialog-backdrop {
+      background: Canvas;
+    }
+
+    .kavo-dialog-content {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .kavo-dialog-content:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
