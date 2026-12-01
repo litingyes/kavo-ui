@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Architecture" />
+
+# Architecture
+
+Kavo is split into four layers. Each layer has one owner and one source of truth.
+
+| Layer         | Package                    | Responsibility                                                                 |
+| ------------- | -------------------------- | ------------------------------------------------------------------------------ |
+| Runtime       | `@kavo/core`               | state, events, refs, ids, focus scope, layers, portals, presence, roving focus |
+| Primitives    | `@kavo/primitives`         | unstyled, accessible component behavior and stable `data-*` contracts          |
+| Design system | `@kavo/tokens`, `@kavo/ui` | DTCG tokens, themes, Ink & Cobalt styles, variants and stories                 |
+| Knowledge     | `@kavo/knowledge`          | Zod/JSON Schema, manifests, guides, generated API data, validation             |
+
+`@kavo/cli` and the Storybook docs are consumers of the same `knowledge.json`.
+
+## Data flow
+
+```text
+DTCG tokens ──build──> CSS variables / tokens.json / TS types / tailwind.css
+UI + Primitives source ──react-docgen-typescript──> generated API data
+manifests + guides + examples + API data ──knowledge build──> knowledge.json
+knowledge.json ──> CLI / Storybook docs / future MCP / future Registry metadata
+stories + tests + manual evidence ──verification──> kavo validate ──> status gates
+```
+
+## Ownership boundaries
+
+- Kavo owns the public component API, visual language, behavior contract and tests.
+- Complex interaction algorithms may be replaced internally; the public API stays stable.
+- Base UI, React Aria and Floating UI are reference implementations, not runtime dependencies in
+  the v0.1 pilot.
+- The knowledge schema is the core asset. MCP, CLI and docs are consumers, not the source of truth.
+
+## Why self-built primitives?
+
+The pilot's goal is to own the contract: native-first components, explicit `data-*` styling hooks,
+a focus/layer kernel, and testable behavior. Select and Combobox are the next pressure test; if the
+kernel needs a larger collection/positioning layer, that decision is made from real component needs,
+not upfront abstraction.

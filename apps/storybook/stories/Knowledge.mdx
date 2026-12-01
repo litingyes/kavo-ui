@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Knowledge" />
+
+# Component knowledge
+
+Every public component has one manifest, one guide and executable evidence. The manifest carries
+only what a machine can index and verify; the guide carries the narrative.
+
+## Manifest shape
+
+| Field            | Purpose                                                  |
+| ---------------- | -------------------------------------------------------- |
+| `identity`       | name, category, summary, tags                            |
+| `intent`         | when to use, when to avoid, alternatives                 |
+| `implementation` | package, export, primitive, source file                  |
+| `anatomy`        | required parts and their jobs                            |
+| `behavior`       | rule id, source, level (`must`/`should`/`may`), test ids |
+| `states`         | appearance, interaction and data axes                    |
+| `accessibility`  | pattern, standards, keyboard, focus requirements         |
+| `design`         | tokens and `data-*` attributes                           |
+| `relationships`  | related and composed components                          |
+| `documentation`  | guide and runnable examples                              |
+| `verification`   | story file, stories, test files, axe and manual evidence |
+
+The schema is authored with Zod and published as Draft 2020-12 JSON Schema:
+
+- `packages/knowledge/schema/component.schema.json`
+- `packages/knowledge/schema/pattern.schema.json`
+
+## API is generated, not copied
+
+`react-docgen-typescript` reads the TypeScript source. The manifest never stores prop types, so the
+documentation, the Storybook props table and the agent context cannot drift from the implementation.
+
+```bash
+pnpm kavo inspect dialog --section api
+```
+
+## CLI
+
+```bash
+pnpm kavo list
+pnpm kavo search "user management"
+pnpm kavo inspect dialog
+pnpm kavo inspect dialog --json
+pnpm kavo validate --trace
+```
+
+`validate --trace` checks that every behavior `testId` appears in one of the declared test files.
+A manifest without test evidence is not stable, no matter how complete the prose is.
+
+## Adding a component
+
+1. Write the manifest and guide under `packages/knowledge/components/<id>/`.
+2. Implement the primitive under `packages/primitives/src/<id>/`.
+3. Implement the styled component, CSS, story and tests under `packages/ui/src/components/<id>/`.
+4. Add behavior ids to test names.
+5. Run `pnpm kavo validate --trace`.

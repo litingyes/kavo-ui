@@ -1,0 +1,106 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations" />
+
+# Foundations
+
+Kavo's first visual language is **Ink & Cobalt**: cool near-black neutrals, a single cobalt signal
+color, Geist typography, crisp 8px controls and restrained elevation. Use the theme toolbar to
+switch between light and dark.
+
+## Color roles
+
+| Role           | Token                  | Use                                   |
+| -------------- | ---------------------- | ------------------------------------- |
+| Canvas         | `color.canvas`         | app background                        |
+| Surface        | `color.surface`        | cards, inputs, menus                  |
+| Surface sunken | `color.surface-sunken` | hover, wells, secondary fills         |
+| Text primary   | `color.text-primary`   | body and headings                     |
+| Text secondary | `color.text-secondary` | supporting copy                       |
+| Text muted     | `color.text-muted`     | placeholders, metadata                |
+| Border default | `color.border-default` | containers                            |
+| Border control | `color.border-control` | form control boundaries, 3:1 contrast |
+| Action primary | `color.action-primary` | primary buttons                       |
+| Focus ring     | `color.focus-ring`     | keyboard focus outline                |
+| Link           | `color.link`           | inline links                          |
+| Danger         | `color.danger`         | destructive actions                   |
+
+<div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))',
+    gap: 'var(--kavo-space-3)',
+    margin: 'var(--kavo-space-4) 0',
+  }}
+>
+  {[
+    ['Canvas', 'var(--kavo-color-canvas)', 'var(--kavo-color-text-primary)'],
+    ['Surface', 'var(--kavo-color-surface)', 'var(--kavo-color-text-primary)'],
+    ['Sunken', 'var(--kavo-color-surface-sunken)', 'var(--kavo-color-text-primary)'],
+    ['Primary', 'var(--kavo-color-action-primary)', 'var(--kavo-color-text-on-action)'],
+    ['Danger', 'var(--kavo-color-danger)', 'var(--kavo-color-text-on-action)'],
+    ['Focus', 'var(--kavo-color-focus-ring)', 'var(--kavo-color-text-on-action)'],
+  ].map(([label, background, color]) => (
+    <div
+      key={label}
+      style={{
+        background,
+        color,
+        border: '1px solid var(--kavo-color-border-subtle)',
+        borderRadius: 'var(--kavo-radius-lg)',
+        padding: 'var(--kavo-space-4)',
+        minHeight: '5rem',
+        display: 'flex',
+        alignItems: 'flex-end',
+      }}
+    >
+      {label}
+    </div>
+  ))}
+</div>
+
+## Typography
+
+Geist Variable is the recommended sans; Geist Mono is used for code. The component CSS reads
+`--kavo-font-family-sans`, so a consumer can replace the font without touching component code.
+
+| Size | Token            | Typical use           |
+| ---- | ---------------- | --------------------- |
+| 12px | `font.size.xs`   | metadata              |
+| 13px | `font.size.sm`   | labels, helper text   |
+| 14px | `font.size.base` | UI body copy          |
+| 16px | `font.size.md`   | prose, large controls |
+| 18px | `font.size.lg`   | dialog titles         |
+| 24px | `font.size.2xl`  | section headings      |
+
+## Spacing and radius
+
+- Spacing is a 4px scale: `space.1` = 4px, `space.4` = 16px, `space.6` = 24px.
+- Controls use `radius.md` (8px); dialogs use `radius.xl` (16px); pills use `radius.full`.
+
+## Motion
+
+| Token                    | Value                         | Use                 |
+| ------------------------ | ----------------------------- | ------------------- |
+| `motion.duration.fast`   | 120ms                         | hover, focus, color |
+| `motion.duration.base`   | 180ms                         | dialog enter        |
+| `motion.duration.slow`   | 240ms                         | larger transitions  |
+| `motion.easing.standard` | cubic-bezier(0.2, 0, 0, 1)    | general             |
+| `motion.easing.enter`    | cubic-bezier(0.16, 1, 0.3, 1) | enter               |
+| `motion.easing.exit`     | cubic-bezier(0.4, 0, 1, 1)    | exit                |
+
+`prefers-reduced-motion: reduce` removes movement and makes dialogs unmount immediately.
+
+## Using the theme
+
+```css
+@import '@kavo/tokens/css';
+@import '@kavo/ui/styles.css';
+```
+
+```html
+<html data-kavo-theme="dark"></html>
+```
+
+The default is light. Import order: tokens, then UI styles. Consumer unlayered CSS wins over
+Kavo's cascade layers.

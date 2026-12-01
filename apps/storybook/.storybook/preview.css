@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  background: var(--kavo-color-canvas);
+  color: var(--kavo-color-text-primary);
+  font-family: var(--kavo-font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#storybook-root {
+  padding: var(--kavo-space-6);
+}
+
+.sbdocs-wrapper {
+  background: var(--kavo-color-canvas);
+}
+
+.sbdocs-content {
+  color: var(--kavo-color-text-primary);
+  font-family: var(--kavo-font-family-sans);
+}

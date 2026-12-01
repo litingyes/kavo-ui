@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Quality" />
+
+# Quality gates
+
+Kavo does not call a component stable because the code exists. Quality is a set of executable and
+manual gates tied to the component manifest.
+
+## Levels
+
+| Level        | Requirements                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| Experimental | schema valid, source and guide exist                                                                         |
+| Beta         | story file and exports exist, at least one test file, axe enabled, every `must` behavior has traced test ids |
+| Stable       | beta + visual evidence + a passing manual VoiceOver/Safari review + every behavior traced                    |
+
+The v0.1 pilot components are **beta**. No component is marked stable in this release.
+
+## Accessibility is more than axe
+
+axe is one layer. The full loop is:
+
+1. **Standards contract** — HTML, WAI-ARIA, APG and WCAG 2.2 AA mapped to behavior rules.
+2. **Native-first implementation** — native buttons and inputs; ARIA only for composite/overlay.
+3. **Component tests** — role/name queries, keyboard, focus, ARIA association.
+4. **Real browser tests** — focus traps, inert, portal, scroll lock, nested layers.
+5. **axe** — component-scoped rules, light and dark, zero violations.
+6. **ARIA snapshots** — accessible tree regressions.
+7. **Adaptation checks** — RTL, force-colors, reduced motion, 320px reflow.
+8. **Manual assistive technology** — VoiceOver + Safari sign-off before stable.
+
+Passing axe does not mean the component is accessible. A missing accessible name, a broken focus
+return, or a confusing screen-reader announcement can survive an automated scan.
+
+## Evidence
+
+- Behavior ids live in the manifest and in test names.
+- `pnpm kavo validate --trace` proves the link.
+- Manual reviews are stored as `{ date, environment, reviewer, result, notes }` entries in the
+  manifest's `verification.a11y.manual`.
+- Stable requires at least one passing manual review.
+
+## Known limitations
+
+- axe covers only a subset of accessibility issues.
+- Playwright WebKit is not Safari; manual Safari checks are required.
+- Automated tests cannot model screen-reader pronunciation, verbosity or navigation preferences.
+- Mobile emulation is not a real iOS/Android device.
