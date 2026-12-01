@@ -180,7 +180,8 @@
       "Disabled"
     ],
     "testFiles": [
-      "packages/primitives/src/button/button.test.tsx",
+      "packages/primitives/src/button/contract.test.ts",
+      "packages/react/src/unstyled/button/button.test.tsx",
       "packages/react/src/components/button/button.test.tsx"
     ],
     "tests": [

@@ -1,56 +1,13 @@
-export { Button, type ButtonProps } from './button';
-export {
-  Field,
-  FieldContext,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  FieldRoot,
-  useFieldContext,
-  useRequiredFieldContext,
-  type FieldContextValue,
-  type FieldDescriptionProps,
-  type FieldErrorProps,
-  type FieldLabelProps,
-  type FieldRootProps,
-} from './field';
-export { Input, type InputProps } from './input';
-export {
-  Tabs,
-  TabsContent,
-  TabsContext,
-  TabsList,
-  TabsRoot,
-  TabsTrigger,
-  useTabsContext,
-  type TabsActivationMode,
-  type TabsContentProps,
-  type TabsContextValue,
-  type TabsDirection,
-  type TabsListProps,
-  type TabsOrientation,
-  type TabsRootProps,
-  type TabsTriggerProps,
-} from './tabs';
-export {
-  Dialog,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-  DialogContext,
-  DialogDescription,
-  DialogPortal,
-  DialogRoot,
-  DialogTitle,
-  DialogTrigger,
-  useDialogContext,
-  type DialogBackdropProps,
-  type DialogCloseProps,
-  type DialogContentProps,
-  type DialogContextValue,
-  type DialogDescriptionProps,
-  type DialogPortalProps,
-  type DialogRootProps,
-  type DialogTitleProps,
-  type DialogTriggerProps,
-} from './dialog';
+/**
+ * Framework-neutral accessibility contracts.
+ *
+ * Every role, ARIA relation, keyboard semantic and stable `data-*` attribute
+ * lives here. Framework packages render the elements and call these getters;
+ * they must not reimplement any of it.
+ */
+export * from './types';
+export * from './button';
+export * from './field';
+export * from './input';
+export * from './tabs';
+export * from './dialog';

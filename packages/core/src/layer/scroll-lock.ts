@@ -1,5 +1,3 @@
-import { useIsomorphicLayoutEffect } from '../dom/use-isomorphic-layout-effect';
-
 let lockCount = 0;
 let previousHtmlOverflow = '';
 let previousBodyOverflow = '';
@@ -41,14 +39,6 @@ export function unlockScroll(): void {
   if (lockCount === 0) return;
   lockCount -= 1;
   if (lockCount === 0) releaseLock();
-}
-
-export function useScrollLock(active: boolean): void {
-  useIsomorphicLayoutEffect(() => {
-    if (!active) return;
-    lockScroll();
-    return () => unlockScroll();
-  }, [active]);
 }
 
 /** @internal Test helper. */

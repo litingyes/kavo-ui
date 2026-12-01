@@ -1,6 +1,6 @@
-export interface EventLike {
-  defaultPrevented: boolean;
-}
+import type { EventLike } from '../types/event-like';
+
+export type { EventLike };
 
 export type EventHandler<E> = (event: E) => void;
 

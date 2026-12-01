@@ -56,7 +56,8 @@ Pattern：
 ## 长期方向
 
 - 从 Base UI/React Aria 参考实现逐步转向自研 interaction kernel；保持公共 API 稳定。
-- 多框架评估（仅在 React 版本成熟后）。
+- 多框架：架构已就绪（框架无关契约层），Vue 绑定在有真实使用者后再落地，见
+  [`docs/architecture/framework-strategy.zh.md`](./architecture/framework-strategy.zh.md)。
 - 主题/品牌定制基于 token，不无限增加组件变体。
 
 ## 原则

@@ -6,12 +6,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 Kavo is split into four layers. Each layer has one owner and one source of truth.
 
-| Layer         | Package                             | Responsibility                                                                 |
-| ------------- | ----------------------------------- | ------------------------------------------------------------------------------ |
-| Runtime       | `@kavo-ui/core`                     | state, events, refs, ids, focus scope, layers, portals, presence, roving focus |
-| Primitives    | `@kavo-ui/primitives`               | unstyled, accessible component behavior and stable `data-*` contracts          |
-| Design system | `@kavo-ui/tokens`, `@kavo-ui/react` | DTCG tokens, themes, Ink & Cobalt styles, variants and stories                 |
-| Knowledge     | `@kavo-ui/knowledge`                | Zod/JSON Schema, manifests, guides, generated API data, validation             |
+| Layer         | Package                             | Responsibility                                                                       |
+| ------------- | ----------------------------------- | ------------------------------------------------------------------------------------ |
+| Kernel        | `@kavo-ui/core`                     | framework-neutral DOM: focus scope, layers, portals, presence, roving focus, ids     |
+| Contracts     | `@kavo-ui/primitives`               | framework-neutral accessibility contracts: roles, ARIA relations, keyboard, `data-*` |
+| Design system | `@kavo-ui/tokens`, `@kavo-ui/react` | tokens, React bindings (`/unstyled`), Ink & Cobalt styles, variants and stories      |
+| Knowledge     | `@kavo-ui/knowledge`                | Zod/JSON Schema, manifests, guides, generated API data, validation                   |
 
 `@kavo-ui/cli` and the Storybook docs are consumers of the same `knowledge.json`.
 
@@ -32,6 +32,16 @@ stories + tests + manual evidence ──verification──> kavo validate ──
 - Base UI, React Aria and Floating UI are reference implementations, not runtime dependencies in
   the v0.1 pilot.
 - The knowledge schema is the core asset. MCP, CLI and docs are consumers, not the source of truth.
+- The accessibility contract lives in `packages/primitives`. A framework package may only add
+  rendering, refs, lifecycle and styling; it must not hand-write `aria-*` or `data-kavo-*`.
+
+## Why not web components?
+
+The contract layer is framework-neutral, but it renders real elements in the light DOM. Custom
+elements with shadow DOM were rejected: `htmlFor`, `aria-describedby` and `aria-controls` are IDREFs
+and an IDREF cannot cross a shadow-root boundary, the platform fix (`referenceTarget`) is not
+available in Firefox or Safari, and form controls would need `ElementInternals` to re-earn native
+form semantics. See `docs/architecture/framework-strategy.zh.md`.
 
 ## Why self-built primitives?
 

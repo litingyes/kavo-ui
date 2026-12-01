@@ -10,15 +10,15 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 
 本轮（v0.1 pilot）只交付 Button、Field、Input、Tabs、Dialog 与 confirmation pattern，目标不是组件数量，而是验证整套 Runtime + Knowledge + Verification 架构。
 
-## 2. 四层模型
+## 2. 分层模型
 
-| 层              | 包                                  | 职责                                                                          |
-| --------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
-| Runtime         | `@kavo-ui/core`                     | state / events / refs / id / focus / layer / portal / presence / roving focus |
-| Primitives      | `@kavo-ui/primitives`               | 无样式组件、行为契约、稳定 `data-*`                                           |
-| Design System   | `@kavo-ui/tokens`、`@kavo-ui/react` | DTCG token、Ink & Cobalt 主题、样式、变体                                     |
-| Knowledge       | `@kavo-ui/knowledge`                | Zod/JSON Schema、manifest、guide、API 提取、验证                              |
-| Agent Interface | `@kavo-ui/cli`、`skills/kavo-ui`    | 检索、安装/检查、Agent 工作流                                                 |
+| 层              | 包                                  | 职责                                                                         |
+| --------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
+| Kernel          | `@kavo-ui/core`                     | 框架无关 DOM：focus / layer / portal / presence / roving focus / id / events |
+| Contracts       | `@kavo-ui/primitives`               | 无障碍契约：角色、ARIA 关系、键盘语义、稳定 `data-*`；不产出元素             |
+| Design System   | `@kavo-ui/tokens`、`@kavo-ui/react` | DTCG token、React 绑定（`/unstyled`）、Ink & Cobalt 主题、样式、变体         |
+| Knowledge       | `@kavo-ui/knowledge`                | Zod/JSON Schema、manifest、guide、API 提取、验证                             |
+| Agent Interface | `@kavo-ui/cli`、`skills/kavo-ui`    | 检索、安装/检查、Agent 工作流                                                |
 
 `@kavo-ui/cli` 和 Storybook 都消费同一份 `knowledge.json`；未来的 MCP、Registry 也应如此。
 
@@ -29,7 +29,7 @@ npm scope 统一为 `@kavo-ui`，styled 组件主入口为 `@kavo-ui/react`。`k
 | 目录                  | 包                    | 说明                                 |
 | --------------------- | --------------------- | ------------------------------------ |
 | `packages/core`       | `@kavo-ui/core`       | 内部包，未来随 primitives 发布或内联 |
-| `packages/primitives` | `@kavo-ui/primitives` | 无样式组件与行为契约                 |
+| `packages/primitives` | `@kavo-ui/primitives` | 无障碍契约（prop getter，不渲染）    |
 | `packages/tokens`     | `@kavo-ui/tokens`     | DTCG token、主题与 CSS 变量          |
 | `packages/react`      | `@kavo-ui/react`      | styled 组件主入口，含 `./styles.css` |
 | `packages/knowledge`  | `@kavo-ui/knowledge`  | schema、manifest、guide 与生成产物   |
@@ -49,7 +49,7 @@ storybook ───> tokens, react, primitives, knowledge
 tests ───────> storybook (runtime)
 ```
 
-所有包在 v0.1 都是 `private: true`，不发布 npm。`@kavo-ui/core` 是内部包；未来要么发布，要么被 primitives 内联。
+所有包在 v0.1 都是 `private: true`，不发布 npm。`@kavo-ui/core` 是内部包；未来要么发布，要么被 primitives 内联。core 与 primitives 都不依赖任何框架：React 绑定集中在 `packages/react/src/runtime`（hooks）与 `packages/react/src/unstyled`（渲染），均不对外暴露。
 
 ## 4. 数据流
 
@@ -72,9 +72,11 @@ stories + tests + 人工证据 ──verification──> kavo validate ──> �
 | 议题      | 决策                                                                         |
 | --------- | ---------------------------------------------------------------------------- |
 | Primitive | 自研 Interaction Runtime + 自研组件；Base UI/React Aria 仅作参考             |
+| 框架中立  | Kernel 与契约层零框架依赖；React 绑定在 `@kavo-ui/react`，Vue 复用同一契约   |
+| 多框架    | 架构已就绪，Vue 绑定待真实用户；见 `framework-strategy.zh.md`                |
 | 样式      | 原生 CSS + CSS Variables + Cascade Layers；组件不依赖 Tailwind               |
 | Token     | DTCG JSON 三层：primitive / semantic / component                             |
-| 主题      | `data-kavo-theme="light                                                      | dark"`，CSS 变量切换 |
+| 主题      | `data-kavo-theme="light"` / `"dark"`，CSS 变量切换                           |
 | 组件 API  | Compound parts；受控命名统一；稳定 `data-*`                                  |
 | 多态      | v0.1 不做 `asChild` / polymorphic API                                        |
 | 文档      | Storybook 作为组件工作台与状态画廊；中文战略文档在 `docs/`                   |

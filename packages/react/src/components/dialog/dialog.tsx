@@ -15,7 +15,7 @@ import {
   type DialogRootProps as PrimitiveDialogRootProps,
   type DialogTitleProps as PrimitiveDialogTitleProps,
   type DialogTriggerProps as PrimitiveDialogTriggerProps,
-} from '@kavo-ui/primitives';
+} from '../../unstyled';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 import type { ButtonSize, ButtonVariant } from '../button';

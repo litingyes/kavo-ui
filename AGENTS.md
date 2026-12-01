@@ -6,8 +6,8 @@ Repository-level guidance for humans and coding agents working on Kavo UI.
 
 Kavo is an agent-native UI system. It has four layers:
 
-1. `@kavo-ui/core` + `@kavo-ui/primitives` — interaction runtime and unstyled components.
-2. `@kavo-ui/tokens` + `@kavo-ui/react` — design tokens, themes, and styled components.
+1. `@kavo-ui/core` + `@kavo-ui/primitives` — framework-neutral DOM kernel and accessibility contracts.
+2. `@kavo-ui/tokens` + `@kavo-ui/react` — design tokens, themes, and React components (styled entry plus `/unstyled` bindings).
 3. `@kavo-ui/knowledge` — schemas, manifests, guides, generated API data.
 4. `@kavo-ui/cli` + `skills/kavo-ui` — agent-facing retrieval and validation.
 
@@ -59,7 +59,8 @@ pnpm kavo <command>
 ## Rules
 
 - **Knowledge first.** Before building a component, inspect the manifest and guide in `packages/knowledge/components/`.
-- **Do not reimplement an existing component.** Use `@kavo-ui/react` or `@kavo-ui/primitives`.
+- **Do not reimplement an existing component.** Use `@kavo-ui/react` (styled), `@kavo-ui/react/unstyled` (unstyled React), or `@kavo-ui/primitives` (framework-neutral contracts).
+- **Accessibility lives in the contract.** Roles, ARIA relations, keyboard semantics and state data attributes belong in `packages/primitives/src/<id>/contract.ts`. A framework package may only add rendering, refs, lifecycle and styling. Never hand-write an `aria-*` or `data-kavo-*` attribute in a framework component.
 - **Use tokens.** No raw colors, radii, shadows, or durations in component CSS when a token exists.
 - **Use native HTML first.** No `div role="button"`; no ARIA that duplicates native semantics.
 - **Every behavior has a test.** Add the behavior id to the manifest and a matching test id.
@@ -86,11 +87,12 @@ pnpm kavo <command>
 ## Adding a component
 
 1. Add a manifest and guide under `packages/knowledge/components/<id>/`.
-2. Add the primitive under `packages/primitives/src/<id>/`.
-3. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.
-4. Add the component to `packages/react/src/index.ts` and reference it from the manifest under `packages/knowledge/components/<id>/`.
-5. Add browser coverage under `tests/browser/`.
-6. Run `pnpm kavo validate --trace`.
+2. Add the framework-neutral contract under `packages/primitives/src/<id>/`: `contract.ts` (prop getters) plus `contract.test.ts` covering the state matrix.
+3. Add the unstyled React binding under `packages/react/src/unstyled/<id>/`, using the contract's prop getters.
+4. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.
+5. Add the component to `packages/react/src/unstyled/index.ts` and `packages/react/src/index.ts`, and reference it from `packages/knowledge/components/<id>/component.json`.
+6. Add browser coverage under `tests/browser/`.
+7. Run `pnpm kavo validate --trace`.
 
 ## Commit style
 

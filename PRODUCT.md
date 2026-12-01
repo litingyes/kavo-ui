@@ -21,8 +21,8 @@ Positioning:
 
 ## Surfaces
 
-1. **Runtime** — `@kavo-ui/primitives` and `@kavo-ui/react`: unstyled behavior plus the Ink & Cobalt visual
-   system.
+1. **Runtime** — `@kavo-ui/core` (framework-neutral DOM kernel), `@kavo-ui/primitives` (framework-neutral
+   accessibility contracts), and `@kavo-ui/react` (React bindings plus the Ink & Cobalt visual system).
 2. **Knowledge** — `@kavo-ui/knowledge`: manifests, guides, generated API data, patterns and evidence.
 3. **Agent interface** — `@kavo-ui/cli`, `skills/kavo-ui/SKILL.md`, `AGENTS.md`; MCP and a registry are
    future consumers.
@@ -43,7 +43,11 @@ Positioning:
   DatePicker and the rest are roadmap.
 - A neutral, theme-everything component catalog. Kavo has a strong visual point of view.
 - MCP, registry publishing, npm publishing and a separate docs site in this release.
-- Multi-framework support.
+
+Multi-framework support is **not** a v0.1 deliverable, but the architecture is now prepared for it: the
+accessibility contract lives in a framework-neutral layer, so a Vue binding does not require rewriting
+behavior. There is no Vue package and no committed Vue consumer yet — see
+[`docs/architecture/framework-strategy.zh.md`](docs/architecture/framework-strategy.zh.md).
 
 ## Principles
 

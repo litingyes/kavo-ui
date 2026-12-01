@@ -4,8 +4,8 @@
 
 当前证据：
 
-- **138** 个 Vitest 测试（runtime / primitives / UI / tokens / knowledge / CLI）。
-- **227** 个 Playwright 测试通过：Chromium、Firefox、WebKit、mobile-webkit。
+- **198** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **230** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
 - **31** 个组件级 axe 扫描（light/dark）零 violation。
 - **3** 个 ARIA snapshot：Dialog、Tabs、Field。
 - `kavo validate --trace`：6 个条目、46 个 `must` 行为、0 missing。
@@ -53,6 +53,8 @@
 
 ## 说明
 
+- 无障碍要求现在由 `packages/primitives/src/<id>/contract.ts` 定义，`contract.test.ts` 与
+  `packages/react/unstyled/<id>/*.test.tsx` 共同提供证据；框架层只负责渲染。
 - axe 通过不等于完整合规；“人工”列是 stable 的必要条件。
 - Playwright 的 WebKit 使用 Option+Tab 模拟 Safari 的 Full Keyboard Access；移动端跳过桌面 Tab 断言。
 - 视觉回归仅在本地 `VISUAL=1` 运行，不作为 CI 门禁。

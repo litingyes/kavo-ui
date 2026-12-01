@@ -1,1 +1,6 @@
-export { Button, type ButtonProps } from './button';
+export {
+  getButtonProps,
+  type ButtonPartProps,
+  type ButtonState,
+  type ButtonType,
+} from './contract';

@@ -14,6 +14,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./unstyled": {
+      "types": "./dist/unstyled/index.d.ts",
+      "import": "./dist/unstyled/index.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {

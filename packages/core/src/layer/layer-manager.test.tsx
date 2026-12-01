@@ -1,4 +1,4 @@
-import { fireEvent } from '@testing-library/react';
+import { fireEvent } from '@testing-library/dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   registerLayer,
@@ -7,7 +7,7 @@ import {
   __getModalCountForTests,
   __resetLayerStackForTests,
 } from './layer-manager';
-import { getPortalRoot, __resetPortalRootForTests } from './portal';
+import { getPortalRoot, __resetPortalRootForTests } from './portal-root';
 import { __resetScrollLockForTests } from './scroll-lock';
 
 interface Setup {

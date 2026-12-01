@@ -207,7 +207,8 @@
       "Rtl"
     ],
     "testFiles": [
-      "packages/primitives/src/tabs/tabs.test.tsx",
+      "packages/primitives/src/tabs/contract.test.ts",
+      "packages/react/src/unstyled/tabs/tabs.test.tsx",
       "packages/react/src/components/tabs/tabs.test.tsx"
     ],
     "tests": [

@@ -53,7 +53,9 @@ A manifest without test evidence is not stable, no matter how complete the prose
 ## Adding a component
 
 1. Write the manifest and guide under `packages/knowledge/components/<id>/`.
-2. Implement the primitive under `packages/primitives/src/<id>/`.
-3. Implement the styled component, CSS, story and tests under `packages/react/src/components/<id>/`.
-4. Add behavior ids to test names.
-5. Run `pnpm kavo validate --trace`.
+2. Write the framework-neutral contract under `packages/primitives/src/<id>/`: `contract.ts` (prop
+   getters) and `contract.test.ts` (state matrix).
+3. Write the unstyled React binding under `packages/react/src/unstyled/<id>/`.
+4. Implement the styled component, CSS, story and tests under `packages/react/src/components/<id>/`.
+5. Add behavior ids to test names.
+6. Run `pnpm kavo validate --trace`.

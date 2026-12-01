@@ -8,7 +8,7 @@ import {
   type FieldErrorProps as PrimitiveFieldErrorProps,
   type FieldLabelProps as PrimitiveFieldLabelProps,
   type FieldRootProps as PrimitiveFieldRootProps,
-} from '@kavo-ui/primitives';
+} from '../../unstyled';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 

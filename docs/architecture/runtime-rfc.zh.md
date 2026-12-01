@@ -134,6 +134,7 @@ open=false
 
 - registration-based Collection、Typeahead、Floating UI positioning。
 - 完整 DismissableLayer 泛化。
-- 多框架 runtime。
+- 多框架 runtime **包装层**。kernel 本身已框架无关（见 `framework-strategy.zh.md`），但这里不提供
+  Vue/Svelte 等适配器，也不为适配器预先抽象；有真实使用者时按同一契约新增绑定。
 
 等 Menu/Select/Combobox 真正需要时再抽象，避免从 UI Kit 变成自研 React UI Framework。

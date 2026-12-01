@@ -1,19 +1,26 @@
-export {
-  useControllableState,
-  type UseControllableStateOptions,
-} from './state/use-controllable-state';
+/**
+ * Framework-neutral DOM kernel.
+ *
+ * Nothing here may import a framework. React bindings live in
+ * `@kavo-ui/react` under `src/runtime`.
+ */
 export {
   composeEventHandlers,
   type ComposeEventHandlersOptions,
   type EventHandler,
   type EventLike,
 } from './events/compose-event-handlers';
-export { mergeRefs, useComposedRefs, type PossibleRef } from './refs/merge-refs';
-export { useStableId } from './id/use-stable-id';
-export { useIsomorphicLayoutEffect } from './dom/use-isomorphic-layout-effect';
+export type { KeyboardLike } from './types/event-like';
+export type { ElementRef } from './types/ref';
+export { sanitizeIdPart, toDomId } from './id/dom-id';
 export { FOCUSABLE_SELECTOR, getFirstFocusable, getFocusableElements } from './dom/focusable';
 export { getCollectionItems, type CollectionItem } from './dom/collection';
-export { useFocusScope, type UseFocusScopeOptions } from './focus/use-focus-scope';
+export {
+  createFocusScope,
+  type FocusScopeActivateOptions,
+  type FocusScopeController,
+  type FocusScopeOptions,
+} from './focus/focus-scope';
 export {
   registerLayer,
   type DismissReason,
@@ -22,25 +29,23 @@ export {
   __getModalCountForTests,
   __resetLayerStackForTests,
 } from './layer/layer-manager';
-export { useLayer, type UseLayerOptions } from './layer/use-layer';
 export {
   getPortalRoot,
-  Portal,
   PORTAL_ROOT_ATTRIBUTE,
-  type PortalProps,
   __resetPortalRootForTests,
-} from './layer/portal';
+} from './layer/portal-root';
 export {
   lockScroll,
   unlockScroll,
-  useScrollLock,
   __getScrollLockCountForTests,
   __resetScrollLockForTests,
 } from './layer/scroll-lock';
-export { usePresence, type UsePresenceOptions } from './presence/use-presence';
+export { createPresence, type PresenceController } from './presence/presence';
 export {
-  useRovingFocus,
-  type RovingFocusResult,
-  type UseRovingFocusOptions,
-} from './roving-focus/use-roving-focus';
+  createRovingFocus,
+  type RovingDirection,
+  type RovingFocusController,
+  type RovingFocusOptions,
+  type RovingOrientation,
+} from './roving-focus/roving-focus';
 export type { DataAttributes } from './types/data-attributes';

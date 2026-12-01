@@ -1,23 +1,22 @@
-import { TabsContent } from './content';
-import { TabsList } from './list';
-import { TabsRoot } from './root';
-import { TabsTrigger } from './trigger';
-
-export { TabsContext, useTabsContext, sanitizeTabsId } from './context';
-export type {
-  TabsActivationMode,
-  TabsContextValue,
-  TabsDirection,
-  TabsOrientation,
-} from './context';
-export { TabsRoot, type TabsRootProps } from './root';
-export { TabsList, type TabsListProps } from './list';
-export { TabsTrigger, type TabsTriggerProps } from './trigger';
-export { TabsContent, type TabsContentProps } from './content';
-
-export const Tabs = {
-  Root: TabsRoot,
-  List: TabsList,
-  Trigger: TabsTrigger,
-  Content: TabsContent,
-};
+export {
+  getTabsContentProps,
+  getTabsIds,
+  getTabsListKeyDownHandler,
+  getTabsListProps,
+  getTabsRootProps,
+  getTabsTriggerHandlers,
+  getTabsTriggerProps,
+  isTabsValueSelected,
+  type TabsActivationMode,
+  type TabsContentPartProps,
+  type TabsDirection,
+  type TabsIds,
+  type TabsListHandlerOptions,
+  type TabsListPartProps,
+  type TabsOrientation,
+  type TabsRootPartProps,
+  type TabsState,
+  type TabsTriggerHandlerOptions,
+  type TabsTriggerOptions,
+  type TabsTriggerPartProps,
+} from './contract';

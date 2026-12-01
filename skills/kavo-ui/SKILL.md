@@ -21,7 +21,8 @@ from them. Do not reimplement a component that Kavo already provides.
    pnpm kavo inspect dialog --section intent,behavior,accessibility,api
    ```
 4. **Compose existing parts.** Prefer `@kavo-ui/react` components and documented compositions. Use
-   `@kavo-ui/primitives` only when you need unstyled behavior.
+   `@kavo-ui/react/unstyled` when you need unstyled behavior. Do not import `@kavo-ui/primitives`:
+   it holds framework-neutral contracts, not components.
 5. **Use tokens.** No raw colors, radii, shadows or durations when a token exists. Theme through
    `data-kavo-theme` and semantic tokens.
 6. **Validate.**

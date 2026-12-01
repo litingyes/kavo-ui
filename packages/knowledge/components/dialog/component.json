@@ -276,7 +276,8 @@
     "storyFile": "packages/react/src/components/dialog/dialog.stories.tsx",
     "stories": ["Default", "Open", "Confirmation", "Form", "LongContent", "Nested"],
     "testFiles": [
-      "packages/primitives/src/dialog/dialog.test.tsx",
+      "packages/primitives/src/dialog/contract.test.ts",
+      "packages/react/src/unstyled/dialog/dialog.test.tsx",
       "packages/react/src/components/dialog/dialog.test.tsx"
     ],
     "tests": [

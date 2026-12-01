@@ -1,13 +1,13 @@
-import type * as React from 'react';
 import { getFirstFocusable } from '../dom/focusable';
-import { getPortalRoot, PORTAL_ROOT_ATTRIBUTE } from './portal';
+import type { ElementRef } from '../types/ref';
+import { getPortalRoot, PORTAL_ROOT_ATTRIBUTE } from './portal-root';
 import { lockScroll, unlockScroll } from './scroll-lock';
 
 export type DismissReason = 'escape' | 'outside-press';
 
 export interface LayerOptions {
-  nodeRef: React.RefObject<HTMLElement | null>;
-  triggerRef?: React.RefObject<HTMLElement | null>;
+  nodeRef: ElementRef<HTMLElement | null>;
+  triggerRef?: ElementRef<HTMLElement | null>;
   modal?: boolean;
   closeOnEscape?: boolean;
   closeOnOutsidePress?: boolean;

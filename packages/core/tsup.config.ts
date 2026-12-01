@@ -7,6 +7,6 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   treeshake: true,
-  external: ['react', 'react-dom'],
+  external: [],
   tsconfig: '../../tsconfig.build.json',
 });

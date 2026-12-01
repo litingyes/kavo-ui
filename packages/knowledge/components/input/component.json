@@ -159,7 +159,8 @@
     "storyFile": "packages/react/src/components/input/input.stories.tsx",
     "stories": ["Default", "Sizes", "Invalid", "Disabled", "ReadOnly", "WithField"],
     "testFiles": [
-      "packages/primitives/src/field/field.test.tsx",
+      "packages/primitives/src/input/contract.test.ts",
+      "packages/react/src/unstyled/field/field.test.tsx",
       "packages/react/src/components/field/field.test.tsx"
     ],
     "tests": [

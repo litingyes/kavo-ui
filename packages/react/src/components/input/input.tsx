@@ -1,7 +1,4 @@
-import {
-  Input as PrimitiveInput,
-  type InputProps as PrimitiveInputProps,
-} from '@kavo-ui/primitives';
+import { Input as PrimitiveInput, type InputProps as PrimitiveInputProps } from '../../unstyled';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 

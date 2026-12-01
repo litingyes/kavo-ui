@@ -8,12 +8,16 @@ Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和�
 
 ## 四层模型
 
-| 层              | 内容                                           | 包                                     |
-| --------------- | ---------------------------------------------- | -------------------------------------- |
-| Runtime         | 自研 Interaction Runtime + unstyled primitives | `@kavo-ui/core`、`@kavo-ui/primitives` |
-| Design System   | Ink & Cobalt 视觉、组件、主题                  | `@kavo-ui/tokens`、`@kavo-ui/react`    |
-| Knowledge       | Component/Pattern Schema、manifest、API、验证  | `@kavo-ui/knowledge`                   |
-| Agent Interface | CLI、Skill、AGENTS.md；MCP 未来消费者          | `@kavo-ui/cli`、`skills/kavo-ui`       |
+| 层              | 内容                                                         | 包                                     |
+| --------------- | ------------------------------------------------------------ | -------------------------------------- |
+| Runtime         | 框架无关 DOM 内核 + 无障碍契约（角色、ARIA、键盘、`data-*`） | `@kavo-ui/core`、`@kavo-ui/primitives` |
+| Design System   | React 绑定（`/unstyled`）、Ink & Cobalt 视觉、组件、主题     | `@kavo-ui/tokens`、`@kavo-ui/react`    |
+| Knowledge       | Component/Pattern Schema、manifest、API、验证                | `@kavo-ui/knowledge`                   |
+| Agent Interface | CLI、Skill、AGENTS.md；MCP 未来消费者                        | `@kavo-ui/cli`、`skills/kavo-ui`       |
+
+`@kavo-ui/primitives` 不含 React，也不产出元素：它是可访问性契约的唯一来源。渲染由
+`@kavo-ui/react`（`/unstyled` 子路径）或未来的 Vue 绑定完成。决策记录见
+[`docs/architecture/framework-strategy.zh.md`](docs/architecture/framework-strategy.zh.md)。
 
 ## 快速开始（仓库内）
 
@@ -39,22 +43,23 @@ pnpm kavo validate --trace
 
 ## 验证状态
 
-| 项               | 结果                                                   |
-| ---------------- | ------------------------------------------------------ |
-| TypeScript       | `tsc --noEmit` 通过                                    |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                        |
-| Vitest           | 138 tests / 25 files                                   |
-| Playwright       | 227 passed（Chromium、Firefox、WebKit、mobile-webkit） |
-| axe              | 31 个组件级扫描（light/dark）零 violation              |
-| ARIA snapshot    | Dialog、Tabs、Field                                    |
-| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing   |
-| Token            | 172 tokens，含 light/dark 对比度测试                   |
+| 项               | 结果                                                                |
+| ---------------- | ------------------------------------------------------------------- |
+| TypeScript       | `tsc --noEmit` 通过                                                 |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                     |
+| Vitest           | 198 tests / 35 files                                                |
+| Playwright       | 230 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
+| axe              | 31 个组件级扫描（light/dark）零 violation                           |
+| ARIA snapshot    | Dialog、Tabs、Field                                                 |
+| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing                |
+| Token            | 172 tokens，含 light/dark 对比度测试                                |
 
 人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。
 
 ## 设计原则
 
 - **原生优先**：Button/Input/Field 使用原生 HTML；只有 Tabs/Dialog 使用 ARIA 组合。
+- **契约先于实现**：`aria-*`、`data-*` 与键盘语义只写在 `packages/primitives`，框架层不得重复实现。
 - **Token 是唯一事实来源**：组件不硬编码颜色；Tailwind 只是可选适配层。
 - **知识可验证**：每个 `must` 无障碍行为都有 testId，`kavo validate --trace` 可证明。
 - **状态完整**：Appearance / Interaction / Data 三轴状态都要有 story 和测试。
