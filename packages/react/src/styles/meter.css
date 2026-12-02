@@ -1,0 +1,64 @@
+@layer kavo.components {
+  .kavo-meter {
+    display: grid;
+    gap: var(--kavo-space-2);
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-meter-label {
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
+  }
+
+  .kavo-meter-track {
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: var(--kavo-meter-height);
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-meter-indicator {
+    inline-size: var(--kavo-meter-value, 0%);
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--kavo-color-action-primary);
+    transition:
+      inline-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard),
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-meter-indicator[data-status='suboptimal'] {
+    background: var(--kavo-color-warning);
+  }
+
+  .kavo-meter-indicator[data-status='poor'] {
+    background: var(--kavo-color-danger);
+  }
+
+  .kavo-meter-value {
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-meter-indicator {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-meter-track {
+      border: 1px solid CanvasText;
+    }
+
+    .kavo-meter-indicator {
+      background: Highlight;
+    }
+  }
+}

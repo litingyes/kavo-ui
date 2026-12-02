@@ -2,12 +2,14 @@ import type { DataAttributes } from '@kavo-ui/core';
 import { composeEventHandlers, createRovingFocus } from '@kavo-ui/core';
 import {
   getTabsContentProps,
+  getTabsIndicatorProps,
   getTabsListKeyDownHandler,
   getTabsListProps,
   getTabsRootProps,
   getTabsTriggerHandlers,
   getTabsTriggerProps,
   isTabsValueSelected,
+  type TabsActivationDirection,
   type TabsState,
 } from '@kavo-ui/primitives';
 import * as React from 'react';
@@ -55,6 +57,8 @@ export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps>(function
     name: 'Tabs',
   });
   const baseId = useStableId();
+  const [activationDirection, setActivationDirection] =
+    React.useState<TabsActivationDirection>('none');
   const rootRef = React.useRef<HTMLDivElement>(null);
   const mergedRef = useComposedRefs(ref, rootRef);
   const isControlled = value !== undefined;
@@ -76,11 +80,33 @@ export const TabsRoot = React.forwardRef<HTMLDivElement, TabsRootProps>(function
     if (firstValue && firstValue !== currentValue) setValue(firstValue);
   }, [currentValue, isControlled, setValue]);
 
-  const state: TabsState = { value: currentValue, baseId, orientation, dir };
+  const selectValue = React.useCallback(
+    (next: string) => {
+      if (next === currentValue) return;
+      const root = rootRef.current;
+      if (root) {
+        const triggers = Array.from(root.querySelectorAll<HTMLElement>('[role="tab"]'));
+        const previousIndex = triggers.findIndex(
+          (trigger) => trigger.dataset.value === currentValue,
+        );
+        const nextIndex = triggers.findIndex((trigger) => trigger.dataset.value === next);
+        if (previousIndex >= 0 && nextIndex >= 0) {
+          setActivationDirection(nextIndex >= previousIndex ? 'forward' : 'backward');
+        }
+      }
+      setValue(next);
+    },
+    [currentValue, setValue],
+  );
+
+  const state = React.useMemo<TabsState>(
+    () => ({ value: currentValue, baseId, orientation, dir, activationDirection }),
+    [currentValue, baseId, orientation, dir, activationDirection],
+  );
 
   const context = React.useMemo<TabsContextValue>(
-    () => ({ state: { value: currentValue, baseId, orientation, dir }, setValue, activationMode }),
-    [currentValue, baseId, orientation, dir, setValue, activationMode],
+    () => ({ state, setValue: selectValue, activationMode }),
+    [state, selectValue, activationMode],
   );
 
   return (
@@ -175,25 +201,76 @@ TabsTrigger.displayName = 'Tabs.Trigger';
 export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {
   value: string;
   forceMount?: boolean;
+  keepMounted?: boolean;
 }
 
 export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
-  { value, forceMount = false, ...props },
+  { value, forceMount = false, keepMounted = false, ...props },
   ref,
 ) {
   const { state } = useTabsContext('Tabs.Content');
   const selected = isTabsValueSelected(state, value);
 
-  if (!selected && !forceMount) return null;
+  if (!selected && !forceMount && !keepMounted) return null;
 
   return <div ref={ref} {...getTabsContentProps(state, value)} {...props} />;
 });
 
 TabsContent.displayName = 'Tabs.Content';
 
+export interface TabsIndicatorProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
+
+export const TabsIndicator = React.forwardRef<HTMLDivElement, TabsIndicatorProps>(
+  function TabsIndicator({ style, ...props }, ref) {
+    const { state } = useTabsContext('Tabs.Indicator');
+    const indicatorRef = React.useRef<HTMLDivElement>(null);
+    const mergedRef = useComposedRefs(ref, indicatorRef);
+
+    const update = React.useCallback(() => {
+      const indicator = indicatorRef.current;
+      const list = indicator?.parentElement;
+      if (!indicator || !list) return;
+      const triggers = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'));
+      const trigger = triggers.find((candidate) => candidate.dataset.value === state.value);
+      if (!trigger) return;
+      const listRect = list.getBoundingClientRect();
+      const rect = trigger.getBoundingClientRect();
+      indicator.style.setProperty(
+        '--kavo-tabs-indicator-left',
+        `${rect.left - listRect.left + list.scrollLeft}px`,
+      );
+      indicator.style.setProperty(
+        '--kavo-tabs-indicator-top',
+        `${rect.top - listRect.top + list.scrollTop}px`,
+      );
+      indicator.style.setProperty('--kavo-tabs-indicator-width', `${rect.width}px`);
+      indicator.style.setProperty('--kavo-tabs-indicator-height', `${rect.height}px`);
+    }, [state.value]);
+
+    useIsomorphicLayoutEffect(() => {
+      update();
+      const list = indicatorRef.current?.parentElement;
+      if (!list) return;
+      const observer =
+        typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => update());
+      observer?.observe(list);
+      window.addEventListener('resize', update);
+      return () => {
+        observer?.disconnect();
+        window.removeEventListener('resize', update);
+      };
+    }, [update]);
+
+    return <div ref={mergedRef} {...getTabsIndicatorProps(state)} style={style} {...props} />;
+  },
+);
+
+TabsIndicator.displayName = 'Tabs.Indicator';
+
 export const Tabs = {
   Root: TabsRoot,
   List: TabsList,
   Trigger: TabsTrigger,
   Content: TabsContent,
+  Indicator: TabsIndicator,
 };

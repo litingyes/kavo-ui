@@ -97,3 +97,12 @@ test.describe('Dialog', () => {
     await expect(dialog.getByLabel('Email')).toBeVisible();
   });
 });
+
+test.describe('Dialog viewport', () => {
+  test('renders the dialog inside the viewport part', async ({ page }) => {
+    await gotoStory(page, 'components-dialog--viewport');
+    const viewport = page.locator('[data-kavo-dialog-viewport]');
+    await expect(viewport).toBeVisible();
+    await expect(viewport.getByRole('dialog', { name: 'Viewport dialog' })).toBeVisible();
+  });
+});

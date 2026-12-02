@@ -1,5 +1,6 @@
 export {
   getTabsContentProps,
+  getTabsIndicatorProps,
   getTabsIds,
   getTabsListKeyDownHandler,
   getTabsListProps,
@@ -7,8 +8,10 @@ export {
   getTabsTriggerHandlers,
   getTabsTriggerProps,
   isTabsValueSelected,
+  type TabsActivationDirection,
   type TabsActivationMode,
   type TabsContentPartProps,
+  type TabsIndicatorPartProps,
   type TabsDirection,
   type TabsIds,
   type TabsListHandlerOptions,

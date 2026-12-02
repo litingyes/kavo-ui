@@ -11,7 +11,7 @@ function requireFirst<T>(values: T[]): T {
 describe('CLI knowledge loading', () => {
   it('resolves the generated knowledge bundle and repository root', () => {
     const { bundle, knowledgePath, repositoryRoot } = loadKnowledge();
-    expect(bundle.components.length).toBe(13);
+    expect(bundle.components.length).toBe(21);
     expect(bundle.patterns.length).toBe(1);
     expect(knowledgePath).toContain('knowledge.json');
     expect(repositoryRoot.endsWith('kavo-ui')).toBe(true);

@@ -1,0 +1,215 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "accordion",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Accordion",
+    "category": "layout",
+    "summary": "A set of related disclosures where one or several panels can be open.",
+    "tags": ["disclosure", "faq", "sections", "multiple"]
+  },
+  "intent": {
+    "useWhen": [
+      "FAQ and help content",
+      "Long forms split into sections",
+      "Settings groups where one panel is usually enough"
+    ],
+    "avoidWhen": [
+      "Primary navigation — use NavigationMenu or Tabs",
+      "A single disclosure — use Collapsible"
+    ],
+    "alternatives": [
+      {
+        "id": "collapsible",
+        "reason": "Use Collapsible for one independent disclosure."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Accordion",
+    "primitive": "@kavo-ui/primitives/accordion",
+    "source": "packages/react/src/components/accordion/accordion.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the value array, multiple, orientation and roving focus."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "Provides the value and open state to its header and panel."
+    },
+    {
+      "name": "Header",
+      "required": true,
+      "description": "Heading wrapper for the trigger."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Native button with aria-expanded and aria-controls."
+    },
+    {
+      "name": "Panel",
+      "required": true,
+      "description": "Region labelled by the trigger."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "accordion.aria",
+      "description": "Triggers and panels are linked with aria-expanded, aria-controls and aria-labelledby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["accordion.aria"]
+    },
+    {
+      "id": "accordion.single",
+      "description": "Single mode keeps at most one item open.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["accordion.single"]
+    },
+    {
+      "id": "accordion.multiple",
+      "description": "Multiple mode allows more than one open item.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["accordion.multiple"]
+    },
+    {
+      "id": "accordion.keyboard",
+      "description": "Arrow keys, Home and End move focus between triggers; Enter activates.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["accordion.keyboard"]
+    },
+    {
+      "id": "accordion.disabled",
+      "description": "Root and item disabled states prevent activation.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["accordion.disabled"]
+    },
+    {
+      "id": "accordion.keep-mounted",
+      "description": "keepMounted keeps closed panels in the DOM.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["accordion.keep-mounted"]
+    },
+    {
+      "id": "accordion.controlled",
+      "description": "value/onValueChange support controlled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["accordion.controlled"]
+    },
+    {
+      "id": "accordion.styles",
+      "description": "Styled parts expose kavo-accordion classes and data-state.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["accordion.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus-visible", "disabled"],
+    "data": ["single", "multiple", "controlled"]
+  },
+  "accessibility": {
+    "pattern": "accordion",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Toggle the focused item."
+      },
+      {
+        "key": "Space",
+        "action": "Toggle the focused item."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Move focus to the next trigger in vertical orientation."
+      },
+      {
+        "key": "ArrowUp",
+        "action": "Move focus to the previous trigger in vertical orientation."
+      },
+      {
+        "key": "Home",
+        "action": "Move focus to the first trigger."
+      },
+      {
+        "key": "End",
+        "action": "Move focus to the last trigger."
+      }
+    ],
+    "notes": [
+      "Each trigger is a tab stop; arrow keys are an enhancement.",
+      "Do not nest interactive controls in the trigger.",
+      "Keep the heading level appropriate for the page outline."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-subtle", "color.focus-ring", "color.surface", "space.3"],
+    "dataAttributes": ["data-state", "data-disabled", "data-orientation"]
+  },
+  "relationships": {
+    "related": ["collapsible", "tabs"],
+    "composedWith": ["collapsible"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/accordion/accordion.stories.tsx",
+    "stories": ["Default", "Multiple", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/accordion/contract.test.ts",
+      "packages/react/src/unstyled/accordion/accordion.test.tsx",
+      "packages/react/src/components/accordion/accordion.test.tsx"
+    ],
+    "tests": [
+      "accordion.aria",
+      "accordion.single",
+      "accordion.multiple",
+      "accordion.keyboard",
+      "accordion.disabled",
+      "accordion.keep-mounted",
+      "accordion.controlled",
+      "accordion.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

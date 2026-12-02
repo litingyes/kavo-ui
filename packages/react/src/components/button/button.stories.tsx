@@ -89,3 +89,10 @@ export const Loading: Story = {
 export const Disabled: Story = {
   args: { disabled: true, children: 'Unavailable' },
 };
+
+export const FocusableDisabled: Story = {
+  args: {
+    disabled: true,
+    focusableWhenDisabled: true,
+  },
+};

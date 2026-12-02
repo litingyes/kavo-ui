@@ -1,0 +1,15 @@
+@layer kavo.components {
+  .kavo-alert-dialog-content {
+    width: min(var(--kavo-dialog-width-sm), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+  }
+
+  .kavo-alert-dialog-content .kavo-dialog-footer {
+    justify-content: flex-end;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-alert-dialog-content {
+      border-color: CanvasText;
+    }
+  }
+}

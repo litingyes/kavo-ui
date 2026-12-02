@@ -193,6 +193,41 @@
       "source": "kavo",
       "level": "should",
       "testIds": []
+    },
+    {
+      "id": "dialog.viewport",
+      "description": "Dialog.Viewport provides the scrollable positioning wrapper.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.viewport"]
+    },
+    {
+      "id": "dialog.actions-ref",
+      "description": "actionsRef opens and closes the dialog imperatively.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.actions-ref"]
+    },
+    {
+      "id": "dialog.trigger-id",
+      "description": "triggerId lets a detached trigger keep a stable id.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.trigger-id"]
+    },
+    {
+      "id": "dialog.open-change-complete",
+      "description": "onOpenChangeComplete fires after opening or after the exit animation.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.open-change-complete"]
+    },
+    {
+      "id": "dialog.final-focus",
+      "description": "finalFocusRef overrides the element that receives focus after close.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.final-focus"]
     }
   ],
   "states": {
@@ -274,11 +309,12 @@
   },
   "verification": {
     "storyFile": "packages/react/src/components/dialog/dialog.stories.tsx",
-    "stories": ["Default", "Open", "Confirmation", "Form", "LongContent", "Nested"],
+    "stories": ["Default", "Open", "Confirmation", "Form", "LongContent", "Nested", "Viewport"],
     "testFiles": [
       "packages/primitives/src/dialog/contract.test.ts",
       "packages/react/src/unstyled/dialog/dialog.test.tsx",
-      "packages/react/src/components/dialog/dialog.test.tsx"
+      "packages/react/src/components/dialog/dialog.test.tsx",
+      "packages/react/src/unstyled/dialog/dialog-alignment.test.tsx"
     ],
     "tests": [
       "dialog.open",
@@ -289,7 +325,12 @@
       "dialog.escape-to-close",
       "dialog.outside-press",
       "dialog.scroll-lock",
-      "dialog.nested-layers"
+      "dialog.nested-layers",
+      "dialog.viewport",
+      "dialog.actions-ref",
+      "dialog.trigger-id",
+      "dialog.open-change-complete",
+      "dialog.final-focus"
     ],
     "a11y": {
       "axe": true,

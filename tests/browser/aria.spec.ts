@@ -78,3 +78,68 @@ test('form accessible tree', async ({ page }) => {
         - button "Continue"
     `);
 });
+
+test('collapsible accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-collapsible--open');
+  await expect(page.getByRole('button', { name: 'Details' })).toMatchAriaSnapshot(`
+      - button "Details" [expanded]
+    `);
+  await expect(page.getByRole('region')).toMatchAriaSnapshot(`
+      - region "Details":
+        - text: Collapsible content stays in the document when requested and animates with the panel state.
+    `);
+});
+
+test('accordion accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-accordion--default');
+  await expect(page.locator('#storybook-root')).toMatchAriaSnapshot(`
+      - heading "What is Kavo?" [level=3]:
+        - button "What is Kavo?" [expanded]
+      - region "What is Kavo?":
+        - text: Kavo is an agent-native design system with executable component knowledge.
+      - heading "How do I start?" [level=3]:
+        - button "How do I start?"
+      - heading "Can I open several panels?" [level=3]:
+        - button "Can I open several panels?"
+    `);
+});
+
+test('avatar accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-avatar--default');
+  await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toBeVisible();
+});
+
+test('toolbar accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-toolbar--default');
+  await expect(page.getByRole('toolbar', { name: 'Text formatting' })).toMatchAriaSnapshot(`
+      - toolbar "Text formatting":
+        - group "History":
+          - button "Undo"
+          - button "Redo"
+        - separator
+        - group "Formatting":
+          - button "Bold" [pressed]
+          - button "Italic"
+        - separator
+        - textbox "Search":
+          - /placeholder: Search
+    `);
+});
+
+test('alert dialog accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-alertdialog--open');
+  await expect(page.getByRole('alertdialog')).toMatchAriaSnapshot(`
+      - alertdialog "Delete project?":
+        - heading "Delete project?" [level=2]
+        - paragraph: This permanently removes every file in the project. This action cannot be undone.
+        - button "Cancel"
+        - button "Delete"
+    `);
+});
+
+test('progress accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-progress--default');
+  await expect(page.getByRole('progressbar', { name: 'Uploading files' })).toMatchAriaSnapshot(`
+      - progressbar "Uploading files"
+    `);
+});

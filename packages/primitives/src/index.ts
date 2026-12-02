@@ -6,14 +6,22 @@
  * they must not reimplement any of it.
  */
 export * from './types';
+export * from './accordion';
+export * from './alert-dialog';
+export * from './avatar';
 export * from './button';
+export * from './collapsible';
 export * from './checkbox';
 export * from './field';
 export * from './fieldset';
 export * from './form';
 export * from './input';
+export * from './meter';
+export * from './progress';
 export * from './radio-group';
+export * from './separator';
 export * from './switch';
 export * from './toggle';
+export * from './toolbar';
 export * from './tabs';
 export * from './dialog';

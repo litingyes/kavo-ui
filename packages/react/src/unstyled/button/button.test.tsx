@@ -32,7 +32,6 @@ describe('Unstyled Button', () => {
   });
 
   it('button.disabled: exposes disabled state and does not fire', async () => {
-    const user = userEvent.setup();
     const onClick = vi.fn<(event: React.MouseEvent<HTMLButtonElement>) => void>();
     render(
       <Button disabled onClick={onClick}>
@@ -43,12 +42,35 @@ describe('Unstyled Button', () => {
     const button = screen.getByRole('button', { name: 'Save' });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute('data-disabled');
-    await user.click(button);
+    await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
   });
 
   it('button.submit-type: allows a submit type override', () => {
     render(<Button type="submit">Submit</Button>);
     expect(screen.getByRole('button', { name: 'Submit' })).toHaveAttribute('type', 'submit');
+  });
+
+  it('button.focusable-disabled: remains focusable and blocks activation', async () => {
+    const onClick = vi.fn<(event: React.MouseEvent<HTMLButtonElement>) => void>();
+    render(
+      <Button disabled focusableWhenDisabled onClick={onClick}>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).not.toBeDisabled();
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).toHaveAttribute('tabindex', '0');
+    button.focus();
+    expect(button).toHaveFocus();
+    await userEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('button.loading: exposes aria-busy', () => {
+    render(<Button loading>Save</Button>);
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('aria-busy', 'true');
   });
 });

@@ -10,6 +10,7 @@ import {
   getDialogTitleProps,
   getDialogTriggerHandlers,
   getDialogTriggerProps,
+  getDialogViewportProps,
   isDialogPresent,
 } from '@kavo-ui/primitives';
 import * as React from 'react';
@@ -32,7 +33,15 @@ export interface DialogRootProps {
   modal?: boolean;
   closeOnEscape?: boolean;
   closeOnOutsidePress?: boolean;
+  triggerId?: string;
+  actionsRef?: React.RefObject<DialogActions | null>;
+  onOpenChangeComplete?: (open: boolean) => void;
   children?: React.ReactNode;
+}
+
+export interface DialogActions {
+  open: () => void;
+  close: () => void;
 }
 
 export function DialogRoot({
@@ -42,6 +51,9 @@ export function DialogRoot({
   modal = true,
   closeOnEscape = true,
   closeOnOutsidePress = true,
+  triggerId,
+  actionsRef,
+  onOpenChangeComplete,
   children,
 }: DialogRootProps): React.ReactElement {
   const [open, setOpen] = useControllableState({
@@ -56,6 +68,7 @@ export function DialogRoot({
   const ids = React.useMemo(() => getDialogIds(baseId), [baseId]);
   const [hasTitle, setHasTitle] = React.useState(false);
   const [hasDescription, setHasDescription] = React.useState(false);
+  const previousOpenRef = React.useRef(open);
 
   React.useEffect(() => {
     // Keep the content mounted while the exit animation runs.
@@ -63,9 +76,27 @@ export function DialogRoot({
     if (open) setPresent(true);
   }, [open]);
 
+  React.useEffect(() => {
+    if (previousOpenRef.current === open) return;
+    previousOpenRef.current = open;
+    if (open) onOpenChangeComplete?.(true);
+  }, [open, onOpenChangeComplete]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!actionsRef) return;
+    actionsRef.current = {
+      open: () => setOpen(true),
+      close: () => setOpen(false),
+    };
+    return () => {
+      actionsRef.current = null;
+    };
+  }, [actionsRef, setOpen]);
+
   const onExitComplete = React.useCallback(() => {
     setPresent(false);
-  }, []);
+    onOpenChangeComplete?.(false);
+  }, [onOpenChangeComplete]);
 
   const context = React.useMemo<DialogContextValue>(
     () => ({
@@ -76,6 +107,8 @@ export function DialogRoot({
       closeOnOutsidePress,
       triggerRef,
       ids,
+      triggerId,
+      onOpenChangeComplete,
       setHasTitle,
       setHasDescription,
       onExitComplete,
@@ -90,6 +123,8 @@ export function DialogRoot({
       closeOnEscape,
       closeOnOutsidePress,
       ids,
+      triggerId,
+      onOpenChangeComplete,
       onExitComplete,
     ],
   );
@@ -102,14 +137,14 @@ export interface DialogTriggerProps
 
 export const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger({ type = 'button', onClick, ...props }, ref) {
-    const { state, setOpen, triggerRef, ids } = useDialogContext('Dialog.Trigger');
+    const { state, setOpen, triggerRef, ids, triggerId } = useDialogContext('Dialog.Trigger');
     const mergedRef = useComposedRefs(ref, triggerRef);
     const { onClick: handleClick } = getDialogTriggerHandlers({ open: state.open, setOpen });
 
     return (
       <button
         ref={mergedRef}
-        {...getDialogTriggerProps(state, ids, type)}
+        {...getDialogTriggerProps(state, ids, type, triggerId)}
         onClick={composeEventHandlers(onClick, handleClick)}
         {...props}
       />
@@ -135,6 +170,16 @@ export function DialogPortal({
   return <Portal container={container}>{children}</Portal>;
 }
 
+export interface DialogViewportProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
+
+export const DialogViewport = React.forwardRef<HTMLDivElement, DialogViewportProps>(
+  function DialogViewport(props, ref) {
+    return <div ref={ref} {...getDialogViewportProps()} {...props} />;
+  },
+);
+
+DialogViewport.displayName = 'Dialog.Viewport';
+
 export interface DialogBackdropProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
 
 export const DialogBackdrop = React.forwardRef<HTMLDivElement, DialogBackdropProps>(
@@ -153,6 +198,7 @@ export interface DialogContentProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'role'>, DataAttributes {
   role?: 'dialog' | 'alertdialog';
   initialFocusRef?: React.RefObject<HTMLElement | null>;
+  finalFocusRef?: React.RefObject<HTMLElement | null>;
   onEscapeKeyDown?: (event: KeyboardEvent) => void;
   onPointerDownOutside?: (event: PointerEvent) => void;
 }
@@ -166,6 +212,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
     {
       role = 'dialog',
       initialFocusRef,
+      finalFocusRef,
       onEscapeKeyDown,
       onPointerDownOutside,
       'aria-label': ariaLabel,
@@ -203,7 +250,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
       active: state.open,
       nodeRef: contentRef,
       initialFocusRef,
-      restoreFocusRef: triggerRef,
+      restoreFocusRef: finalFocusRef ?? triggerRef,
     });
 
     usePresence({
@@ -299,6 +346,7 @@ export const Dialog = {
   Root: DialogRoot,
   Trigger: DialogTrigger,
   Portal: DialogPortal,
+  Viewport: DialogViewport,
   Backdrop: DialogBackdrop,
   Content: DialogContent,
   Title: DialogTitle,

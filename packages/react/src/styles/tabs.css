@@ -9,6 +9,7 @@
   }
 
   .kavo-tabs-list {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--kavo-tabs-gap);
@@ -27,6 +28,38 @@
     border-bottom: 0;
     border-inline-start: 1px solid var(--kavo-color-border-subtle);
     overflow-x: visible;
+  }
+
+  .kavo-tabs-indicator {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: var(--kavo-tabs-indicator-left, 0);
+    inline-size: var(--kavo-tabs-indicator-width, 0);
+    block-size: 2px;
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-action-primary);
+    pointer-events: none;
+    transition:
+      inset-inline-start var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard),
+      inline-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-tabs-indicator[data-orientation='vertical'] {
+    inset-block-end: auto;
+    inset-block-start: var(--kavo-tabs-indicator-top, 0);
+    inset-inline-start: 0;
+    inline-size: 2px;
+    block-size: var(--kavo-tabs-indicator-height, 0);
+    transition:
+      inset-block-start var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard),
+      block-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-tabs-indicator,
+    .kavo-tabs-indicator[data-orientation='vertical'] {
+      transition: none;
+    }
   }
 
   .kavo-tabs-trigger {
@@ -130,6 +163,38 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .kavo-tabs-indicator {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: var(--kavo-tabs-indicator-left, 0);
+      inline-size: var(--kavo-tabs-indicator-width, 0);
+      block-size: 2px;
+      border-radius: var(--kavo-radius-full);
+      background: var(--kavo-color-action-primary);
+      pointer-events: none;
+      transition:
+        inset-inline-start var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard),
+        inline-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard);
+    }
+
+    .kavo-tabs-indicator[data-orientation='vertical'] {
+      inset-block-end: auto;
+      inset-block-start: var(--kavo-tabs-indicator-top, 0);
+      inset-inline-start: 0;
+      inline-size: 2px;
+      block-size: var(--kavo-tabs-indicator-height, 0);
+      transition:
+        inset-block-start var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard),
+        block-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kavo-tabs-indicator,
+      .kavo-tabs-indicator[data-orientation='vertical'] {
+        transition: none;
+      }
+    }
+
     .kavo-tabs-trigger {
       transition: none;
     }

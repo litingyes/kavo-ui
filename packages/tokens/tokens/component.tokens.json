@@ -238,5 +238,31 @@
       "$type": "dimension",
       "$value": "{space.4}"
     }
+  },
+  "avatar": {
+    "size-sm": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "size-md": {
+      "$type": "dimension",
+      "$value": "2.5rem"
+    },
+    "size-lg": {
+      "$type": "dimension",
+      "$value": "3rem"
+    }
+  },
+  "progress": {
+    "height": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    }
+  },
+  "meter": {
+    "height": {
+      "$type": "dimension",
+      "$value": "0.5rem"
+    }
   }
 }

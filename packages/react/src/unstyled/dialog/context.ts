@@ -9,6 +9,8 @@ export interface DialogContextValue {
   closeOnOutsidePress: boolean;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   ids: DialogIds;
+  triggerId?: string;
+  onOpenChangeComplete?: (open: boolean) => void;
   setHasTitle: (value: boolean) => void;
   setHasDescription: (value: boolean) => void;
   onExitComplete: () => void;

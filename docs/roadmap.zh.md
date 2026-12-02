@@ -10,7 +10,7 @@
 | ---- | --------------------------------------------------------------------------------------------------------- | ------ |
 | 0    | Parity 台账/schema/CLI/Storybook/文档 + DirectionProvider                                                 | 已完成 |
 | 1    | Field/Form/Fieldset + Checkbox/CheckboxGroup/Switch/RadioGroup/Toggle/ToggleGroup                         | 已完成 |
-| 2    | Collapsible/Accordion/Separator/Avatar/Progress/Meter/Toolbar/AlertDialog + Button/Input/Tabs/Dialog 对齐 | 待开始 |
+| 2    | Collapsible/Accordion/Separator/Avatar/Progress/Meter/Toolbar/AlertDialog + Button/Input/Tabs/Dialog 对齐 | 已完成 |
 | 3    | NumberField/OTPField/Slider/ScrollArea                                                                    | 待开始 |
 | 4    | positioner/popup/hover kernel + Popover/Tooltip/PreviewCard                                               | 待开始 |
 | 5    | collection kernel + Menu/ContextMenu/Menubar/Select/Combobox/Autocomplete/NavigationMenu                  | 待开始 |

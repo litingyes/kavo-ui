@@ -4,12 +4,14 @@ import type { PointerLike } from '../types';
 export type TabsOrientation = 'horizontal' | 'vertical';
 export type TabsActivationMode = 'automatic' | 'manual';
 export type TabsDirection = 'ltr' | 'rtl';
+export type TabsActivationDirection = 'forward' | 'backward' | 'none';
 
 export interface TabsState {
   value: string;
   baseId: string;
   orientation: TabsOrientation;
   dir: TabsDirection;
+  activationDirection?: TabsActivationDirection;
 }
 
 export interface TabsIds {
@@ -29,6 +31,7 @@ export interface TabsRootPartProps {
   'data-kavo-tabs': '';
   'data-orientation': TabsOrientation;
   'data-dir': TabsDirection;
+  'data-activation-direction': TabsActivationDirection;
 }
 
 export function getTabsRootProps(state: TabsState): TabsRootPartProps {
@@ -37,6 +40,7 @@ export function getTabsRootProps(state: TabsState): TabsRootPartProps {
     'data-kavo-tabs': '',
     'data-orientation': state.orientation,
     'data-dir': state.dir,
+    'data-activation-direction': state.activationDirection ?? 'none',
   };
 }
 
@@ -170,6 +174,22 @@ export function getTabsTriggerProps(
     'data-state': selected ? 'active' : 'inactive',
     'data-disabled': disabled ? '' : undefined,
     'data-orientation': state.orientation,
+  };
+}
+
+export interface TabsIndicatorPartProps {
+  'aria-hidden': true;
+  'data-kavo-tabs-indicator': '';
+  'data-orientation': TabsOrientation;
+  'data-state': 'active';
+}
+
+export function getTabsIndicatorProps(state: TabsState): TabsIndicatorPartProps {
+  return {
+    'aria-hidden': true,
+    'data-kavo-tabs-indicator': '',
+    'data-orientation': state.orientation,
+    'data-state': 'active',
   };
 }
 

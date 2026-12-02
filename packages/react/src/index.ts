@@ -1,5 +1,18 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/button';
 export {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionRoot,
+  AccordionTrigger,
+  type AccordionHeaderProps,
+  type AccordionItemProps,
+  type AccordionPanelProps,
+  type AccordionRootProps,
+  type AccordionTriggerProps,
+} from './components/accordion';
+export {
   Checkbox,
   CheckboxGroup,
   CheckboxIndicator,
@@ -9,6 +22,15 @@ export {
   type CheckboxRootProps,
 } from './components/checkbox';
 export { DirectionProvider, useDirection, type DirectionProviderProps } from './unstyled';
+export {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleRoot,
+  CollapsibleTrigger,
+  type CollapsiblePanelProps,
+  type CollapsibleRootProps,
+  type CollapsibleTriggerProps,
+} from './components/collapsible';
 export {
   Field,
   FieldControl,
@@ -88,3 +110,55 @@ export {
   type DialogTitleProps,
   type DialogTriggerProps,
 } from './components/dialog';
+export { Separator, type SeparatorProps } from './components/separator';
+export {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  AvatarRoot,
+  type AvatarFallbackProps,
+  type AvatarImageProps,
+  type AvatarRootProps,
+} from './components/avatar';
+export {
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressRoot,
+  ProgressTrack,
+  ProgressValue,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressRootProps,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+} from './components/progress';
+export {
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterRoot,
+  MeterTrack,
+  MeterValue,
+  type MeterIndicatorProps,
+  type MeterLabelProps,
+  type MeterRootProps,
+  type MeterTrackProps,
+  type MeterValueProps,
+} from './components/meter';
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarRoot,
+  ToolbarSeparator,
+  type ToolbarButtonProps,
+  type ToolbarGroupProps,
+  type ToolbarInputProps,
+  type ToolbarLinkProps,
+  type ToolbarRootProps,
+  type ToolbarSeparatorProps,
+} from './components/toolbar';
+export * from './components/alert-dialog';

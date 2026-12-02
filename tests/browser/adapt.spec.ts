@@ -20,6 +20,18 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-form--validation');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-collapsible--open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-accordion--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-toolbar--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-alertdialog--open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-dialog--open');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

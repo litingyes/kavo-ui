@@ -1,3 +1,22 @@
+export {
+  Accordion,
+  AccordionContext,
+  AccordionHeader,
+  AccordionItem,
+  AccordionItemContext,
+  AccordionPanel,
+  AccordionRoot,
+  AccordionTrigger,
+  useAccordionContext,
+  useAccordionItemContext,
+  type AccordionContextValue,
+  type AccordionHeaderProps,
+  type AccordionItemContextValue,
+  type AccordionItemProps,
+  type AccordionPanelProps,
+  type AccordionRootProps,
+  type AccordionTriggerProps,
+} from './accordion';
 export { Button, type ButtonProps } from './button';
 export {
   Checkbox,
@@ -14,6 +33,18 @@ export {
   type CheckboxIndicatorProps,
   type CheckboxRootProps,
 } from './checkbox';
+export {
+  Collapsible,
+  CollapsibleContext,
+  CollapsiblePanel,
+  CollapsibleRoot,
+  CollapsibleTrigger,
+  useCollapsibleContext,
+  type CollapsibleContextValue,
+  type CollapsiblePanelProps,
+  type CollapsibleRootProps,
+  type CollapsibleTriggerProps,
+} from './collapsible';
 export {
   DirectionContext,
   DirectionProvider,
@@ -138,3 +169,69 @@ export {
   type DialogTitleProps,
   type DialogTriggerProps,
 } from './dialog';
+export { Separator, type SeparatorProps } from './separator';
+export {
+  Avatar,
+  AvatarContext,
+  AvatarFallback,
+  AvatarImage,
+  AvatarRoot,
+  useAvatarContext,
+  type AvatarContextValue,
+  type AvatarFallbackProps,
+  type AvatarImageProps,
+  type AvatarRootProps,
+} from './avatar';
+export {
+  Progress,
+  ProgressContext,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressRoot,
+  ProgressTrack,
+  ProgressValue,
+  useProgressContext,
+  type ProgressContextValue,
+  type ProgressIndicatorProps,
+  type ProgressLabelProps,
+  type ProgressRootProps,
+  type ProgressTrackProps,
+  type ProgressValueProps,
+} from './progress';
+export {
+  Meter,
+  MeterContext,
+  MeterIndicator,
+  MeterLabel,
+  MeterRoot,
+  MeterTrack,
+  MeterValue,
+  useMeterContext,
+  type MeterContextValue,
+  type MeterIndicatorProps,
+  type MeterLabelProps,
+  type MeterRootProps,
+  type MeterTrackProps,
+  type MeterValueProps,
+} from './meter';
+export {
+  Toolbar,
+  ToolbarButton,
+  ToolbarContext,
+  ToolbarGroup,
+  ToolbarInput,
+  ToolbarLink,
+  ToolbarRoot,
+  ToolbarSeparator,
+  useToolbarContext,
+  type ToolbarButtonProps,
+  type ToolbarContextValue,
+  type ToolbarGroupProps,
+  type ToolbarInputProps,
+  type ToolbarLinkProps,
+  type ToolbarRootProps,
+  type ToolbarSeparatorProps,
+} from './toolbar';
+export { TabsIndicator, type TabsIndicatorProps } from './tabs';
+export { DialogViewport, type DialogViewportProps, type DialogActions } from './dialog';
+export * from './alert-dialog';

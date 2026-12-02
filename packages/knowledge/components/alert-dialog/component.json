@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "alert-dialog",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Alert Dialog",
+    "category": "overlay",
+    "summary": "A modal interruption that requires an explicit response to an important message.",
+    "tags": ["modal", "confirmation", "destructive", "alertdialog"]
+  },
+  "intent": {
+    "useWhen": [
+      "Destructive actions that cannot be undone",
+      "Critical errors that block progress",
+      "A decision that must be acknowledged"
+    ],
+    "avoidWhen": [
+      "Non-blocking messages — use a status or inline alert",
+      "Routine forms — use Dialog",
+      "Informational content — use a popover"
+    ],
+    "alternatives": [
+      {
+        "id": "dialog",
+        "reason": "Use Dialog for routine modal tasks."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "AlertDialog",
+    "primitive": "@kavo-ui/primitives/alert-dialog",
+    "source": "packages/react/src/components/alert-dialog/alert-dialog.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state; outside press is disabled by default."
+    },
+    {
+      "name": "Trigger",
+      "required": false,
+      "description": "Button that opens the alert dialog."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Renders the overlay into the portal root."
+    },
+    {
+      "name": "Backdrop",
+      "required": true,
+      "description": "A decorative aria-hidden scrim."
+    },
+    {
+      "name": "Content",
+      "required": true,
+      "description": "Role=alertdialog surface with focus trap and a name."
+    },
+    {
+      "name": "Title",
+      "required": true,
+      "description": "The alert dialog's accessible name."
+    },
+    {
+      "name": "Description",
+      "required": true,
+      "description": "Explains the consequence and the available choices."
+    },
+    {
+      "name": "Close",
+      "required": false,
+      "description": "Explicit cancel/close action."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "alert-dialog.role",
+      "description": "Content exposes role=alertdialog with a title and description.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["alert-dialog.role"]
+    },
+    {
+      "id": "alert-dialog.close",
+      "description": "Escape and explicit close actions dismiss the dialog.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["alert-dialog.close"]
+    },
+    {
+      "id": "alert-dialog.outside-press",
+      "description": "Outside pointer input does not dismiss an alert dialog.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["alert-dialog.outside-press"]
+    },
+    {
+      "id": "alert-dialog.styles",
+      "description": "Styled content reuses dialog classes and adds kavo-alert-dialog-content.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["alert-dialog.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["open", "closed", "focus-visible"],
+    "data": ["modal", "explicit-close"]
+  },
+  "accessibility": {
+    "pattern": "alertdialog",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Escape",
+        "action": "Dismiss the alert dialog."
+      },
+      {
+        "key": "Tab",
+        "action": "Cycle focus inside the alert dialog."
+      }
+    ],
+    "notes": [
+      "Use alertdialog only when the message requires a response.",
+      "Always provide a title and description.",
+      "Prefer a non-destructive action first and make the destructive action explicit.",
+      "Do not close on outside press."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-subtle", "color.danger", "color.focus-ring", "color.surface-overlay"],
+    "dataAttributes": ["data-state", "data-kavo-alert-dialog-content"]
+  },
+  "relationships": {
+    "related": ["dialog"],
+    "composedWith": ["dialog"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/alert-dialog/alert-dialog.stories.tsx",
+    "stories": ["Default", "Open"],
+    "testFiles": [
+      "packages/primitives/src/alert-dialog/contract.test.ts",
+      "packages/react/src/unstyled/alert-dialog/alert-dialog.test.tsx",
+      "packages/react/src/components/alert-dialog/alert-dialog.test.tsx"
+    ],
+    "tests": [
+      "alert-dialog.role",
+      "alert-dialog.close",
+      "alert-dialog.outside-press",
+      "alert-dialog.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

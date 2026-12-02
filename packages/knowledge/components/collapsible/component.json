@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "collapsible",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Collapsible",
+    "category": "layout",
+    "summary": "A single disclosure that shows or hides one region of content.",
+    "tags": ["disclosure", "details", "expand", "collapse"]
+  },
+  "intent": {
+    "useWhen": [
+      "Progressive disclosure of secondary content",
+      "FAQ answers and settings details",
+      "Content that is expensive to render until requested"
+    ],
+    "avoidWhen": [
+      "Navigation between peer sections — use Tabs",
+      "A modal task — use Dialog",
+      "A menu of actions — use a menu component"
+    ],
+    "alternatives": [
+      {
+        "id": "accordion",
+        "reason": "Use Accordion for a set of related disclosures."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Collapsible",
+    "primitive": "@kavo-ui/primitives/collapsible",
+    "source": "packages/react/src/components/collapsible/collapsible.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state, disabled and mount behavior."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Native button with aria-expanded and aria-controls."
+    },
+    {
+      "name": "Panel",
+      "required": true,
+      "description": "Region labelled by the trigger; animates and can stay mounted."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "collapsible.trigger",
+      "description": "The trigger is a native button wired to the panel with aria-expanded and aria-controls.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["collapsible.trigger"]
+    },
+    {
+      "id": "collapsible.keyboard",
+      "description": "Enter and Space activate the native trigger.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["collapsible.keyboard"]
+    },
+    {
+      "id": "collapsible.disabled",
+      "description": "Disabled prevents activation and removes the trigger from the tab order.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["collapsible.disabled"]
+    },
+    {
+      "id": "collapsible.controlled",
+      "description": "open/onOpenChange support controlled use; defaultOpen supports uncontrolled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["collapsible.controlled"]
+    },
+    {
+      "id": "collapsible.keep-mounted",
+      "description": "keepMounted keeps the closed panel in the DOM with hidden.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["collapsible.keep-mounted"]
+    },
+    {
+      "id": "collapsible.hidden-until-found",
+      "description": "hiddenUntilFound uses hidden=until-found so find-in-page can reveal the panel.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["collapsible.hidden-until-found"]
+    },
+    {
+      "id": "collapsible.styles",
+      "description": "Styled parts expose kavo-collapsible classes and data-state.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["collapsible.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus-visible", "disabled"],
+    "data": ["controlled", "uncontrolled", "keep-mounted"]
+  },
+  "accessibility": {
+    "pattern": "disclosure",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Toggle the panel."
+      },
+      {
+        "key": "Space",
+        "action": "Toggle the panel."
+      }
+    ],
+    "notes": [
+      "The trigger stays in the tab order; the panel is not focusable by itself.",
+      "Keep one trigger per panel.",
+      "Use hiddenUntilFound only when content should be discoverable by the browser find command."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-subtle", "color.focus-ring", "color.surface", "space.2", "space.3"],
+    "dataAttributes": ["data-state", "data-disabled"]
+  },
+  "relationships": {
+    "related": ["accordion", "fieldset"],
+    "composedWith": ["fieldset"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/collapsible/collapsible.stories.tsx",
+    "stories": ["Default", "Open", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/collapsible/contract.test.ts",
+      "packages/react/src/unstyled/collapsible/collapsible.test.tsx",
+      "packages/react/src/components/collapsible/collapsible.test.tsx"
+    ],
+    "tests": [
+      "collapsible.trigger",
+      "collapsible.keyboard",
+      "collapsible.disabled",
+      "collapsible.controlled",
+      "collapsible.keep-mounted",
+      "collapsible.hidden-until-found",
+      "collapsible.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

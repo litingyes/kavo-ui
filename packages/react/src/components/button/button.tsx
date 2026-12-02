@@ -41,7 +41,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       data-size={size}
       data-loading={loading ? '' : undefined}
       disabled={isDisabled}
-      aria-busy={loading || undefined}
+      loading={loading}
       {...props}
     >
       {loading ? (

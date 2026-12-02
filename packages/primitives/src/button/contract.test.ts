@@ -22,4 +22,17 @@ describe('button contract', () => {
     expect(disabled.disabled).toBe(true);
     expect(disabled['data-disabled']).toBe('');
   });
+
+  it('button.focusable-disabled: stays focusable with aria-disabled', () => {
+    const props = getButtonProps({ disabled: true, focusableWhenDisabled: true });
+    expect(props.disabled).toBe(false);
+    expect(props.tabIndex).toBe(0);
+    expect(props['aria-disabled']).toBe('true');
+    expect(props['data-disabled']).toBe('');
+  });
+
+  it('button.loading: exposes aria-busy without inventing a role', () => {
+    expect(getButtonProps({ loading: true })['aria-busy']).toBe('true');
+    expect(getButtonProps({ loading: false })['aria-busy']).toBeUndefined();
+  });
 });

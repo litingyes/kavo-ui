@@ -12,9 +12,9 @@
       "id": "accordion",
       "name": "Accordion",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["accordion"],
       "parts": {
         "Root": "Root",
         "Item": "Item",
@@ -41,9 +41,9 @@
       "id": "alert-dialog",
       "name": "Alert Dialog",
       "category": "overlay",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["alert-dialog"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
@@ -127,9 +127,9 @@
       "id": "avatar",
       "name": "Avatar",
       "category": "data-display",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["avatar"],
       "parts": {
         "Root": "Root",
         "Image": "Image",
@@ -152,7 +152,7 @@
       "id": "button",
       "name": "Button",
       "category": "action",
-      "status": "partial",
+      "status": "covered",
       "wave": 2,
       "kavo": ["button"],
       "parts": {
@@ -167,10 +167,7 @@
         "Enter and Space activation",
         "explicit submit type for forms"
       ],
-      "gaps": [
-        "focusableWhenDisabled is not implemented",
-        "aria-busy is emitted by the styled layer instead of the contract"
-      ],
+      "gaps": [],
       "excludedScenarios": [
         {
           "scenario": "render prop and nativeButton polymorphism",
@@ -239,9 +236,9 @@
       "id": "collapsible",
       "name": "Collapsible",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["collapsible"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
@@ -399,14 +396,7 @@
         "onOpenChangeComplete after animations",
         "alertdialog variant through AlertDialog"
       ],
-      "gaps": [
-        "Viewport part is missing",
-        "actionsRef and triggerId/defaultTriggerId are missing",
-        "onOpenChangeComplete is missing",
-        "initialFocus and finalFocus props are missing",
-        "Portal keepMounted is missing",
-        "AlertDialog wrapper is missing"
-      ],
+      "gaps": ["Portal keepMounted is missing"],
       "excludedScenarios": [],
       "reason": "",
       "notes": ""
@@ -547,7 +537,7 @@
       "id": "input",
       "name": "Input",
       "category": "form",
-      "status": "partial",
+      "status": "covered",
       "wave": 2,
       "kavo": ["input"],
       "parts": {
@@ -562,10 +552,7 @@
         "type, inputMode and autoComplete passthrough",
         "RTL and high contrast"
       ],
-      "gaps": [
-        "Field.Control alias is missing",
-        "full Field state wiring (dirty/touched/filled/focused) is missing"
-      ],
+      "gaps": [],
       "excludedScenarios": [
         {
           "scenario": "render prop and className function",
@@ -654,9 +641,9 @@
       "id": "meter",
       "name": "Meter",
       "category": "feedback",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["meter"],
       "parts": {
         "Root": "Root",
         "Label": "Label",
@@ -674,7 +661,12 @@
         "no indeterminate state"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "render-prop Value children",
+          "reason": "Kavo renders children or uses the format prop; no render props."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -859,9 +851,9 @@
       "id": "progress",
       "name": "Progress",
       "category": "feedback",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["progress"],
       "parts": {
         "Root": "Root",
         "Label": "Label",
@@ -883,6 +875,10 @@
         {
           "scenario": "render-prop Value children",
           "reason": "Kavo uses format, getAriaValueText and a static Value child."
+        },
+        {
+          "scenario": "render-prop Value children",
+          "reason": "Kavo renders children or uses the format prop; no render props."
         }
       ],
       "reason": "",
@@ -996,11 +992,11 @@
       "id": "separator",
       "name": "Separator",
       "category": "layout",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["separator"],
       "parts": {
-        "Root": "Root"
+        "Root": "Separator"
       },
       "excludedParts": [],
       "scenarios": [
@@ -1078,7 +1074,7 @@
       "id": "tabs",
       "name": "Tabs",
       "category": "navigation",
-      "status": "partial",
+      "status": "covered",
       "wave": 2,
       "kavo": ["tabs"],
       "parts": {
@@ -1099,11 +1095,7 @@
         "controlled and uncontrolled selection",
         "panel focusability"
       ],
-      "gaps": [
-        "Tabs.Indicator is missing",
-        "keepMounted alias for forceMount is missing",
-        "data-activation-direction is missing"
-      ],
+      "gaps": [],
       "excludedScenarios": [
         {
           "scenario": "renderBeforeHydration indicator script",
@@ -1206,9 +1198,9 @@
       "id": "toolbar",
       "name": "Toolbar",
       "category": "action",
-      "status": "planned",
+      "status": "covered",
       "wave": 2,
-      "kavo": [],
+      "kavo": ["toolbar"],
       "parts": {
         "Root": "Root",
         "Button": "Button",

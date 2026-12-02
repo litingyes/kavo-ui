@@ -2,18 +2,18 @@
 
 本矩阵回答一个具体问题：**某个无障碍要求，凭什么说它满足了？**
 
-> 本文件记录 v0.1 基线的 5 组件证据。Base UI parity 波次会持续追加组件、测试与 ARIA snapshot；
+> 本文件记录 v0.1 基线证据，并持续追加 Base UI parity 波次组件、测试与 ARIA snapshot；
 > 当前总量见 README。没有新增人工证据的组件继续保持 beta。
 
 当前证据：
 
-- **198** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **230** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
-- **31** 个组件级 axe 扫描（light/dark）零 violation。
-- **3** 个 ARIA snapshot：Dialog、Tabs、Field。
-- `kavo validate --trace`：6 个条目、46 个 `must` 行为、0 missing。
+- **386** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **678** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
+- **87** 个组件级 axe 扫描（light/dark）零 violation。
+- **13** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress。
+- `kavo validate --trace`：21 个组件 + 1 个 pattern、115 个 `must` 行为、0 missing。
 
-人工 VoiceOver/Safari 证据尚未记录，因此 5 个组件保持 **beta**，不标 stable。
+人工 VoiceOver/Safari 证据尚未记录，因此 21 个组件保持 **beta**，不标 stable。
 
 | 组件   | 要求                           | Vitest 证据                           | Playwright / axe 证据                                  | 人工 |
 | ------ | ------------------------------ | ------------------------------------- | ------------------------------------------------------ | ---- |
@@ -53,6 +53,19 @@
 | Dialog | 嵌套层级                       | `dialog.nested-layers`                | `dialog.spec.ts` nested                                | 待补 |
 | Dialog | alertdialog                    | `dialog.alertdialog`                  | `dialog.spec.ts` + axe                                 | 待补 |
 | Dialog | controlled                     | `dialog.controlled`                   | `dialog.spec.ts` defaultOpen                           | 待补 |
+
+## Wave 2 追加证据
+
+| 组件        | Playwright / axe                                        | ARIA snapshot |
+| ----------- | ------------------------------------------------------- | ------------- |
+| Collapsible | `collapsible.spec.ts`、axe default/open/disabled        | 是            |
+| Accordion   | `accordion.spec.ts`、axe default/multiple/disabled      | 是            |
+| Separator   | `separator.spec.ts`、axe horizontal/vertical/decorative | 否            |
+| Avatar      | `avatar.spec.ts`、axe default/fallback/sizes            | 是            |
+| Progress    | `progress.spec.ts`、axe default/complete/indeterminate  | 是            |
+| Meter       | `meter.spec.ts`、axe default/poor                       | 否            |
+| Toolbar     | `toolbar.spec.ts`、axe default/vertical/disabled        | 是            |
+| AlertDialog | `alert-dialog.spec.ts`、axe open                        | 是            |
 
 ## 说明
 

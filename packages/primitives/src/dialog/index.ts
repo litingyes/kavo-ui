@@ -8,6 +8,7 @@ export {
   getDialogTitleProps,
   getDialogTriggerHandlers,
   getDialogTriggerProps,
+  getDialogViewportProps,
   isDialogPresent,
   type DialogBackdropPartProps,
   type DialogButtonType,
@@ -19,5 +20,6 @@ export {
   type DialogRole,
   type DialogState,
   type DialogTitlePartProps,
+  type DialogViewportPartProps,
   type DialogTriggerPartProps,
 } from './contract';

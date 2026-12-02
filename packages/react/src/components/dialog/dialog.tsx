@@ -7,6 +7,7 @@ import {
   DialogRoot as PrimitiveDialogRoot,
   DialogTitle as PrimitiveDialogTitle,
   DialogTrigger as PrimitiveDialogTrigger,
+  DialogViewport as PrimitiveDialogViewport,
   type DialogBackdropProps as PrimitiveDialogBackdropProps,
   type DialogCloseProps as PrimitiveDialogCloseProps,
   type DialogContentProps as PrimitiveDialogContentProps,
@@ -15,6 +16,7 @@ import {
   type DialogRootProps as PrimitiveDialogRootProps,
   type DialogTitleProps as PrimitiveDialogTitleProps,
   type DialogTriggerProps as PrimitiveDialogTriggerProps,
+  type DialogViewportProps as PrimitiveDialogViewportProps,
 } from '../../unstyled';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
@@ -50,6 +52,22 @@ DialogTrigger.displayName = 'Dialog.Trigger';
 export type DialogPortalProps = PrimitiveDialogPortalProps;
 
 export const DialogPortal = PrimitiveDialogPortal;
+
+export type DialogViewportProps = PrimitiveDialogViewportProps;
+
+export const DialogViewport = React.forwardRef<HTMLDivElement, DialogViewportProps>(
+  function DialogViewport({ className, ...props }, ref) {
+    return (
+      <PrimitiveDialogViewport
+        ref={ref}
+        className={cx('kavo-dialog-viewport', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+DialogViewport.displayName = 'Dialog.Viewport';
 
 export type DialogBackdropProps = PrimitiveDialogBackdropProps;
 
@@ -160,6 +178,7 @@ export const Dialog = {
   Trigger: DialogTrigger,
   Portal: DialogPortal,
   Backdrop: DialogBackdrop,
+  Viewport: DialogViewport,
   Content: DialogContent,
   Header: DialogHeader,
   Title: DialogTitle,

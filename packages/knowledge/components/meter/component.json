@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "meter",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Meter",
+    "category": "data-display",
+    "summary": "A gauge for a measurement within a known range, with low/high/optimum context.",
+    "tags": ["gauge", "measurement", "status", "storage", "battery"]
+  },
+  "intent": {
+    "useWhen": [
+      "Storage, battery or quality gauges",
+      "Showing a value against a recommended range",
+      "Dashboard metrics"
+    ],
+    "avoidWhen": ["Task completion — use Progress", "A single number without a range — use text"],
+    "alternatives": [
+      {
+        "id": "progress",
+        "reason": "Use Progress for task completion."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Meter",
+    "primitive": "@kavo-ui/primitives/meter",
+    "source": "packages/react/src/components/meter/meter.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns value, range, low/high/optimum and accessible name."
+    },
+    {
+      "name": "Label",
+      "required": false,
+      "description": "Visible label linked with aria-labelledby."
+    },
+    {
+      "name": "Track",
+      "required": false,
+      "description": "The visual track."
+    },
+    {
+      "name": "Indicator",
+      "required": true,
+      "description": "The filled portion driven by a CSS variable."
+    },
+    {
+      "name": "Value",
+      "required": false,
+      "description": "Optional formatted value text."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "meter.aria",
+      "description": "Root exposes role=meter and aria-valuemin/max/now.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["meter.aria"]
+    },
+    {
+      "id": "meter.status",
+      "description": "low/high/optimum map to optimal, suboptimal and poor status data.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["meter.status"]
+    },
+    {
+      "id": "meter.indicator",
+      "description": "The indicator width reflects the value percentage.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["meter.indicator"]
+    },
+    {
+      "id": "meter.value",
+      "description": "Value renders the raw or formatted value.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["meter.value"]
+    },
+    {
+      "id": "meter.styles",
+      "description": "Styled parts expose kavo-meter classes and status colors.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["meter.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["optimal", "suboptimal", "poor", "neutral"],
+    "data": ["labelled", "unlabelled"]
+  },
+  "accessibility": {
+    "pattern": "meter",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Meter is not a progress bar; use Progress for task completion.",
+      "Provide an accessible name and units in the label or formatted value.",
+      "Do not rely on color alone for the status."
+    ]
+  },
+  "design": {
+    "tokens": ["meter.height", "color.action-primary", "color.warning", "color.danger"],
+    "dataAttributes": ["data-status", "data-value"]
+  },
+  "relationships": {
+    "related": ["progress"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/meter/meter.stories.tsx",
+    "stories": ["Default", "Poor"],
+    "testFiles": [
+      "packages/primitives/src/meter/contract.test.ts",
+      "packages/react/src/unstyled/meter/meter.test.tsx",
+      "packages/react/src/components/meter/meter.test.tsx"
+    ],
+    "tests": ["meter.aria", "meter.status", "meter.indicator", "meter.value", "meter.styles"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

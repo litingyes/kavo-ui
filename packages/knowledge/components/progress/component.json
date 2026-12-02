@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "progress",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Progress",
+    "category": "feedback",
+    "summary": "A determinate or indeterminate indicator of task completion.",
+    "tags": ["loading", "progress", "status", "feedback"]
+  },
+  "intent": {
+    "useWhen": [
+      "Long-running uploads and imports",
+      "Wizard completion",
+      "Background work with measurable progress"
+    ],
+    "avoidWhen": ["A value that is not task progress — use Meter", "Short actions — use a spinner"],
+    "alternatives": [
+      {
+        "id": "meter",
+        "reason": "Use Meter for a static measurement."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Progress",
+    "primitive": "@kavo-ui/primitives/progress",
+    "source": "packages/react/src/components/progress/progress.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the value range and accessible name."
+    },
+    {
+      "name": "Label",
+      "required": false,
+      "description": "Visible label linked with aria-labelledby."
+    },
+    {
+      "name": "Track",
+      "required": false,
+      "description": "The visual track."
+    },
+    {
+      "name": "Indicator",
+      "required": true,
+      "description": "The filled portion driven by a CSS variable."
+    },
+    {
+      "name": "Value",
+      "required": false,
+      "description": "Optional formatted value text."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "progress.aria",
+      "description": "Root exposes role=progressbar and aria-valuemin/max/now.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["progress.aria"]
+    },
+    {
+      "id": "progress.indicator",
+      "description": "The indicator width reflects the value percentage.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["progress.indicator"]
+    },
+    {
+      "id": "progress.indeterminate",
+      "description": "A null value omits aria-valuenow and marks the indeterminate state.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["progress.indeterminate"]
+    },
+    {
+      "id": "progress.value",
+      "description": "Value renders the raw or formatted value.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["progress.value"]
+    },
+    {
+      "id": "progress.styles",
+      "description": "Styled parts expose kavo-progress classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["progress.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["indeterminate", "progressing", "complete"],
+    "data": ["labelled", "unlabelled"]
+  },
+  "accessibility": {
+    "pattern": "progressbar",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Always provide an accessible name; prefer Progress.Label.",
+      "Do not use progress for a static measurement.",
+      "Indeterminate must not expose a made-up value."
+    ]
+  },
+  "design": {
+    "tokens": ["progress.height", "color.action-primary", "color.surface-sunken"],
+    "dataAttributes": ["data-state", "data-value"]
+  },
+  "relationships": {
+    "related": ["meter"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/progress/progress.stories.tsx",
+    "stories": ["Default", "Complete", "Indeterminate"],
+    "testFiles": [
+      "packages/primitives/src/progress/contract.test.ts",
+      "packages/react/src/unstyled/progress/progress.test.tsx",
+      "packages/react/src/components/progress/progress.test.tsx"
+    ],
+    "tests": [
+      "progress.aria",
+      "progress.indicator",
+      "progress.indeterminate",
+      "progress.value",
+      "progress.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

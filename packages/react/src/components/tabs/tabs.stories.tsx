@@ -37,6 +37,7 @@ export const Underline: Story = {
         <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
         <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
+        <Tabs.Indicator />
       </Tabs.List>
       <Tabs.Content value="overview">
         <Panel>Account overview and recent activity.</Panel>

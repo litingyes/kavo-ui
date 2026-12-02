@@ -26,6 +26,7 @@ export function getDialogIds(baseId: string): DialogIds {
 
 export interface DialogTriggerPartProps {
   type: DialogButtonType;
+  id?: string;
   'aria-haspopup': 'dialog';
   'aria-expanded': 'true' | 'false';
   'aria-controls'?: string;
@@ -47,15 +48,25 @@ export function getDialogTriggerProps(
   state: DialogState,
   ids: DialogIds,
   type: DialogButtonType = 'button',
+  id?: string,
 ): DialogTriggerPartProps {
   return {
     type,
+    id,
     'aria-haspopup': 'dialog',
     'aria-expanded': state.open ? 'true' : 'false',
     'aria-controls': state.open ? ids.contentId : undefined,
     'data-kavo-dialog-trigger': '',
     'data-state': state.open ? 'open' : 'closed',
   };
+}
+
+export interface DialogViewportPartProps {
+  'data-kavo-dialog-viewport': '';
+}
+
+export function getDialogViewportProps(): DialogViewportPartProps {
+  return { 'data-kavo-dialog-viewport': '' };
 }
 
 export interface DialogBackdropPartProps {

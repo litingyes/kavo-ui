@@ -1,0 +1,52 @@
+@layer kavo.components {
+  .kavo-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kavo-avatar-size-md);
+    block-size: var(--kavo-avatar-size-md);
+    overflow: hidden;
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-secondary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-semibold);
+    vertical-align: middle;
+  }
+
+  .kavo-avatar[data-size='sm'] {
+    inline-size: var(--kavo-avatar-size-sm);
+    block-size: var(--kavo-avatar-size-sm);
+    font-size: var(--kavo-font-size-xs);
+  }
+
+  .kavo-avatar[data-size='lg'] {
+    inline-size: var(--kavo-avatar-size-lg);
+    block-size: var(--kavo-avatar-size-lg);
+    font-size: var(--kavo-font-size-base);
+  }
+
+  .kavo-avatar-image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .kavo-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    text-transform: uppercase;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-avatar {
+      border: 1px solid CanvasText;
+    }
+  }
+}

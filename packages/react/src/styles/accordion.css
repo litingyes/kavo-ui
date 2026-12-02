@@ -1,0 +1,84 @@
+@layer kavo.components {
+  .kavo-accordion {
+    display: grid;
+    min-width: 0;
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+    overflow: hidden;
+  }
+
+  .kavo-accordion-item + .kavo-accordion-item {
+    border-block-start: 1px solid var(--kavo-color-border-subtle);
+  }
+
+  .kavo-accordion-header {
+    margin: 0;
+  }
+
+  .kavo-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kavo-space-3);
+    width: 100%;
+    padding: var(--kavo-space-3);
+    border: 0;
+    background: transparent;
+    color: var(--kavo-color-text-primary);
+    font: inherit;
+    font-weight: var(--kavo-font-weight-medium);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kavo-accordion-trigger:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-accordion-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .kavo-accordion-trigger:disabled,
+  .kavo-accordion-trigger[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .kavo-accordion-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--kavo-motion-duration-base)
+      var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-accordion-panel[data-state='closed'] {
+    grid-template-rows: 0fr;
+  }
+
+  .kavo-accordion-panel > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-accordion-panel {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-accordion,
+    .kavo-accordion-item {
+      border-color: ButtonText;
+    }
+
+    .kavo-accordion-trigger:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

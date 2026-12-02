@@ -50,7 +50,11 @@
       "required": true,
       "description": "A role=tab button with aria-selected and aria-controls."
     },
-    { "name": "Content", "required": true, "description": "A role=tabpanel linked to its trigger." }
+    {
+      "name": "Content",
+      "required": true,
+      "description": "A role=tabpanel linked to its trigger."
+    }
   ],
   "behavior": [
     {
@@ -122,6 +126,27 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["tabs.variants"]
+    },
+    {
+      "id": "tabs.indicator",
+      "description": "Tabs.Indicator is decorative and tracks the selected trigger geometry.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.indicator"]
+    },
+    {
+      "id": "tabs.keep-mounted",
+      "description": "keepMounted keeps inactive panels in the DOM and hidden.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.keep-mounted"]
+    },
+    {
+      "id": "tabs.activation-direction",
+      "description": "The root exposes data-activation-direction as selection moves.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tabs.indicator"]
     }
   ],
   "states": {
@@ -158,11 +183,26 @@
     "requiresDescription": false,
     "focusManagement": true,
     "keyboard": [
-      { "key": "ArrowRight", "action": "Next tab (RTL: previous visually)." },
-      { "key": "ArrowLeft", "action": "Previous tab (RTL: next visually)." },
-      { "key": "Home", "action": "First enabled tab." },
-      { "key": "End", "action": "Last enabled tab." },
-      { "key": "Enter / Space", "action": "Activate the focused tab in manual mode." }
+      {
+        "key": "ArrowRight",
+        "action": "Next tab (RTL: previous visually)."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Previous tab (RTL: next visually)."
+      },
+      {
+        "key": "Home",
+        "action": "First enabled tab."
+      },
+      {
+        "key": "End",
+        "action": "Last enabled tab."
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Activate the focused tab in manual mode."
+      }
     ],
     "notes": [
       "The tablist needs an aria-label or aria-labelledby.",
@@ -217,7 +257,10 @@
       "tabs.keyboard-navigation",
       "tabs.manual-activation",
       "tabs.orientation",
-      "tabs.rtl"
+      "tabs.rtl",
+      "tabs.indicator",
+      "tabs.keep-mounted",
+      "tabs.activation-direction"
     ],
     "a11y": {
       "axe": true,

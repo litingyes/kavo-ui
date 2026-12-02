@@ -54,6 +54,49 @@
       forwards;
   }
 
+  .kavo-dialog-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--kavo-z-modal) + 1);
+    display: grid;
+    place-items: center;
+    padding: var(--kavo-dialog-mobile-margin);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kavo-dialog-viewport .kavo-dialog-content {
+    position: relative;
+    inset: auto;
+    max-block-size: none;
+    margin: auto;
+    transform: none;
+    animation-name: kavo-dialog-viewport-in;
+  }
+
+  .kavo-dialog-viewport .kavo-dialog-content[data-state='closed'] {
+    animation-name: kavo-dialog-viewport-out;
+  }
+
+  @keyframes kavo-dialog-viewport-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes kavo-dialog-viewport-out {
+    to {
+      opacity: 0;
+      transform: translateY(4px) scale(0.99);
+    }
+  }
+
   .kavo-dialog-header {
     display: grid;
     gap: var(--kavo-dialog-header-gap);

@@ -1,9 +1,11 @@
 import {
   TabsContent as PrimitiveTabsContent,
+  TabsIndicator as PrimitiveTabsIndicator,
   TabsList as PrimitiveTabsList,
   TabsRoot as PrimitiveTabsRoot,
   TabsTrigger as PrimitiveTabsTrigger,
   type TabsContentProps as PrimitiveTabsContentProps,
+  type TabsIndicatorProps as PrimitiveTabsIndicatorProps,
   type TabsListProps as PrimitiveTabsListProps,
   type TabsRootProps as PrimitiveTabsRootProps,
   type TabsTriggerProps as PrimitiveTabsTriggerProps,
@@ -56,6 +58,22 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
 
 TabsTrigger.displayName = 'Tabs.Trigger';
 
+export type TabsIndicatorProps = PrimitiveTabsIndicatorProps;
+
+export const TabsIndicator = React.forwardRef<HTMLDivElement, TabsIndicatorProps>(
+  function TabsIndicator({ className, ...props }, ref) {
+    return (
+      <PrimitiveTabsIndicator
+        ref={ref}
+        className={cx('kavo-tabs-indicator', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+TabsIndicator.displayName = 'Tabs.Indicator';
+
 export type TabsContentProps = PrimitiveTabsContentProps;
 
 export const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
@@ -74,4 +92,5 @@ export const Tabs = {
   List: TabsList,
   Trigger: TabsTrigger,
   Content: TabsContent,
+  Indicator: TabsIndicator,
 };

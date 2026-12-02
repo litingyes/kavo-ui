@@ -210,3 +210,24 @@ export const LongContent: Story = {
 export const Nested: Story = {
   render: () => <NestedDialog />,
 };
+
+export const Viewport: Story = {
+  render: () => (
+    <Dialog.Root defaultOpen>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Viewport>
+          <Dialog.Content>
+            <Dialog.Header>
+              <Dialog.Title>Viewport dialog</Dialog.Title>
+              <Dialog.Description>
+                The viewport owns scrolling and keeps the content centered.
+              </Dialog.Description>
+            </Dialog.Header>
+            <Dialog.Close>Close</Dialog.Close>
+          </Dialog.Content>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  ),
+};

@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "avatar",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Avatar",
+    "category": "data-display",
+    "summary": "A compact representation of a person or entity with an image and fallback.",
+    "tags": ["image", "profile", "identity", "fallback"]
+  },
+  "intent": {
+    "useWhen": [
+      "Representing a user or team",
+      "Showing the current account in a header",
+      "Lists of people"
+    ],
+    "avoidWhen": [
+      "A large hero image — use an image component",
+      "Status alone — pair the avatar with text"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Avatar",
+    "primitive": "@kavo-ui/primitives/avatar",
+    "source": "packages/react/src/components/avatar/avatar.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the image loading status and delay."
+    },
+    {
+      "name": "Image",
+      "required": false,
+      "description": "The image; hidden when loading fails."
+    },
+    {
+      "name": "Fallback",
+      "required": true,
+      "description": "Initials or an icon shown while loading or after failure."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "avatar.image",
+      "description": "Images expose alt text and report loaded status.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["avatar.image"]
+    },
+    {
+      "id": "avatar.fallback",
+      "description": "The fallback is shown after an image error.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["avatar.fallback"]
+    },
+    {
+      "id": "avatar.fallback-delay",
+      "description": "delayMs postpones the fallback to avoid flashing.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["avatar.fallback-delay"]
+    },
+    {
+      "id": "avatar.status",
+      "description": "onLoadingStatusChange reports idle, loading, loaded and error.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["avatar.status"]
+    },
+    {
+      "id": "avatar.styles",
+      "description": "Styled parts expose kavo-avatar classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["avatar.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["sm", "md", "lg"],
+    "interaction": ["loading", "loaded", "error"],
+    "data": ["image", "fallback"]
+  },
+  "accessibility": {
+    "pattern": "image",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "The avatar is not focusable unless wrapped in a link or button."
+      }
+    ],
+    "notes": [
+      "Use meaningful alt text for the image; use empty alt when the avatar repeats an adjacent name.",
+      "Do not encode status or unread counts in the avatar alone."
+    ]
+  },
+  "design": {
+    "tokens": ["avatar.size-sm", "avatar.size-md", "avatar.size-lg", "color.surface-sunken"],
+    "dataAttributes": ["data-status"]
+  },
+  "relationships": {
+    "related": ["toolbar"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/avatar/avatar.stories.tsx",
+    "stories": ["Default", "Fallback", "Sizes"],
+    "testFiles": [
+      "packages/primitives/src/avatar/contract.test.ts",
+      "packages/react/src/unstyled/avatar/avatar.test.tsx",
+      "packages/react/src/components/avatar/avatar.test.tsx"
+    ],
+    "tests": [
+      "avatar.image",
+      "avatar.fallback",
+      "avatar.fallback-delay",
+      "avatar.status",
+      "avatar.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

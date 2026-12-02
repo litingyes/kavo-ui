@@ -26,19 +26,27 @@ describe('knowledge bundle', () => {
   it('loads the component catalog and pattern', () => {
     const bundle = buildBundle();
     expect(bundle.components.map((entry) => entry.id)).toEqual([
+      'accordion',
+      'alert-dialog',
+      'avatar',
       'button',
       'checkbox',
       'checkbox-group',
+      'collapsible',
       'dialog',
       'field',
       'fieldset',
       'form',
       'input',
+      'meter',
+      'progress',
       'radio-group',
+      'separator',
       'switch',
       'tabs',
       'toggle',
       'toggle-group',
+      'toolbar',
     ]);
     expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation']);
   });

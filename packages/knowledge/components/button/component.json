@@ -111,6 +111,13 @@
       "source": "html",
       "level": "should",
       "testIds": ["button.submit-type"]
+    },
+    {
+      "id": "button.focusable-disabled",
+      "description": "focusableWhenDisabled keeps the button in the tab order with aria-disabled and blocks activation.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["button.focusable-disabled"]
     }
   ],
   "states": {
@@ -140,8 +147,14 @@
     "requiresDescription": false,
     "focusManagement": false,
     "keyboard": [
-      { "key": "Enter", "action": "Activate the button." },
-      { "key": "Space", "action": "Activate the button." }
+      {
+        "key": "Enter",
+        "action": "Activate the button."
+      },
+      {
+        "key": "Space",
+        "action": "Activate the button."
+      }
     ],
     "notes": [
       "Icon-only buttons need an aria-label.",
@@ -177,7 +190,8 @@
       "Sizes",
       "WithIcons",
       "Loading",
-      "Disabled"
+      "Disabled",
+      "FocusableDisabled"
     ],
     "testFiles": [
       "packages/primitives/src/button/contract.test.ts",
@@ -189,7 +203,8 @@
       "button.accessible-name",
       "button.keyboard-activation",
       "button.disabled",
-      "button.loading-state"
+      "button.loading-state",
+      "button.focusable-disabled"
     ],
     "a11y": {
       "axe": true,

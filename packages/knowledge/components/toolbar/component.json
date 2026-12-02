@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "toolbar",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Toolbar",
+    "category": "action",
+    "summary": "A grouped row of actions and controls with a single tab stop and arrow-key navigation.",
+    "tags": ["actions", "formatting", "editor", "roving-focus"]
+  },
+  "intent": {
+    "useWhen": [
+      "Formatting controls above an editor",
+      "A compact set of related actions",
+      "Canvas or media controls"
+    ],
+    "avoidWhen": [
+      "Primary page navigation — use NavigationMenu",
+      "A menu of commands opened from one button — use Menu"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Toolbar",
+    "primitive": "@kavo-ui/primitives/toolbar",
+    "source": "packages/react/src/components/toolbar/toolbar.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns orientation, disabled state and roving focus."
+    },
+    {
+      "name": "Button",
+      "required": false,
+      "description": "Native button item; supports a pressed toggle state."
+    },
+    {
+      "name": "Link",
+      "required": false,
+      "description": "Anchor item with aria-disabled support."
+    },
+    {
+      "name": "Group",
+      "required": false,
+      "description": "Role=group for related items."
+    },
+    {
+      "name": "Input",
+      "required": false,
+      "description": "A text field that keeps its own arrow-key editing."
+    },
+    {
+      "name": "Separator",
+      "required": false,
+      "description": "Visual and semantic divider between groups."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "toolbar.aria",
+      "description": "Root exposes role=toolbar and separators use the opposite orientation.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["toolbar.aria"]
+    },
+    {
+      "id": "toolbar.keyboard",
+      "description": "Arrow keys, Home and End move focus between toolbar items.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["toolbar.keyboard"]
+    },
+    {
+      "id": "toolbar.vertical",
+      "description": "Vertical toolbars use aria-orientation and up/down arrows.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["toolbar.vertical"]
+    },
+    {
+      "id": "toolbar.input",
+      "description": "Text inputs keep arrow keys for editing instead of moving toolbar focus.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["toolbar.input"]
+    },
+    {
+      "id": "toolbar.disabled",
+      "description": "A disabled toolbar disables its items and input.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toolbar.disabled"]
+    },
+    {
+      "id": "toolbar.styles",
+      "description": "Styled parts expose kavo-toolbar classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["toolbar.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "hover", "focus-visible", "pressed", "disabled"],
+    "data": ["horizontal", "vertical", "button", "link", "input"]
+  },
+  "accessibility": {
+    "pattern": "toolbar",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "action": "Move focus to the next item in horizontal orientation."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Move focus to the previous item in horizontal orientation."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Move focus to the next item in vertical orientation."
+      },
+      {
+        "key": "ArrowUp",
+        "action": "Move focus to the previous item in vertical orientation."
+      },
+      {
+        "key": "Home",
+        "action": "Move focus to the first item."
+      },
+      {
+        "key": "End",
+        "action": "Move focus to the last item."
+      }
+    ],
+    "notes": [
+      "Use a toolbar for related actions, not for page navigation.",
+      "Do not put a text input in the roving tab order; keep its arrow keys for editing.",
+      "Every item needs an accessible name."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-subtle", "color.focus-ring", "color.selection", "color.surface"],
+    "dataAttributes": ["data-orientation", "data-disabled", "data-state"]
+  },
+  "relationships": {
+    "related": ["separator"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/toolbar/toolbar.stories.tsx",
+    "stories": ["Default", "Vertical", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/toolbar/contract.test.ts",
+      "packages/react/src/unstyled/toolbar/toolbar.test.tsx",
+      "packages/react/src/components/toolbar/toolbar.test.tsx"
+    ],
+    "tests": [
+      "toolbar.aria",
+      "toolbar.keyboard",
+      "toolbar.vertical",
+      "toolbar.input",
+      "toolbar.disabled",
+      "toolbar.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

@@ -9,6 +9,7 @@ export {
   DialogPortal,
   DialogRoot,
   DialogTitle,
+  DialogViewport,
   DialogTrigger,
   type DialogBackdropProps,
   type DialogCloseProps,
@@ -17,5 +18,7 @@ export {
   type DialogPortalProps,
   type DialogRootProps,
   type DialogTitleProps,
+  type DialogViewportProps,
   type DialogTriggerProps,
+  type DialogActions,
 } from './dialog';

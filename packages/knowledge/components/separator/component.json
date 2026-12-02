@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "separator",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Separator",
+    "category": "layout",
+    "summary": "A semantic divider between groups of content.",
+    "tags": ["divider", "rule", "layout"]
+  },
+  "intent": {
+    "useWhen": [
+      "Separating groups in a menu or toolbar",
+      "Dividing sections of a page",
+      "A vertical rule between inline controls"
+    ],
+    "avoidWhen": [
+      "Decorative spacing — use margin or gap",
+      "Borders that are part of a card surface"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Separator",
+    "primitive": "@kavo-ui/primitives/separator",
+    "source": "packages/react/src/components/separator/separator.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Separator",
+      "required": true,
+      "description": "An hr for horizontal rules or a div role=separator for vertical rules."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "separator.horizontal",
+      "description": "Horizontal separators use a native hr.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["separator.horizontal"]
+    },
+    {
+      "id": "separator.vertical",
+      "description": "Vertical separators expose role=separator and aria-orientation=vertical.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["separator.vertical"]
+    },
+    {
+      "id": "separator.decorative",
+      "description": "Decorative separators are hidden from assistive technology.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["separator.decorative"]
+    },
+    {
+      "id": "separator.styles",
+      "description": "Styled separators expose kavo-separator and orientation data.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["separator.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["horizontal", "vertical"],
+    "data": ["decorative", "semantic"]
+  },
+  "accessibility": {
+    "pattern": "separator",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Use decorative when the divider carries no meaning.",
+      "Do not use a separator as the only visual boundary for a control."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-subtle"],
+    "dataAttributes": ["data-orientation"]
+  },
+  "relationships": {
+    "related": ["toolbar"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/separator/separator.stories.tsx",
+    "stories": ["Horizontal", "Vertical", "Decorative"],
+    "testFiles": [
+      "packages/primitives/src/separator/contract.test.ts",
+      "packages/react/src/unstyled/separator/separator.test.tsx",
+      "packages/react/src/components/separator/separator.test.tsx"
+    ],
+    "tests": [
+      "separator.horizontal",
+      "separator.vertical",
+      "separator.decorative",
+      "separator.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

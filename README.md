@@ -4,8 +4,8 @@
 
 Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
 
-> 当前状态：**v0.1 pilot 已完成**。正在执行 **Base UI Parity Program**：按 Wave 0–6 覆盖 Base UI 的
-> 37 个组件与 4 个工具，组件从 Button、Field、Input、Tabs、Dialog 起逐步扩展。覆盖台账见
+> 当前状态：**Base UI Parity Program 进行中（Wave 0–2 已完成）**。37 个组件与 4 个工具中已覆盖
+> 20 个组件；Wave 3 将继续 NumberField/OTPField/Slider/ScrollArea。覆盖台账见
 > [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)。
 
 ## 四层模型
@@ -45,19 +45,19 @@ pnpm kavo parity
 pnpm kavo parity --missing
 ```
 
-## 验证状态（Wave 0–1）
+## 验证状态（Wave 0–2）
 
-| 项               | 结果                                                                           |
-| ---------------- | ------------------------------------------------------------------------------ |
-| TypeScript       | `tsc --noEmit` 通过                                                            |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                |
-| Vitest           | 217 tests / 39 files                                                           |
-| Playwright       | 460 tests：430 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
-| axe              | 31 个组件级扫描（light/dark）零 violation                                      |
-| ARIA snapshot    | Dialog、Tabs、Field                                                            |
-| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing                           |
-| Token            | 172 tokens，含 light/dark 对比度测试                                           |
-| Base UI parity   | 37 个组件 + 4 个工具已建账；`pnpm kavo parity`                                 |
+| 项               | 结果                                                                                                   |
+| ---------------- | ------------------------------------------------------------------------------------------------------ |
+| TypeScript       | `tsc --noEmit` 通过                                                                                    |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                        |
+| Vitest           | 386 tests / 83 files                                                                                   |
+| Playwright       | 708 tests：678 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）                         |
+| axe              | 87 个组件级扫描（light/dark）零 violation                                                              |
+| ARIA snapshot    | 13 个场景：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress |
+| Knowledge trace  | 21 components + 1 pattern；115 个 must 行为，0 missing                                                 |
+| Token            | 200 tokens，含 light/dark 对比度测试                                                                   |
+| Base UI parity   | 20 covered / 1 partial / 16 planned；`pnpm kavo parity`                                                |
 
 人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。Parity 组件按台账逐波推进，
 每个组件在波次门禁前保持 experimental。

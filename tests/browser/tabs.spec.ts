@@ -81,3 +81,30 @@ test.describe('Tabs', () => {
     await expect(page.getByRole('tabpanel')).toContainText('Selected: billing');
   });
 });
+
+test.describe('Tabs indicator', () => {
+  test('tracks the active tab and activation direction', async ({ page }) => {
+    await gotoStory(page, 'components-tabs--underline');
+    const indicator = page.locator('[data-kavo-tabs-indicator]');
+    await expect(indicator).toBeVisible();
+    await expect
+      .poll(() => indicator.evaluate((element) => element.getBoundingClientRect().width))
+      .toBeGreaterThan(0);
+
+    const before = await indicator.evaluate((element) =>
+      element.style.getPropertyValue('--kavo-tabs-indicator-left'),
+    );
+    await page.getByRole('tab', { name: 'Settings' }).click();
+    await expect(page.locator('[data-kavo-tabs]')).toHaveAttribute(
+      'data-activation-direction',
+      'forward',
+    );
+    await expect
+      .poll(() =>
+        indicator.evaluate((element) =>
+          element.style.getPropertyValue('--kavo-tabs-indicator-left'),
+        ),
+      )
+      .not.toBe(before);
+  });
+});

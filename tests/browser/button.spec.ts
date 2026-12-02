@@ -37,3 +37,17 @@ test.describe('Button', () => {
     expect(Number.parseFloat(focusStyles.outlineWidth)).toBeGreaterThan(0);
   });
 });
+
+test.describe('Button focusable disabled', () => {
+  test('stays focusable with aria-disabled and does not activate', async ({ page }) => {
+    await gotoStory(page, 'components-button--focusable-disabled');
+    const button = page.getByRole('button', { name: 'Save changes' });
+    await expect(button).not.toHaveAttribute('disabled');
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+
+    await button.focus();
+    await expect(button).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+  });
+});

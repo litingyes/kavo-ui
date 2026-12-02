@@ -164,4 +164,51 @@ describe('Tabs', () => {
       );
     });
   });
+
+  it('tabs.indicator: renders a decorative indicator and tracks activation direction', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Tabs.Root defaultValue="overview">
+        <Tabs.List aria-label="Sections">
+          <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+          <Tabs.Indicator />
+        </Tabs.List>
+        <Tabs.Content value="overview">Overview panel</Tabs.Content>
+        <Tabs.Content value="settings">Settings panel</Tabs.Content>
+      </Tabs.Root>,
+    );
+    const indicator = container.querySelector('[data-kavo-tabs-indicator]');
+    expect(indicator).toHaveAttribute('aria-hidden', 'true');
+
+    await user.click(screen.getByRole('tab', { name: 'Settings' }));
+    expect(container.querySelector('[data-kavo-tabs]')).toHaveAttribute(
+      'data-activation-direction',
+      'forward',
+    );
+
+    await user.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(container.querySelector('[data-kavo-tabs]')).toHaveAttribute(
+      'data-activation-direction',
+      'backward',
+    );
+  });
+
+  it('tabs.keep-mounted: keeps inactive panels in the DOM', () => {
+    render(
+      <Tabs.Root defaultValue="overview">
+        <Tabs.List aria-label="Sections">
+          <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="overview">Overview panel</Tabs.Content>
+        <Tabs.Content value="settings" keepMounted>
+          Settings panel
+        </Tabs.Content>
+      </Tabs.Root>,
+    );
+
+    expect(screen.getByText('Settings panel')).toBeInTheDocument();
+    expect(screen.getByText('Settings panel')).not.toBeVisible();
+  });
 });

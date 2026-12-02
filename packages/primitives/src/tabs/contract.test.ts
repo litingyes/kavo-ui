@@ -5,6 +5,7 @@ import {
   getTabsIds,
   getTabsListKeyDownHandler,
   getTabsListProps,
+  getTabsIndicatorProps,
   getTabsRootProps,
   getTabsTriggerHandlers,
   getTabsTriggerProps,
@@ -180,5 +181,16 @@ describe('tabs contract', () => {
     handlers.onClick(pointer());
     handlers.onFocus(pointer());
     expect(setValue).not.toHaveBeenCalled();
+  });
+
+  it('tabs.indicator: is decorative and tracks orientation', () => {
+    expect(
+      getTabsIndicatorProps({ value: 'one', baseId: 't', orientation: 'horizontal', dir: 'ltr' }),
+    ).toStrictEqual({
+      'aria-hidden': true,
+      'data-kavo-tabs-indicator': '',
+      'data-orientation': 'horizontal',
+      'data-state': 'active',
+    });
   });
 });

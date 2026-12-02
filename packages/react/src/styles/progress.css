@@ -1,0 +1,74 @@
+@layer kavo.components {
+  .kavo-progress {
+    display: grid;
+    gap: var(--kavo-space-2);
+    inline-size: 100%;
+    min-inline-size: 0;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-progress-label {
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
+  }
+
+  .kavo-progress-track {
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: var(--kavo-progress-height);
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-progress-indicator {
+    inline-size: var(--kavo-progress-value, 0%);
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--kavo-color-action-primary);
+    transition: inline-size var(--kavo-motion-duration-base) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-progress-indicator[data-state='indeterminate'] {
+    inline-size: 40%;
+    animation: kavo-progress-indeterminate 1.4s var(--kavo-motion-easing-standard) infinite;
+  }
+
+  .kavo-progress-value {
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes kavo-progress-indeterminate {
+    from {
+      transform: translateX(-120%);
+    }
+
+    to {
+      transform: translateX(320%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-progress-indicator {
+      transition: none;
+    }
+
+    .kavo-progress-indicator[data-state='indeterminate'] {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-progress-track {
+      border: 1px solid CanvasText;
+    }
+
+    .kavo-progress-indicator {
+      background: Highlight;
+    }
+  }
+}
