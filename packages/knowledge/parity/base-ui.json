@@ -893,10 +893,6 @@
           "reason": "Only click opening is implemented; hover delay is not."
         },
         {
-          "scenario": "typeahead",
-          "reason": "Typeahead is not implemented."
-        },
-        {
           "scenario": "submenus and nested menus",
           "reason": "Submenus are out of scope for v0.1; keep menus flat."
         },
@@ -1424,10 +1420,6 @@
         {
           "scenario": "controlled and uncontrolled with object values",
           "reason": "Kavo Select values are strings; map objects to string ids at the call site."
-        },
-        {
-          "scenario": "typeahead",
-          "reason": "Typeahead is not implemented; arrow-key navigation remains available."
         },
         {
           "scenario": "modal behavior with scroll lock",

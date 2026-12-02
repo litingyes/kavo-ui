@@ -86,6 +86,14 @@ describe('Select', () => {
     expect(listbox).not.toBeInTheDocument();
   });
 
+  it('select.typeahead: printable keys move focus to a matching option', async () => {
+    render(<Fixture />);
+    await userEvent.click(screen.getByRole('combobox', { name: 'Plan' }));
+    await waitFor(() => expect(screen.getByRole('option', { name: 'Free' })).toHaveFocus());
+    await userEvent.keyboard('p');
+    expect(screen.getByRole('option', { name: 'Pro' })).toHaveFocus();
+  });
+
   it('select.disabled: the trigger is disabled', () => {
     render(<Fixture disabled />);
     expect(screen.getByRole('combobox', { name: 'Plan' })).toBeDisabled();

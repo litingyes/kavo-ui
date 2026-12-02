@@ -1,5 +1,5 @@
-/* oxlint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/anchor-has-content, jsx-a11y/prefer-tag-over-role, eslint/max-lines -- roles and menu item behavior are supplied by contracts and the popup keyboard controller. */
-import type { DataAttributes, FloatingPlacement } from '@kavo-ui/core';
+/* oxlint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, jsx-a11y/anchor-has-content, jsx-a11y/prefer-tag-over-role, eslint/max-lines, react/refs -- roles and menu item behavior are supplied by contracts and the popup keyboard controller. */
+import { createTypeahead, type DataAttributes, type FloatingPlacement } from '@kavo-ui/core';
 import { composeEventHandlers, someTrue } from '@kavo-ui/core';
 import {
   getMenuCheckboxItemProps,
@@ -167,6 +167,23 @@ export const MenuPositioner = React.forwardRef<HTMLDivElement, MenuPositionerPro
 
 MenuPositioner.displayName = 'Menu.Positioner';
 
+function getMenuTypeaheadItems(container: HTMLElement | null): {
+  element: HTMLElement;
+  text: string;
+  disabled: boolean;
+}[] {
+  if (!container) return [];
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]',
+    ),
+  ).map((element) => ({
+    element,
+    text: element.textContent?.trim() ?? '',
+    disabled: element.getAttribute('aria-disabled') === 'true',
+  }));
+}
+
 export interface MenuPopupProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
 
 export const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(function MenuPopup(
@@ -182,6 +199,8 @@ export const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(functi
     contentRef: popupRef,
   });
   useFocusScope({ active: state.open, nodeRef: popupRef, restoreFocusRef: triggerRef });
+  const typeahead = React.useMemo(() => createTypeahead(), []);
+  React.useEffect(() => () => typeahead.clear(), [typeahead]);
   useIsomorphicLayoutEffect(() => {
     if (!state.open) return;
     popupRef.current
@@ -196,13 +215,19 @@ export const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(functi
     <div
       ref={mergedRef}
       {...getMenuPopupProps(state, ids)}
-      onKeyDown={composeEventHandlers(onKeyDown, (event) =>
+      onKeyDown={composeEventHandlers(onKeyDown, (event) => {
+        const match = typeahead.handleKey(event, getMenuTypeaheadItems(popupRef.current));
+        if (match) {
+          event.preventDefault();
+          match.focus();
+          return;
+        }
         keyDown({
           key: event.key,
           preventDefault: () => event.preventDefault(),
           target: event.target,
-        }),
-      )}
+        });
+      })}
       {...props}
     />
   );

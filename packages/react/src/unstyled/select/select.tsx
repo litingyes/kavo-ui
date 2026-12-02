@@ -1,5 +1,5 @@
-/* oxlint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, eslint/max-lines -- listbox roles and option activation are supplied by the contract. */
-import type { DataAttributes, FloatingPlacement } from '@kavo-ui/core';
+/* oxlint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events, eslint/max-lines, react/refs -- listbox roles and option activation are supplied by the contract. */
+import { createTypeahead, type DataAttributes, type FloatingPlacement } from '@kavo-ui/core';
 import { composeEventHandlers } from '@kavo-ui/core';
 import {
   getSelectGroupLabelProps,
@@ -233,6 +233,19 @@ export const SelectPositioner = React.forwardRef<HTMLDivElement, SelectPositione
 
 SelectPositioner.displayName = 'Select.Positioner';
 
+function getSelectTypeaheadItems(container: HTMLElement | null): {
+  element: HTMLElement;
+  text: string;
+  disabled: boolean;
+}[] {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll<HTMLElement>('[role="option"]')).map((element) => ({
+    element,
+    text: element.textContent?.trim() ?? '',
+    disabled: element.getAttribute('aria-disabled') === 'true',
+  }));
+}
+
 export interface SelectPopupProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
 
 export const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(function SelectPopup(
@@ -252,6 +265,9 @@ export const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(fu
     nodeRef: popupRef,
     restoreFocusRef: triggerRef,
   });
+  const typeahead = React.useMemo(() => createTypeahead(), []);
+  React.useEffect(() => () => typeahead.clear(), [typeahead]);
+
   useIsomorphicLayoutEffect(() => {
     if (!state.open) return;
     const popup = popupRef.current;
@@ -273,13 +289,19 @@ export const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(fu
     <div
       ref={mergedRef}
       {...getSelectPopupProps(state, ids)}
-      onKeyDown={composeEventHandlers(onKeyDown, (event) =>
+      onKeyDown={composeEventHandlers(onKeyDown, (event) => {
+        const match = typeahead.handleKey(event, getSelectTypeaheadItems(popupRef.current));
+        if (match) {
+          event.preventDefault();
+          match.focus();
+          return;
+        }
         handleKeyDown({
           key: event.key,
           preventDefault: () => event.preventDefault(),
           target: event.target,
-        }),
-      )}
+        });
+      })}
       {...props}
     />
   );

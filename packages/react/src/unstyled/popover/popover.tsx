@@ -1,5 +1,6 @@
+/* oxlint-disable jsx-a11y/no-static-element-interactions -- popup keyboard handling complements the layer manager. */
 /* oxlint-disable jsx-a11y/heading-has-content -- heading content comes from children. */
-import type { DataAttributes, FloatingPlacement } from '@kavo-ui/core';
+import { composeEventHandlers, type DataAttributes, type FloatingPlacement } from '@kavo-ui/core';
 import {
   getPopoverArrowProps,
   getPopoverCloseProps,
@@ -203,7 +204,7 @@ export interface PopoverPopupProps extends React.HTMLAttributes<HTMLDivElement>,
 
 export const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
   function PopoverPopup(
-    { initialFocusRef, finalFocusRef, 'aria-label': ariaLabel, ...props },
+    { initialFocusRef, finalFocusRef, 'aria-label': ariaLabel, onKeyDown, ...props },
     ref,
   ) {
     const {
@@ -243,6 +244,11 @@ export const PopoverPopup = React.forwardRef<HTMLDivElement, PopoverPopupProps>(
       <div
         ref={mergedRef}
         {...getPopoverPopupProps(state, ids, { hasTitle, hasDescription, ariaLabel })}
+        onKeyDown={composeEventHandlers(onKeyDown, (event) => {
+          if (event.key !== 'Escape' || !closeOnEscape) return;
+          event.preventDefault();
+          setOpen(false);
+        })}
         {...props}
       />
     );

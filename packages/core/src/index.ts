@@ -17,6 +17,12 @@ export { getDirection, type Direction } from './direction/get-direction';
 export { FOCUSABLE_SELECTOR, getFirstFocusable, getFocusableElements } from './dom/focusable';
 export { getCollectionItems, type CollectionItem } from './dom/collection';
 export {
+  createTypeahead,
+  type TypeaheadController,
+  type TypeaheadItem,
+  type TypeaheadOptions,
+} from './collection/typeahead';
+export {
   createFocusScope,
   type FocusScopeActivateOptions,
   type FocusScopeController,

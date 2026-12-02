@@ -12,7 +12,10 @@
   },
   "intent": {
     "useWhen": ["Choosing one option from a known set", "Compact settings and filters"],
-    "avoidWhen": ["Free-text search — use Combobox", "Multiple selection — use CheckboxGroup"],
+    "avoidWhen": [
+      "Free-text search \u2014 use Combobox",
+      "Multiple selection \u2014 use CheckboxGroup"
+    ],
     "alternatives": []
   },
   "implementation": {
@@ -118,6 +121,13 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["select.styles"]
+    },
+    {
+      "id": "select.typeahead",
+      "description": "Printable keys move focus to the next matching option.",
+      "source": "apg",
+      "level": "should",
+      "testIds": ["select.typeahead"]
     }
   ],
   "states": {
@@ -209,7 +219,8 @@
       "select.item",
       "select.keyboard",
       "select.disabled",
-      "select.styles"
+      "select.styles",
+      "select.typeahead"
     ],
     "a11y": {
       "axe": false,

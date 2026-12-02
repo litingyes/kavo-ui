@@ -7,6 +7,9 @@ export interface EventLike {
 export interface KeyboardLike extends EventLike {
   key: string;
   shiftKey: boolean;
+  ctrlKey?: boolean;
+  metaKey?: boolean;
+  altKey?: boolean;
   target: EventTarget | null;
   preventDefault(): void;
 }

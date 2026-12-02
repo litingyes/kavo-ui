@@ -54,6 +54,14 @@ describe('Menu', () => {
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
   });
 
+  it('menu.typeahead: printable keys move focus to a matching item', async () => {
+    render(<Fixture />);
+    await userEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Rename' })).toHaveFocus());
+    await userEvent.keyboard('d');
+    expect(screen.getByRole('menuitem', { name: 'Duplicate' })).toHaveFocus();
+  });
+
   it('menu.disabled-item: does not activate', async () => {
     render(<Fixture />);
     await userEvent.click(screen.getByRole('button', { name: 'Actions' }));

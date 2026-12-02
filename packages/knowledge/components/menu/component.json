@@ -16,7 +16,10 @@
       "Row actions and overflow menus",
       "Toggle/radio menu settings"
     ],
-    "avoidWhen": ["Primary navigation — use NavigationMenu", "A single choice — use Select"],
+    "avoidWhen": [
+      "Primary navigation \u2014 use NavigationMenu",
+      "A single choice \u2014 use Select"
+    ],
     "alternatives": []
   },
   "implementation": {
@@ -141,6 +144,13 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["menu.styles"]
+    },
+    {
+      "id": "menu.typeahead",
+      "description": "Printable keys move focus to the next matching menu item.",
+      "source": "apg",
+      "level": "should",
+      "testIds": ["menu.typeahead"]
     }
   ],
   "states": {
@@ -239,7 +249,8 @@
       "menu.disabled-item",
       "menu.checkbox-item",
       "menu.radio-item",
-      "menu.styles"
+      "menu.styles",
+      "menu.typeahead"
     ],
     "a11y": {
       "axe": false,

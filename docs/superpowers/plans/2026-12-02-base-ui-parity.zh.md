@@ -79,7 +79,7 @@ Kernel：
 > 实施记录（2026-12-02）：按 v0.1 范围交付单值/过滤基线。5B 的多选、对象值、scroll arrows、
 > alignItemWithTrigger，5C 的 chips/async/虚拟化，5D 的共享 viewport/嵌套子菜单均未实现，
 > 已在 `base-ui.json` 的 `excludedParts` / `excludedScenarios` 中逐条记录；`covered` 仅表示
-> 范围内场景覆盖。
+> 范围内场景覆盖。Menu/Select 的 typeahead 已通过 `core/collection/typeahead` 实现。
 
 拆成 5A–5D，独立门禁：
 

@@ -28,6 +28,14 @@ test.describe('Select', () => {
     await expect(trigger).toContainText('Pro');
   });
 
+  test('typeahead moves focus to a matching option', async ({ page }) => {
+    await gotoStory(page, 'components-select--default');
+    await page.getByRole('combobox', { name: 'Plan' }).click();
+    await expect(page.getByRole('option', { name: 'Free' })).toBeFocused();
+    await page.keyboard.press('p');
+    await expect(page.getByRole('option', { name: 'Pro' })).toBeFocused();
+  });
+
   test('disabled select cannot open', async ({ page }) => {
     await gotoStory(page, 'components-select--disabled');
     await expect(page.getByRole('combobox', { name: 'Plan' })).toBeDisabled();

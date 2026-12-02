@@ -7,11 +7,11 @@
 
 当前证据：
 
-- **514** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **1118** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1148。
+- **519** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **1126** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1156。
 - **141** 个组件级 axe 扫描（light/dark）零 violation。
 - **25** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu、Combobox、NavigationMenu、Toast、Drawer。
-- `kavo validate --trace`：37 个组件 + 1 个 pattern、240 个行为（183 个 `must`）、0 missing。
+- `kavo validate --trace`：37 个组件 + 1 个 pattern、242 个行为（183 个 `must`）、0 missing。
 
 人工 VoiceOver/Safari 证据尚未记录，因此所有组件保持 **beta/experimental**，不标 stable。
 

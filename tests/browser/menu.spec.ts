@@ -12,6 +12,14 @@ test.describe('Menu', () => {
     await expect(page.getByRole('menuitem', { name: 'Duplicate' })).toBeFocused();
   });
 
+  test('typeahead moves focus to a matching item', async ({ page }) => {
+    await gotoStory(page, 'components-menu--default');
+    await page.getByRole('button', { name: 'Actions' }).click();
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('d');
+    await expect(page.getByRole('menuitem', { name: 'Duplicate' })).toBeFocused();
+  });
+
   test('selecting an item closes the menu', async ({ page }) => {
     await gotoStory(page, 'components-menu--default');
     await page.getByRole('button', { name: 'Actions' }).click();

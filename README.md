@@ -53,11 +53,11 @@ pnpm kavo parity --missing
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | TypeScript       | `tsc --noEmit` 通过                                                                                                                              |
 | Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                  |
-| Vitest           | 514 tests / 130 files                                                                                                                            |
-| Playwright       | 1148 tests：1118 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                 |
+| Vitest           | 519 tests / 131 files                                                                                                                            |
+| Playwright       | 1156 tests：1126 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                 |
 | axe              | 141 个组件级扫描（light/dark）零 violation                                                                                                       |
 | ARIA snapshot    | 25 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu、Combobox、NavigationMenu、Toast、Drawer |
-| Knowledge trace  | 37 components + 1 pattern；240 个行为（183 个 must），0 missing                                                                                  |
+| Knowledge trace  | 37 components + 1 pattern；242 个行为（183 个 must），0 missing                                                                                  |
 | Token            | 207 tokens，含 light/dark 对比度测试                                                                                                             |
 | Base UI parity   | 37 covered / 0 partial / 0 planned；`pnpm kavo parity --strict`                                                                                  |
 
