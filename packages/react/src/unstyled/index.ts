@@ -1,5 +1,11 @@
 export { Button, type ButtonProps } from './button';
 export {
+  DirectionContext,
+  DirectionProvider,
+  useDirection,
+  type DirectionProviderProps,
+} from './direction-provider';
+export {
   Field,
   FieldContext,
   FieldDescription,

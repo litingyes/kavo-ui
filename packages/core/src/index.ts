@@ -13,6 +13,7 @@ export {
 export type { KeyboardLike } from './types/event-like';
 export type { ElementRef } from './types/ref';
 export { sanitizeIdPart, toDomId } from './id/dom-id';
+export { getDirection, type Direction } from './direction/get-direction';
 export { FOCUSABLE_SELECTOR, getFirstFocusable, getFocusableElements } from './dom/focusable';
 export { getCollectionItems, type CollectionItem } from './dom/collection';
 export {

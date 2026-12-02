@@ -1,4 +1,5 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/button';
+export { DirectionProvider, useDirection, type DirectionProviderProps } from './unstyled';
 export {
   Field,
   FieldDescription,
