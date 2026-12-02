@@ -11,8 +11,12 @@ describe('parity report', () => {
 
   it('filters missing and wave entries', () => {
     const missing = selectParityEntries(parity, { missing: true });
-    expect(missing).toHaveLength(10);
-    expect(new Set(missing.map((entry) => entry.status))).toEqual(new Set(['planned', 'partial']));
+    expect(missing).toHaveLength(0);
+
+    const waveFive = selectParityEntries(parity, { wave: 5 });
+    expect(waveFive.map((entry) => entry.id)).toEqual(
+      expect.arrayContaining(['select', 'menu', 'combobox', 'autocomplete']),
+    );
 
     const waveOne = selectParityEntries(parity, { wave: 1 });
     expect(waveOne.map((entry) => entry.id)).toEqual(
@@ -32,8 +36,8 @@ describe('parity report', () => {
   it('summarizes component and utility coverage', () => {
     const summary = paritySummary(parity);
     expect(summary).toContain('Base UI 1.9.0 — 37 components / 4 utilities');
-    expect(summary).toContain('components: covered 27 | partial 1 | planned 9 | excluded 0');
+    expect(summary).toContain('components: covered 37 | partial 0 | planned 0 | excluded 0');
     expect(summary).toContain('utilities: covered 1 | partial 0 | planned 0 | excluded 3');
-    expect(summary).toContain('missing: 10');
+    expect(summary).toContain('missing: 0');
   });
 });

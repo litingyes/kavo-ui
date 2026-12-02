@@ -47,7 +47,8 @@ describe('Base UI parity ledger', () => {
         summary.components.planned +
         summary.components.excluded,
     ).toBe(37);
-    expect(summary.missing.length).toBeGreaterThan(0);
+    expect(summary.missing).toHaveLength(0);
+    expect(summary.components.covered).toBe(37);
   });
 
   it('generates a draft 2020-12 JSON Schema that validates the ledger', () => {

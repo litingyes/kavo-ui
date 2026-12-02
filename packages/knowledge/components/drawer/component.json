@@ -1,0 +1,192 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "drawer",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Drawer",
+    "category": "overlay",
+    "summary": "A modal panel that slides in from an edge of the viewport.",
+    "tags": ["drawer", "sheet", "modal"]
+  },
+  "intent": {
+    "useWhen": ["Mobile filters and settings", "Side panels for detail views", "Bottom sheets"],
+    "avoidWhen": [
+      "A centered task — use Dialog",
+      "A blocking destructive decision — use AlertDialog"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Drawer",
+    "primitive": "@kavo-ui/primitives/drawer",
+    "source": "packages/react/src/components/drawer/drawer.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Dialog state plus the drawer side."
+    },
+    {
+      "name": "Trigger",
+      "required": false,
+      "description": "Button that opens the drawer."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Portal root."
+    },
+    {
+      "name": "Backdrop",
+      "required": true,
+      "description": "Modal scrim."
+    },
+    {
+      "name": "Viewport",
+      "required": false,
+      "description": "Positioning wrapper."
+    },
+    {
+      "name": "Content",
+      "required": true,
+      "description": "Dialog surface positioned at the side."
+    },
+    {
+      "name": "Title",
+      "required": true,
+      "description": "Accessible name."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Supporting description."
+    },
+    {
+      "name": "Close",
+      "required": false,
+      "description": "Close button."
+    },
+    {
+      "name": "Handle",
+      "required": false,
+      "description": "Decorative drag handle."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "drawer.content",
+      "description": "Content exposes role=dialog, data-side and the drawer marker.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["drawer.content"]
+    },
+    {
+      "id": "drawer.side",
+      "description": "The side prop drives data-side for left/right/top/bottom.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["drawer.side"]
+    },
+    {
+      "id": "drawer.close",
+      "description": "Escape and Close dismiss the drawer.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["drawer.close"]
+    },
+    {
+      "id": "drawer.handle",
+      "description": "The handle is decorative.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["drawer.handle"]
+    },
+    {
+      "id": "drawer.styles",
+      "description": "Styled parts expose kavo-drawer classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["drawer.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["left", "right", "top", "bottom"],
+    "interaction": ["closed", "open", "focus-visible"],
+    "data": ["modal", "side"]
+  },
+  "accessibility": {
+    "pattern": "dialog",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Escape",
+        "action": "Close the drawer."
+      },
+      {
+        "key": "Tab",
+        "action": "Cycle focus inside the drawer."
+      }
+    ],
+    "notes": [
+      "Reuse Dialog for focus trap and scroll lock.",
+      "Swipe gestures and snap points are not implemented.",
+      "Always provide a title."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface-overlay", "color.border-subtle", "z.modal"],
+    "dataAttributes": ["data-state", "data-side"]
+  },
+  "relationships": {
+    "related": ["dialog", "alert-dialog"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/drawer/drawer.stories.tsx",
+    "stories": ["Default", "Bottom", "Open"],
+    "testFiles": [
+      "packages/primitives/src/drawer/contract.test.ts",
+      "packages/react/src/unstyled/drawer/drawer.test.tsx",
+      "packages/react/src/components/drawer/drawer.test.tsx"
+    ],
+    "tests": ["drawer.content", "drawer.side", "drawer.close", "drawer.handle", "drawer.styles"],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

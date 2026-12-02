@@ -1,0 +1,84 @@
+@layer kavo.components {
+  .kavo-toast-viewport {
+    position: fixed;
+    inset-block-end: var(--kavo-space-4);
+    inset-inline-end: var(--kavo-space-4);
+    z-index: var(--kavo-z-toast);
+    display: grid;
+    gap: var(--kavo-space-2);
+    inline-size: min(22rem, calc(100vw - 2 * var(--kavo-space-4)));
+    pointer-events: none;
+  }
+
+  .kavo-toast,
+  .kavo-toast-viewport [data-kavo-toast] {
+    display: grid;
+    gap: var(--kavo-space-1);
+    padding: var(--kavo-space-3);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface-overlay);
+    color: var(--kavo-color-text-primary);
+    box-shadow: var(--kavo-shadow-lg);
+    font-family: var(--kavo-font-family-sans);
+    pointer-events: auto;
+    animation: kavo-toast-in var(--kavo-motion-duration-base) var(--kavo-motion-easing-enter);
+  }
+
+  .kavo-toast-title,
+  .kavo-toast-viewport [data-kavo-toast-title] {
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-semibold);
+  }
+
+  .kavo-toast-description,
+  .kavo-toast-viewport [data-kavo-toast-description] {
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-sm);
+    line-height: var(--kavo-font-line-height-normal);
+  }
+
+  .kavo-toast-close,
+  .kavo-toast-viewport [data-kavo-toast-close] {
+    justify-self: end;
+    padding: var(--kavo-space-1) var(--kavo-space-2);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-sm);
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+    font: inherit;
+    font-size: var(--kavo-font-size-xs);
+    cursor: pointer;
+  }
+
+  .kavo-toast-close:hover,
+  .kavo-toast-viewport [data-kavo-toast-close]:hover {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  @keyframes kavo-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-toast,
+    .kavo-toast-viewport [data-kavo-toast] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-toast,
+    .kavo-toast-viewport [data-kavo-toast] {
+      border-color: CanvasText;
+    }
+  }
+}

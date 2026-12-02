@@ -1,0 +1,93 @@
+@layer kavo.components {
+  .kavo-combobox-positioner {
+    z-index: var(--kavo-z-popover);
+  }
+
+  .kavo-combobox-label {
+    display: block;
+    margin-block-end: var(--kavo-space-1);
+    color: var(--kavo-color-text-primary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
+  }
+
+  .kavo-combobox-input {
+    min-inline-size: 14rem;
+    padding-block: var(--kavo-space-2);
+    padding-inline: var(--kavo-space-3);
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-primary);
+    font: inherit;
+  }
+
+  .kavo-combobox-input:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-combobox-popup {
+    min-inline-size: 14rem;
+    max-block-size: min(16rem, 50vh);
+    padding: var(--kavo-space-1);
+    overflow: auto;
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface-overlay);
+    color: var(--kavo-color-text-primary);
+    box-shadow: var(--kavo-shadow-lg);
+    font-family: var(--kavo-font-family-sans);
+    outline: none;
+  }
+
+  .kavo-combobox-item {
+    padding: var(--kavo-space-2);
+    border-radius: var(--kavo-radius-sm);
+    font-size: var(--kavo-font-size-sm);
+    cursor: pointer;
+  }
+
+  .kavo-combobox-item:hover,
+  .kavo-combobox-item[data-state='active'] {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-combobox-item[aria-selected='true'] {
+    font-weight: var(--kavo-font-weight-semibold);
+  }
+
+  .kavo-combobox-empty {
+    padding: var(--kavo-space-2);
+    color: var(--kavo-color-text-muted);
+    font-size: var(--kavo-font-size-sm);
+  }
+
+  .kavo-combobox-group {
+    padding-block: var(--kavo-space-1);
+  }
+
+  .kavo-combobox-group-label {
+    padding: var(--kavo-space-1) var(--kavo-space-2);
+    color: var(--kavo-color-text-muted);
+    font-size: var(--kavo-font-size-xs);
+    font-weight: var(--kavo-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--kavo-font-letter-spacing-wide);
+  }
+
+  .kavo-combobox-separator {
+    block-size: 1px;
+    margin-block: var(--kavo-space-1);
+    margin-inline: calc(-1 * var(--kavo-space-1));
+    background: var(--kavo-color-border-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-combobox-input,
+    .kavo-combobox-popup {
+      border-color: ButtonText;
+    }
+  }
+}

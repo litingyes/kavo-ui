@@ -76,6 +76,11 @@ Kernel：
 
 ## Wave 5 — Menu / Listbox / Combobox / Navigation
 
+> 实施记录（2026-12-02）：按 v0.1 范围交付单值/过滤基线。5B 的多选、对象值、scroll arrows、
+> alignItemWithTrigger，5C 的 chips/async/虚拟化，5D 的共享 viewport/嵌套子菜单均未实现，
+> 已在 `base-ui.json` 的 `excludedParts` / `excludedScenarios` 中逐条记录；`covered` 仅表示
+> 范围内场景覆盖。
+
 拆成 5A–5D，独立门禁：
 
 - 5A：collection / typeahead / list navigation / filter；Menu、ContextMenu、Menubar。
@@ -84,6 +89,10 @@ Kernel：
 - 5D：NavigationMenu（delay、共享 viewport、嵌套子菜单、links）。
 
 ## Wave 6 — Toast / Drawer / 终局审计
+
+> 实施记录（2026-12-02）：Toast 交付 add/close/duration/aria-live；Drawer 交付 Dialog 之上的
+> left/right/top/bottom 模态面板。update/promise、priority/limit/dedupe、anchored、swipe、
+> snap points、indent、non-modal、virtual keyboard 均排除并在台账记录。
 
 - 6A：Toast manager（add/close/update/promise、队列、timeout、dedupe、anchored、swipe、aria-live）。
 - 6B：Drawer（swipe、snap points、indent、non-modal、virtual keyboard、RTL）。

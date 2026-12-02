@@ -1,0 +1,28 @@
+@layer kavo.components {
+  .kavo-menubar {
+    display: flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    padding: var(--kavo-space-1);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    font-family: var(--kavo-font-family-sans);
+  }
+
+  .kavo-menubar .kavo-menu-trigger {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .kavo-menubar .kavo-menu-trigger:hover,
+  .kavo-menubar .kavo-menu-trigger[data-state='open'] {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-menubar {
+      border-color: CanvasText;
+    }
+  }
+}

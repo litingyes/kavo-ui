@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "navigation-menu",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Navigation Menu",
+    "category": "navigation",
+    "summary": "A site navigation menu with hover/click panels.",
+    "tags": ["navigation", "nav", "links"]
+  },
+  "intent": {
+    "useWhen": ["Top-level site navigation", "Grouped links in a header"],
+    "avoidWhen": ["Application command menus — use Menubar", "A single dropdown — use Menu"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "NavigationMenu",
+    "primitive": "@kavo-ui/primitives/navigation-menu",
+    "source": "packages/react/src/components/navigation-menu/navigation-menu.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Native nav with a label."
+    },
+    {
+      "name": "List",
+      "required": true,
+      "description": "Native list."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "List item with a value."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Button with aria-expanded and aria-controls."
+    },
+    {
+      "name": "Content",
+      "required": true,
+      "description": "Region labelled by the trigger."
+    },
+    {
+      "name": "Link",
+      "required": false,
+      "description": "Native anchor."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "navigation-menu.trigger",
+      "description": "Triggers expose aria-expanded and controls; click opens a named region.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["navigation-menu.trigger"]
+    },
+    {
+      "id": "navigation-menu.hover",
+      "description": "Hover opens the panel and leaving closes it.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["navigation-menu.hover"]
+    },
+    {
+      "id": "navigation-menu.keyboard",
+      "description": "Arrow keys rove between triggers; Escape closes.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["navigation-menu.keyboard"]
+    },
+    {
+      "id": "navigation-menu.link",
+      "description": "Links stay native anchors and close the panel.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["navigation-menu.link"]
+    },
+    {
+      "id": "navigation-menu.styles",
+      "description": "Styled parts expose kavo-navigation-menu classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["navigation-menu.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus"],
+    "data": ["desktop"]
+  },
+  "accessibility": {
+    "pattern": "navigation menu",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "action": "Move to the next trigger."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Move to the previous trigger."
+      },
+      {
+        "key": "Escape",
+        "action": "Close the panel."
+      }
+    ],
+    "notes": [
+      "Use native nav, ul/li and anchors.",
+      "Content panels are regions named by their trigger.",
+      "Mobile disclosure navigation is not covered."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface-overlay", "color.border-subtle", "color.focus-ring", "z.popover"],
+    "dataAttributes": ["data-state", "data-value"]
+  },
+  "relationships": {
+    "related": ["menubar", "menu"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/navigation-menu/navigation-menu.stories.tsx",
+    "stories": ["Default", "Open"],
+    "testFiles": [
+      "packages/primitives/src/navigation-menu/contract.test.ts",
+      "packages/react/src/unstyled/navigation-menu/navigation-menu.test.tsx",
+      "packages/react/src/components/navigation-menu/navigation-menu.test.tsx"
+    ],
+    "tests": [
+      "navigation-menu.trigger",
+      "navigation-menu.hover",
+      "navigation-menu.keyboard",
+      "navigation-menu.link",
+      "navigation-menu.styles"
+    ],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

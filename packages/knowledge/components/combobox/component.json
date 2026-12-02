@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "combobox",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Combobox",
+    "category": "form",
+    "summary": "An input with a filtered listbox for choosing one option.",
+    "tags": ["search", "listbox", "filter"]
+  },
+  "intent": {
+    "useWhen": ["Searching people or environments", "Single-select type-ahead"],
+    "avoidWhen": [
+      "A fixed option list — use Select",
+      "Multiple selection — use a multi-select pattern"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Combobox",
+    "primitive": "@kavo-ui/primitives/combobox",
+    "source": "packages/react/src/components/combobox/combobox.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns value, open state and filter text."
+    },
+    {
+      "name": "Label",
+      "required": false,
+      "description": "Linked label."
+    },
+    {
+      "name": "Input",
+      "required": true,
+      "description": "Role=combobox with aria-activedescendant."
+    },
+    {
+      "name": "Trigger",
+      "required": false,
+      "description": "Open options button."
+    },
+    {
+      "name": "Clear",
+      "required": false,
+      "description": "Clear the value."
+    },
+    {
+      "name": "Portal",
+      "required": false,
+      "description": "Renders the popup at the document edge."
+    },
+    {
+      "name": "Positioner",
+      "required": false,
+      "description": "Anchors the popup."
+    },
+    {
+      "name": "Popup",
+      "required": true,
+      "description": "Role=listbox."
+    },
+    {
+      "name": "List",
+      "required": false,
+      "description": "List wrapper."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "Role=option."
+    },
+    {
+      "name": "Empty",
+      "required": false,
+      "description": "Status region for no results."
+    },
+    {
+      "name": "Group",
+      "required": false,
+      "description": "Role=group."
+    },
+    {
+      "name": "GroupLabel",
+      "required": false,
+      "description": "Group label."
+    },
+    {
+      "name": "Separator",
+      "required": false,
+      "description": "Decorative separator."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "combobox.input",
+      "description": "The input exposes role=combobox, aria-autocomplete=list and aria-controls.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["combobox.input"]
+    },
+    {
+      "id": "combobox.filter",
+      "description": "Typing filters visible options and opens the listbox.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["combobox.filter"]
+    },
+    {
+      "id": "combobox.keyboard",
+      "description": "Arrow keys set aria-activedescendant; Enter selects.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["combobox.keyboard"]
+    },
+    {
+      "id": "combobox.item",
+      "description": "Options expose role=option and aria-selected; clicking updates the input.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["combobox.item"]
+    },
+    {
+      "id": "combobox.clear",
+      "description": "Clear resets the value and input text.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["combobox.clear"]
+    },
+    {
+      "id": "combobox.styles",
+      "description": "Styled parts expose kavo-combobox classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["combobox.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "typing", "filtering", "disabled"],
+    "data": ["selected", "empty", "grouped"]
+  },
+  "accessibility": {
+    "pattern": "combobox",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowDown",
+        "action": "Open the listbox or move the active option down."
+      },
+      {
+        "key": "ArrowUp",
+        "action": "Move the active option up."
+      },
+      {
+        "key": "Enter",
+        "action": "Select the active option."
+      },
+      {
+        "key": "Escape",
+        "action": "Close the listbox."
+      }
+    ],
+    "notes": ["The input keeps focus; use aria-activedescendant.", "Provide a label or aria-label."]
+  },
+  "design": {
+    "tokens": ["color.border-control", "color.focus-ring", "color.surface-overlay", "z.popover"],
+    "dataAttributes": ["data-state", "data-value", "data-active"]
+  },
+  "relationships": {
+    "related": ["autocomplete", "select"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/combobox/combobox.stories.tsx",
+    "stories": ["Default", "Groups", "Open"],
+    "testFiles": [
+      "packages/primitives/src/combobox/contract.test.ts",
+      "packages/react/src/unstyled/combobox/combobox.test.tsx",
+      "packages/react/src/components/combobox/combobox.test.tsx"
+    ],
+    "tests": [
+      "combobox.input",
+      "combobox.filter",
+      "combobox.keyboard",
+      "combobox.item",
+      "combobox.clear",
+      "combobox.styles"
+    ],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

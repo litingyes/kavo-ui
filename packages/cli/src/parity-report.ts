@@ -15,6 +15,10 @@ function countText(value: ParityCounts): string {
 }
 
 function noteFor(entry: ParityEntry): string {
+  if (entry.status === 'covered') {
+    const excluded = entry.excludedScenarios.length + entry.excludedParts.length;
+    return excluded > 0 ? `${excluded} deliberate exclusion(s) — see ledger` : '—';
+  }
   const candidates = [
     entry.gaps[0],
     entry.notes,

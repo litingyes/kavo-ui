@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "select",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Select",
+    "category": "form",
+    "summary": "A button trigger and listbox for choosing one option from a known set.",
+    "tags": ["choice", "listbox", "form"]
+  },
+  "intent": {
+    "useWhen": ["Choosing one option from a known set", "Compact settings and filters"],
+    "avoidWhen": ["Free-text search — use Combobox", "Multiple selection — use CheckboxGroup"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Select",
+    "primitive": "@kavo-ui/primitives/select",
+    "source": "packages/react/src/components/select/select.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns value, open state and item labels."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Role=combobox button with expanded state."
+    },
+    {
+      "name": "Value",
+      "required": false,
+      "description": "Selected label or placeholder."
+    },
+    {
+      "name": "Icon",
+      "required": false,
+      "description": "Decorative indicator."
+    },
+    {
+      "name": "Portal",
+      "required": false,
+      "description": "Renders the popup at the document edge."
+    },
+    {
+      "name": "Positioner",
+      "required": false,
+      "description": "Anchors the popup."
+    },
+    {
+      "name": "Popup",
+      "required": true,
+      "description": "Role=listbox."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "Role=option."
+    },
+    {
+      "name": "ItemIndicator",
+      "required": false,
+      "description": "Decorative selected check."
+    },
+    {
+      "name": "Group",
+      "required": false,
+      "description": "Role=group."
+    },
+    {
+      "name": "GroupLabel",
+      "required": false,
+      "description": "Group label."
+    },
+    {
+      "name": "Separator",
+      "required": false,
+      "description": "Decorative separator."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "select.trigger",
+      "description": "The trigger exposes role=combobox, aria-expanded and aria-controls.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["select.trigger"]
+    },
+    {
+      "id": "select.item",
+      "description": "Options expose role=option and aria-selected; selecting closes and updates the value.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["select.item"]
+    },
+    {
+      "id": "select.keyboard",
+      "description": "Arrow keys move the active option; Enter selects; Escape closes.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["select.keyboard"]
+    },
+    {
+      "id": "select.disabled",
+      "description": "Disabled prevents opening.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select.disabled"]
+    },
+    {
+      "id": "select.styles",
+      "description": "Styled parts expose kavo-select classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["select.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus", "disabled"],
+    "data": ["selected", "disabled", "grouped"]
+  },
+  "accessibility": {
+    "pattern": "combobox",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Open the listbox or select the active option."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Move to the next option."
+      },
+      {
+        "key": "ArrowUp",
+        "action": "Move to the previous option."
+      },
+      {
+        "key": "Home",
+        "action": "Move to the first option."
+      },
+      {
+        "key": "End",
+        "action": "Move to the last option."
+      },
+      {
+        "key": "Escape",
+        "action": "Close the listbox."
+      }
+    ],
+    "notes": [
+      "Provide an accessible name on the trigger.",
+      "Use Combobox when the user needs to type to filter."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-control", "color.focus-ring", "color.surface-overlay"],
+    "dataAttributes": ["data-state", "data-value", "data-disabled"]
+  },
+  "relationships": {
+    "related": ["combobox", "menu"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/select/select.stories.tsx",
+    "stories": ["Default", "Groups", "Disabled", "Open"],
+    "testFiles": [
+      "packages/primitives/src/select/contract.test.ts",
+      "packages/react/src/unstyled/select/select.test.tsx",
+      "packages/react/src/components/select/select.test.tsx"
+    ],
+    "tests": [
+      "select.trigger",
+      "select.item",
+      "select.keyboard",
+      "select.disabled",
+      "select.styles"
+    ],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

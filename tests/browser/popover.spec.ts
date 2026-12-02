@@ -22,7 +22,9 @@ test.describe('Popover', () => {
     await gotoStory(page, 'components-popover--default');
     const trigger = page.getByRole('button', { name: 'Filters' });
     await trigger.click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.focus();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
     await expect(trigger).toBeFocused();

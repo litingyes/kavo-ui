@@ -4,9 +4,11 @@
 
 Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
 
-> 当前状态：**Base UI Parity Program 进行中（Wave 0–4 已完成）**。37 个组件与 4 个工具中已覆盖
-> 27 个组件；Wave 5 将继续 Menu/Select/Combobox 等复合组件。覆盖台账见
-> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)。
+> 当前状态：**Base UI Parity Program 完成（Wave 0–6）**。37 个组件全部 `covered`，4 个工具中 1 个
+> `covered`、3 个有意排除；`pnpm kavo parity --strict` 为 0 planned / 0 partial。每个组件仍保持
+> beta/experimental，stable 需要人工 VoiceOver 证据。覆盖台账见
+> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)，范围与排除项见
+> [`docs/parity/base-ui.zh.md`](docs/parity/base-ui.zh.md)。
 
 ## 四层模型
 
@@ -41,26 +43,27 @@ pnpm kavo list
 pnpm kavo inspect dialog
 pnpm kavo search "confirmation"
 pnpm kavo validate --trace
-pnpm kavo parity
+pnpm kavo parity --strict
 pnpm kavo parity --missing
 ```
 
-## 验证状态（Wave 0–4）
+## 验证状态（Wave 0–6）
 
-| 项               | 结果                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------- |
-| TypeScript       | `tsc --noEmit` 通过                                                                          |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                              |
-| Vitest           | 386 tests / 83 files                                                                         |
-| Playwright       | 708 tests：678 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）               |
-| axe              | 87 个组件级扫描（light/dark）零 violation                                                    |
-| ARIA snapshot    | 19 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard 等 |
-| Knowledge trace  | 21 components + 1 pattern；115 个 must 行为，0 missing                                       |
-| Token            | 200 tokens，含 light/dark 对比度测试                                                         |
-| Base UI parity   | 20 covered / 1 partial / 16 planned；`pnpm kavo parity`                                      |
+| 项               | 结果                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TypeScript       | `tsc --noEmit` 通过                                                                                                                              |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                  |
+| Vitest           | 514 tests / 130 files                                                                                                                            |
+| Playwright       | 1148 tests：1118 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                 |
+| axe              | 141 个组件级扫描（light/dark）零 violation                                                                                                       |
+| ARIA snapshot    | 25 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu、Combobox、NavigationMenu、Toast、Drawer |
+| Knowledge trace  | 37 components + 1 pattern；240 个行为（183 个 must），0 missing                                                                                  |
+| Token            | 207 tokens，含 light/dark 对比度测试                                                                                                             |
+| Base UI parity   | 37 covered / 0 partial / 0 planned；`pnpm kavo parity --strict`                                                                                  |
 
-人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。Parity 组件按台账逐波推进，
-每个组件在波次门禁前保持 experimental。
+人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta/experimental**，不标 stable。`covered` 表示
+台账范围内 parts/scenarios 已覆盖；子菜单、多选/chips、async、toast 优先级/去重、drawer swipe/snap
+等排除项逐条记录在台账，不静默略过。
 
 ## 设计原则
 

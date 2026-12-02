@@ -189,3 +189,61 @@ test('preview card accessible tree', async ({ page }) => {
         - paragraph: Mathematician and writer, known for the first published algorithm.
     `);
 });
+
+test('select accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-select--open');
+  await expect(page.getByRole('listbox')).toMatchAriaSnapshot(`
+      - listbox:
+        - option "Free" [selected]
+        - option "Pro"
+    `);
+});
+
+test('menu accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-menu--open');
+  await expect(page.getByRole('menu')).toMatchAriaSnapshot(`
+      - menu:
+        - menuitem "Rename"
+        - menuitem "Duplicate"
+    `);
+});
+
+test('combobox accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-combobox--open');
+  await expect(page.getByRole('listbox')).toMatchAriaSnapshot(`
+      - listbox:
+        - option "Ada Lovelace"
+        - option "Grace Hopper"
+    `);
+});
+
+test('navigation menu accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-navigationmenu--open');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toMatchAriaSnapshot(`
+      - navigation "Main":
+        - list:
+          - listitem:
+            - button "Products" [expanded]
+          - listitem:
+            - button "Docs"
+    `);
+});
+
+test('toast accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-toast--open');
+  await expect(page.getByRole('status')).toMatchAriaSnapshot(`
+      - status:
+        - text: Saved Your changes were saved.
+        - button "Dismiss notification": Dismiss
+    `);
+});
+
+test('drawer accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-drawer--open');
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toMatchAriaSnapshot(`
+      - dialog "Settings":
+        - heading "Settings" [level=2]
+        - paragraph: Adjust your workspace preferences.
+        - button "Close"
+    `);
+});

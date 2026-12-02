@@ -67,21 +67,33 @@ The catalog is expanding under the Base UI parity program. `pnpm kavo list` and
 | `form`                    | field registration, validation, server errors |
 | `field`                   | label + description + error + control wiring  |
 | `input`                   | single-line text/email/password/search        |
+| `select`                  | one option from a known set                   |
+| `menu`                    | command menus, row actions, checkbox/radio    |
+| `context-menu`            | right-click / Shift+F10 actions               |
+| `menubar`                 | application menu bar                          |
+| `combobox`                | filtered single-select with a text input      |
+| `autocomplete`            | type-ahead suggestions                        |
+| `navigation-menu`         | site navigation with hover/click panels       |
+| `toast`                   | transient status feedback                     |
+| `drawer`                  | modal edge panel / bottom sheet               |
 | `tabs`                    | related panels, settings sections             |
 | `dialog`                  | focused forms, confirmations, modal content   |
 | `confirmation` (pattern)  | destructive/irreversible confirmation         |
 
 ## Base UI parity
 
-Kavo covers Base UI's component scenarios (37 components + 4 utilities) without adopting Base UI's
-public API. Check the ledger before claiming a scenario is unavailable:
+Kavo covers Base UI's in-scope component scenarios (37 components + 4 utilities) without adopting
+Base UI's public API. Check the ledger before claiming a scenario is unavailable:
 
 ```bash
 pnpm kavo parity --missing
-pnpm kavo parity --wave 1
+pnpm kavo parity --wave 5
 ```
 
-- `covered` means the Kavo component, tests and stories exist.
+- `covered` means the Kavo component, tests and stories exist and all **in-scope** parts/scenarios
+  are covered. Read `excludedParts` / `excludedScenarios` before promising a feature: submenus,
+  multi-select/chips, async search, toast priority/dedupe and drawer swipe/snap are deliberately
+  out of v0.1 scope.
 - `partial` lists concrete gaps; do not reimplement around them silently.
 - `excluded` has a reason; do not add `render`/`asChild` to work around it.
 

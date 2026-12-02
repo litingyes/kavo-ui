@@ -1,3 +1,4 @@
+/* oxlint-disable eslint/max-lines -- Dialog verbosity comes from the part surface and ARIA contract. */
 import type { DataAttributes } from '@kavo-ui/core';
 import { composeEventHandlers } from '@kavo-ui/core';
 import {
@@ -157,15 +158,17 @@ DialogTrigger.displayName = 'Dialog.Trigger';
 export interface DialogPortalProps {
   children?: React.ReactNode;
   container?: HTMLElement | null;
+  keepMounted?: boolean;
 }
 
 export function DialogPortal({
   children,
   container,
+  keepMounted = false,
 }: DialogPortalProps): React.ReactElement | null {
   const { state, present } = useDialogContext('Dialog.Portal');
 
-  if (!isDialogPresent({ open: state.open, present })) return null;
+  if (!keepMounted && !isDialogPresent({ open: state.open, present })) return null;
 
   return <Portal container={container}>{children}</Portal>;
 }

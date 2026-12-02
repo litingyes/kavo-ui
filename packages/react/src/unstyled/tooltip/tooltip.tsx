@@ -169,7 +169,7 @@ export const TooltipPositioner = React.forwardRef<HTMLDivElement, TooltipPositio
           insetInlineStart: 0,
           insetBlockStart: 0,
           transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-          visibility: position.positioned ? 'visible' : 'hidden',
+          opacity: position.positioned ? 1 : 0,
         }}
         {...props}
       />

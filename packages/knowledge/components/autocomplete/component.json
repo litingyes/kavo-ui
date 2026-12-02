@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "autocomplete",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Autocomplete",
+    "category": "form",
+    "summary": "A filtered combobox for type-ahead suggestions.",
+    "tags": ["autocomplete", "search", "suggestions"]
+  },
+  "intent": {
+    "useWhen": ["City, tag or user suggestions", "Type-ahead search over a known list"],
+    "avoidWhen": ["A fixed option list — use Select", "A command search — use Combobox"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Autocomplete",
+    "primitive": "@kavo-ui/primitives/combobox",
+    "source": "packages/react/src/components/autocomplete/autocomplete.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Shared with Combobox."
+    },
+    {
+      "name": "Input",
+      "required": true,
+      "description": "Role=combobox input."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "Role=option suggestion."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "autocomplete.alias",
+      "description": "Autocomplete shares the Combobox contract and filtering behavior.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["autocomplete.alias"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "typing"],
+    "data": ["suggestions"]
+  },
+  "accessibility": {
+    "pattern": "combobox",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowDown",
+        "action": "Move the active suggestion down."
+      },
+      {
+        "key": "Enter",
+        "action": "Select the active suggestion."
+      }
+    ],
+    "notes": [
+      "Autocomplete is a filtered Combobox; the parts and ARIA contract are identical.",
+      "Use Combobox when the popup includes commands."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-control", "color.focus-ring", "z.popover"],
+    "dataAttributes": ["data-state", "data-value"]
+  },
+  "relationships": {
+    "related": ["combobox", "select"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/autocomplete/autocomplete.stories.tsx",
+    "stories": ["Default", "Open"],
+    "testFiles": ["packages/react/src/components/autocomplete/autocomplete.test.tsx"],
+    "tests": ["autocomplete.alias"],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

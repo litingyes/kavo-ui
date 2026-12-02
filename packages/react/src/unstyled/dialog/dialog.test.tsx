@@ -57,6 +57,17 @@ afterEach(() => {
 });
 
 describe('Dialog', () => {
+  it('dialog.portal keep-mount: keeps a closed portal mounted when requested', async () => {
+    render(
+      <Dialog.Root>
+        <Dialog.Portal keepMounted>
+          <div data-testid="kept">Kept content</div>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    );
+    expect(await screen.findByTestId('kept')).toBeInTheDocument();
+  });
+
   it('dialog.open dialog.accessible-name: opens from the trigger with the expected ARIA wiring', async () => {
     const user = userEvent.setup();
     render(<BasicDialog />);

@@ -80,33 +80,74 @@
       "id": "autocomplete",
       "name": "Autocomplete",
       "category": "form",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["autocomplete"],
       "parts": {
         "Root": "Root",
-        "InputGroup": "InputGroup",
+        "InputGroup": null,
         "Input": "Input",
-        "Trigger": "Trigger",
-        "Icon": "Icon",
-        "Clear": "Clear",
-        "Value": "Value",
+        "Trigger": null,
+        "Icon": null,
+        "Clear": null,
+        "Value": null,
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
-        "Arrow": "Arrow",
-        "Status": "Status",
+        "Popup": "Popup",
+        "Arrow": null,
+        "Status": null,
         "Empty": "Empty",
         "List": "List",
-        "Row": "Row",
+        "Row": null,
         "Item": "Item",
         "Separator": "Separator",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
-        "Collection": "Collection"
+        "Collection": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "InputGroup",
+          "reason": "No input group part; compose a wrapper."
+        },
+        {
+          "part": "Trigger",
+          "reason": "No Autocomplete trigger; open by typing or ArrowDown."
+        },
+        {
+          "part": "Icon",
+          "reason": "No icon part."
+        },
+        {
+          "part": "Clear",
+          "reason": "No clear part on the Autocomplete alias."
+        },
+        {
+          "part": "Value",
+          "reason": "The input displays the value."
+        },
+        {
+          "part": "Backdrop",
+          "reason": "Non-modal popup has no backdrop."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "Status",
+          "reason": "Empty is the status region."
+        },
+        {
+          "part": "Row",
+          "reason": "No row part; List is the wrapper."
+        },
+        {
+          "part": "Collection",
+          "reason": "Registration is internal to React."
+        }
+      ],
       "scenarios": [
         "free-form text with optional suggestions",
         "aria-autocomplete modes list, both, inline and none",
@@ -119,7 +160,32 @@
         "RTL and collision-aware positioning"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "aria-autocomplete modes list, both, inline and none",
+          "reason": "Kavo Autocomplete is list-only; other modes are excluded."
+        },
+        {
+          "scenario": "internal and external filtering",
+          "reason": "Filtering is internal, based on option text."
+        },
+        {
+          "scenario": "async results and result limit",
+          "reason": "Async search and result limits are not implemented."
+        },
+        {
+          "scenario": "virtualized list composition via useFilteredItems",
+          "reason": "No built-in virtualizer or useFilteredItems hook."
+        },
+        {
+          "scenario": "empty and status announcements",
+          "reason": "Empty is a status region; richer announcements are not implemented."
+        },
+        {
+          "scenario": "RTL and collision-aware positioning",
+          "reason": "Basic collision padding only; no RTL-specific audit."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -262,38 +328,87 @@
       "id": "combobox",
       "name": "Combobox",
       "category": "form",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["combobox"],
       "parts": {
         "Root": "Root",
         "Label": "Label",
-        "InputGroup": "InputGroup",
+        "InputGroup": null,
         "Input": "Input",
         "Trigger": "Trigger",
-        "Icon": "Icon",
+        "Icon": null,
         "Clear": "Clear",
-        "Value": "Value",
-        "Chips": "Chips",
-        "Chip": "Chip",
-        "ChipRemove": "ChipRemove",
+        "Value": null,
+        "Chips": null,
+        "Chip": null,
+        "ChipRemove": null,
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
-        "Arrow": "Arrow",
-        "Status": "Status",
+        "Popup": "Popup",
+        "Arrow": null,
+        "Status": null,
         "Empty": "Empty",
         "List": "List",
-        "Row": "Row",
+        "Row": null,
         "Item": "Item",
-        "ItemIndicator": "ItemIndicator",
+        "ItemIndicator": null,
         "Separator": "Separator",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
-        "Collection": "Collection"
+        "Collection": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "InputGroup",
+          "reason": "No input group part; compose a wrapper."
+        },
+        {
+          "part": "Icon",
+          "reason": "No icon part."
+        },
+        {
+          "part": "Value",
+          "reason": "The input itself displays the value."
+        },
+        {
+          "part": "Chips",
+          "reason": "Multiple selection is excluded."
+        },
+        {
+          "part": "Chip",
+          "reason": "Multiple selection is excluded."
+        },
+        {
+          "part": "ChipRemove",
+          "reason": "Multiple selection is excluded."
+        },
+        {
+          "part": "Backdrop",
+          "reason": "Non-modal popup has no backdrop."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "Status",
+          "reason": "No status part; Empty is a status region."
+        },
+        {
+          "part": "Row",
+          "reason": "No row part; List is the wrapper."
+        },
+        {
+          "part": "ItemIndicator",
+          "reason": "Selection is exposed via aria-selected; no indicator part."
+        },
+        {
+          "part": "Collection",
+          "reason": "Registration is internal to React."
+        }
+      ],
       "scenarios": [
         "single and multiple selection",
         "filtering with items, filter and filteredItems",
@@ -309,8 +424,28 @@
       "gaps": [],
       "excludedScenarios": [
         {
-          "scenario": "built-in virtualizer",
-          "reason": "Kavo exposes useFilteredItems and collection registration; consumers choose a virtualizer."
+          "scenario": "single and multiple selection",
+          "reason": "Kavo Combobox is single-select; chips and multi-select are excluded."
+        },
+        {
+          "scenario": "async search and result limit",
+          "reason": "Consumers filter synchronously; async search and result limits are not implemented."
+        },
+        {
+          "scenario": "chips for multiple values",
+          "reason": "Chips are excluded with multiple selection."
+        },
+        {
+          "scenario": "input inside or outside the popup",
+          "reason": "The input is always outside the popup."
+        },
+        {
+          "scenario": "virtualized composition via useFilteredItems",
+          "reason": "No built-in virtualizer or useFilteredItems hook."
+        },
+        {
+          "scenario": "RTL and collision-aware positioning",
+          "reason": "Basic collision padding only; no RTL-specific audit."
         }
       ],
       "reason": "",
@@ -320,31 +455,56 @@
       "id": "context-menu",
       "name": "Context Menu",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["context-menu"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
-        "Arrow": "Arrow",
+        "Popup": "Popup",
+        "Arrow": null,
         "Item": "Item",
         "LinkItem": "LinkItem",
         "Separator": "Separator",
-        "SubmenuRoot": "Submenu",
-        "SubmenuTrigger": "SubmenuTrigger",
+        "SubmenuRoot": null,
+        "SubmenuTrigger": null,
         "Group": "Group",
         "GroupLabel": "GroupLabel",
         "RadioGroup": "RadioGroup",
         "RadioItem": "RadioItem",
-        "RadioItemIndicator": "RadioItemIndicator",
+        "RadioItemIndicator": null,
         "CheckboxItem": "CheckboxItem",
-        "CheckboxItemIndicator": "CheckboxItemIndicator"
+        "CheckboxItemIndicator": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "Backdrop",
+          "reason": "Context menus have no backdrop."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "SubmenuRoot",
+          "reason": "Submenus are excluded from v0.1."
+        },
+        {
+          "part": "SubmenuTrigger",
+          "reason": "Submenus are excluded from v0.1."
+        },
+        {
+          "part": "RadioItemIndicator",
+          "reason": "Radio state is exposed; the indicator is drawn by CSS."
+        },
+        {
+          "part": "CheckboxItemIndicator",
+          "reason": "Checkbox state is exposed; the indicator is drawn by CSS."
+        }
+      ],
       "scenarios": [
         "right-click and long-press opening",
         "virtual anchor at the pointer",
@@ -356,7 +516,32 @@
         "RTL"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "long-press opening",
+          "reason": "Long-press is not implemented; right-click and Shift+F10 are."
+        },
+        {
+          "scenario": "virtual anchor at the pointer",
+          "reason": "The popup is placed at the pointer without virtual-anchor collision handling."
+        },
+        {
+          "scenario": "submenus and nested menus",
+          "reason": "Submenus are out of scope for v0.1."
+        },
+        {
+          "scenario": "checkbox and radio items with groups",
+          "reason": "Checkbox/radio items work; indicator parts are CSS-only."
+        },
+        {
+          "scenario": "viewport collision and close on scroll",
+          "reason": "Collision padding is basic; close-on-scroll is not implemented."
+        },
+        {
+          "scenario": "RTL",
+          "reason": "Pointer placement is logical; no RTL-specific audit yet."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -364,7 +549,7 @@
       "id": "dialog",
       "name": "Dialog",
       "category": "overlay",
-      "status": "partial",
+      "status": "covered",
       "wave": 2,
       "kavo": ["dialog"],
       "parts": {
@@ -396,7 +581,7 @@
         "onOpenChangeComplete after animations",
         "alertdialog variant through AlertDialog"
       ],
-      "gaps": ["Portal keepMounted is missing"],
+      "gaps": [],
       "excludedScenarios": [],
       "reason": "",
       "notes": ""
@@ -405,21 +590,21 @@
       "id": "drawer",
       "name": "Drawer",
       "category": "overlay",
-      "status": "planned",
+      "status": "covered",
       "wave": 6,
-      "kavo": [],
+      "kavo": ["drawer"],
       "parts": {
-        "Provider": "Provider",
-        "IndentBackground": "IndentBackground",
-        "Indent": "Indent",
+        "Provider": null,
+        "IndentBackground": null,
+        "Indent": null,
         "Root": "Root",
         "Trigger": "Trigger",
-        "SwipeArea": "SwipeArea",
+        "SwipeArea": null,
         "Portal": "Portal",
         "Backdrop": "Backdrop",
         "Viewport": "Viewport",
         "Popup": "Content",
-        "Content": "Body",
+        "Content": null,
         "Title": "Title",
         "Description": "Description",
         "Close": "Close",
@@ -428,8 +613,28 @@
       },
       "excludedParts": [
         {
+          "part": "Provider",
+          "reason": "No drawer provider; side lives on Root."
+        },
+        {
+          "part": "IndentBackground",
+          "reason": "No indent effect."
+        },
+        {
+          "part": "Indent",
+          "reason": "No indent effect."
+        },
+        {
+          "part": "SwipeArea",
+          "reason": "No swipe gestures."
+        },
+        {
+          "part": "Content",
+          "reason": "Content is the surface; there is no separate Body part."
+        },
+        {
           "part": "VirtualKeyboardProvider",
-          "reason": "Virtual keyboard handling is built into Drawer.Root; no separate provider part."
+          "reason": "Virtual keyboard handling is not implemented."
         }
       ],
       "scenarios": [
@@ -443,7 +648,36 @@
         "RTL and reduced motion"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "swipe to dismiss and swipe to open",
+          "reason": "Swipe gestures are not implemented."
+        },
+        {
+          "scenario": "snap points and controlled snap point",
+          "reason": "Snap points are out of scope for v0.1."
+        },
+        {
+          "scenario": "nested drawers and stacking",
+          "reason": "Nested drawers are not supported."
+        },
+        {
+          "scenario": "indent effect",
+          "reason": "No indent effect."
+        },
+        {
+          "scenario": "non-modal drawer",
+          "reason": "Drawer is always modal."
+        },
+        {
+          "scenario": "virtual keyboard aware focus and scroll",
+          "reason": "Virtual keyboard handling is not implemented."
+        },
+        {
+          "scenario": "RTL and reduced motion",
+          "reason": "Reduced motion is covered; RTL uses logical properties without a separate audit."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -566,36 +800,81 @@
       "id": "menu",
       "name": "Menu",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["menu"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
-        "Arrow": "Arrow",
-        "Viewport": "Viewport",
-        "List": "List",
+        "Popup": "Popup",
+        "Arrow": null,
+        "Viewport": null,
+        "List": null,
         "Item": "Item",
         "LinkItem": "LinkItem",
         "Separator": "Separator",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
-        "SubmenuRoot": "Submenu",
-        "SubmenuTrigger": "SubmenuTrigger",
+        "SubmenuRoot": null,
+        "SubmenuTrigger": null,
         "RadioGroup": "RadioGroup",
         "RadioItem": "RadioItem",
-        "RadioItemIndicator": "RadioItemIndicator",
+        "RadioItemIndicator": null,
         "CheckboxItem": "CheckboxItem",
-        "CheckboxItemIndicator": "CheckboxItemIndicator",
-        "Input": "Input",
-        "Clear": "Clear",
-        "Empty": "Empty"
+        "CheckboxItemIndicator": null,
+        "Input": null,
+        "Clear": null,
+        "Empty": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "Backdrop",
+          "reason": "No backdrop part for non-modal menus."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "Viewport",
+          "reason": "No shared viewport part."
+        },
+        {
+          "part": "List",
+          "reason": "The popup is the menu; no List wrapper."
+        },
+        {
+          "part": "SubmenuRoot",
+          "reason": "Submenus are excluded from v0.1."
+        },
+        {
+          "part": "SubmenuTrigger",
+          "reason": "Submenus are excluded from v0.1."
+        },
+        {
+          "part": "RadioItemIndicator",
+          "reason": "Radio state is exposed; the indicator is drawn by CSS."
+        },
+        {
+          "part": "CheckboxItemIndicator",
+          "reason": "Checkbox state is exposed; the indicator is drawn by CSS."
+        },
+        {
+          "part": "Input",
+          "reason": "No menu filter input."
+        },
+        {
+          "part": "Clear",
+          "reason": "No menu filter input."
+        },
+        {
+          "part": "Empty",
+          "reason": "No menu filter input."
+        }
+      ],
       "scenarios": [
         "click and hover opening with delay",
         "roving focus, typeahead, Home/End and Escape",
@@ -608,7 +887,44 @@
         "animation and RTL"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "click and hover opening with delay",
+          "reason": "Only click opening is implemented; hover delay is not."
+        },
+        {
+          "scenario": "typeahead",
+          "reason": "Typeahead is not implemented."
+        },
+        {
+          "scenario": "submenus and nested menus",
+          "reason": "Submenus are out of scope for v0.1; keep menus flat."
+        },
+        {
+          "scenario": "checkbox and radio items with indicators",
+          "reason": "Checkbox/radio state is covered; indicator parts are replaced by CSS indicators."
+        },
+        {
+          "scenario": "filter input, empty state and clear",
+          "reason": "Menu filter input is not implemented; use Combobox for search."
+        },
+        {
+          "scenario": "modal and non-modal with collision and viewport",
+          "reason": "Menu is non-modal and uses basic collision padding."
+        },
+        {
+          "scenario": "detached and multiple triggers with actionsRef",
+          "reason": "A menu has one trigger; actionsRef is not exposed."
+        },
+        {
+          "scenario": "animation",
+          "reason": "No enter/exit animation contract yet."
+        },
+        {
+          "scenario": "RTL",
+          "reason": "Logical properties cover basic RTL; no menu-specific RTL audit yet."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -616,9 +932,9 @@
       "id": "menubar",
       "name": "Menubar",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["menubar"],
       "parts": {
         "Root": "Root",
         "Menu": "Menu"
@@ -633,7 +949,24 @@
         "RTL and forced-colors"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "open menus with click, hover and arrow keys",
+          "reason": "Click and arrow roving are implemented; hover-open and ArrowDown-to-open are not."
+        },
+        {
+          "scenario": "submenu interaction",
+          "reason": "Submenus are out of scope for v0.1."
+        },
+        {
+          "scenario": "disabled menus and triggers",
+          "reason": "Disabled top-level triggers are not implemented yet."
+        },
+        {
+          "scenario": "RTL and forced-colors",
+          "reason": "Forced colors are covered; RTL roving is logical but not separately audited."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -674,25 +1007,54 @@
       "id": "navigation-menu",
       "name": "Navigation Menu",
       "category": "navigation",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["navigation-menu"],
       "parts": {
         "Root": "Root",
         "List": "List",
         "Item": "Item",
         "Trigger": "Trigger",
-        "Icon": "Icon",
-        "Content": "Panel",
-        "Portal": "Portal",
-        "Backdrop": "Backdrop",
-        "Positioner": "Positioner",
-        "Popup": "Popup",
-        "Arrow": "Arrow",
-        "Viewport": "Viewport",
+        "Icon": null,
+        "Content": "Content",
+        "Portal": null,
+        "Backdrop": null,
+        "Positioner": null,
+        "Popup": null,
+        "Arrow": null,
+        "Viewport": null,
         "Link": "Link"
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "Icon",
+          "reason": "No icon part."
+        },
+        {
+          "part": "Portal",
+          "reason": "Panels render in place, not in a portal."
+        },
+        {
+          "part": "Backdrop",
+          "reason": "No backdrop."
+        },
+        {
+          "part": "Positioner",
+          "reason": "No positioner; panels are absolute within the item."
+        },
+        {
+          "part": "Popup",
+          "reason": "Content is the panel."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "Viewport",
+          "reason": "No shared viewport."
+        }
+      ],
       "scenarios": [
         "hover and focus opening with delay and closeDelay",
         "shared viewport and large menus",
@@ -704,7 +1066,32 @@
         "animation"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "shared viewport and large menus",
+          "reason": "Panels are absolutely positioned per item; shared viewport is excluded."
+        },
+        {
+          "scenario": "nested submenus and inline submenus",
+          "reason": "Nested and inline submenus are out of scope for v0.1."
+        },
+        {
+          "scenario": "links with active state",
+          "reason": "Links stay native; aria-current is consumer-provided."
+        },
+        {
+          "scenario": "controlled and uncontrolled value",
+          "reason": "Only uncontrolled value plus defaultOpen are exposed."
+        },
+        {
+          "scenario": "collision and RTL",
+          "reason": "No collision-aware placement; basic RTL works through logical properties."
+        },
+        {
+          "scenario": "animation",
+          "reason": "No panel enter/exit animation contract yet."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -961,31 +1348,60 @@
       "id": "select",
       "name": "Select",
       "category": "form",
-      "status": "planned",
+      "status": "covered",
       "wave": 5,
-      "kavo": [],
+      "kavo": ["select"],
       "parts": {
         "Root": "Root",
-        "Label": "Label",
+        "Label": null,
         "Trigger": "Trigger",
         "Value": "Value",
         "Icon": "Icon",
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
-        "Arrow": "Arrow",
-        "List": "List",
+        "Popup": "Popup",
+        "Arrow": null,
+        "List": null,
         "Item": "Item",
-        "ItemText": "ItemText",
+        "ItemText": null,
         "ItemIndicator": "ItemIndicator",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
         "Separator": "Separator",
-        "ScrollUpArrow": "ScrollUpArrow",
-        "ScrollDownArrow": "ScrollDownArrow"
+        "ScrollUpArrow": null,
+        "ScrollDownArrow": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "Label",
+          "reason": "Kavo uses an external label with aria-labelledby instead of a Select.Label part."
+        },
+        {
+          "part": "Backdrop",
+          "reason": "Non-modal select has no backdrop."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        },
+        {
+          "part": "List",
+          "reason": "The popup itself is the listbox."
+        },
+        {
+          "part": "ItemText",
+          "reason": "Item children are the text."
+        },
+        {
+          "part": "ScrollUpArrow",
+          "reason": "Native scrolling replaces scroll arrow parts."
+        },
+        {
+          "part": "ScrollDownArrow",
+          "reason": "Native scrolling replaces scroll arrow parts."
+        }
+      ],
       "scenarios": [
         "single and multiple selection",
         "controlled and uncontrolled with object values",
@@ -1000,7 +1416,40 @@
         "animation"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "multiple selection",
+          "reason": "Kavo Select is single-select in v0.1; use CheckboxGroup for multi-select."
+        },
+        {
+          "scenario": "controlled and uncontrolled with object values",
+          "reason": "Kavo Select values are strings; map objects to string ids at the call site."
+        },
+        {
+          "scenario": "typeahead",
+          "reason": "Typeahead is not implemented; arrow-key navigation remains available."
+        },
+        {
+          "scenario": "modal behavior with scroll lock",
+          "reason": "The popup is non-modal; Dialog owns scroll locking when a modal flow is needed."
+        },
+        {
+          "scenario": "scroll up and down arrows",
+          "reason": "The popup scrolls natively; scroll arrow parts are not implemented."
+        },
+        {
+          "scenario": "alignItemWithTrigger",
+          "reason": "The popup is anchored below the trigger rather than aligned to the selected item."
+        },
+        {
+          "scenario": "animation",
+          "reason": "No enter/exit animation contract yet."
+        },
+        {
+          "scenario": "RTL and collision-aware positioning",
+          "reason": "Basic RTL layout works through logical properties; collision-aware flipping is not implemented."
+        }
+      ],
       "reason": "",
       "notes": ""
     },
@@ -1129,23 +1578,40 @@
       "id": "toast",
       "name": "Toast",
       "category": "feedback",
-      "status": "planned",
+      "status": "covered",
       "wave": 6,
-      "kavo": [],
+      "kavo": ["toast"],
       "parts": {
         "Provider": "Provider",
-        "Portal": "Portal",
+        "Portal": null,
         "Viewport": "Viewport",
         "Root": "Root",
-        "Content": "Content",
+        "Content": null,
         "Title": "Title",
         "Description": "Description",
         "Action": "Action",
         "Close": "Close",
-        "Positioner": "Positioner",
-        "Arrow": "Arrow"
+        "Positioner": null,
+        "Arrow": null
       },
-      "excludedParts": [],
+      "excludedParts": [
+        {
+          "part": "Portal",
+          "reason": "The viewport renders in place."
+        },
+        {
+          "part": "Content",
+          "reason": "No separate content part; Root is the surface."
+        },
+        {
+          "part": "Positioner",
+          "reason": "No positioner; the viewport is fixed."
+        },
+        {
+          "part": "Arrow",
+          "reason": "No arrow part."
+        }
+      ],
       "scenarios": [
         "manager add, close, update and promise",
         "timeout, limit and priority",
@@ -1159,7 +1625,40 @@
         "RTL and reduced motion"
       ],
       "gaps": [],
-      "excludedScenarios": [],
+      "excludedScenarios": [
+        {
+          "scenario": "manager add, close, update and promise",
+          "reason": "Add and close work; update/promise manager methods are not implemented."
+        },
+        {
+          "scenario": "timeout, limit and priority",
+          "reason": "duration works; queue limit and priority are not implemented."
+        },
+        {
+          "scenario": "deduplicated toasts",
+          "reason": "Deduplication is not implemented."
+        },
+        {
+          "scenario": "anchored toasts with positioner",
+          "reason": "Toasts render in a fixed viewport, not anchored."
+        },
+        {
+          "scenario": "swipe to dismiss",
+          "reason": "Swipe gestures are not implemented."
+        },
+        {
+          "scenario": "stacking and varying heights",
+          "reason": "The viewport stacks naturally; explicit height management is excluded."
+        },
+        {
+          "scenario": "pause on hover and focus",
+          "reason": "Timers do not pause on hover/focus."
+        },
+        {
+          "scenario": "RTL",
+          "reason": "The viewport uses logical inset properties; no RTL-specific audit yet."
+        }
+      ],
       "reason": "",
       "notes": ""
     },

@@ -1,0 +1,28 @@
+@layer kavo.components {
+  .kavo-context-menu-trigger {
+    padding: var(--kavo-space-6);
+    border: 1px dashed var(--kavo-color-border-default);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-secondary);
+    font-family: var(--kavo-font-family-sans);
+    text-align: center;
+    user-select: none;
+    cursor: context-menu;
+  }
+
+  .kavo-context-menu-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-context-menu-positioner {
+    z-index: var(--kavo-z-popover);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-context-menu-trigger {
+      border-color: ButtonText;
+    }
+  }
+}

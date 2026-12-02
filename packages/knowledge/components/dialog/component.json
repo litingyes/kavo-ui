@@ -17,9 +17,9 @@
       "Showing important context that must be acted on before continuing"
     ],
     "avoidWhen": [
-      "Showing non-blocking notifications — use a toast or inline message",
-      "Displaying simple supplementary information — use a popover or disclosure",
-      "The task needs a full page — use a dedicated route"
+      "Showing non-blocking notifications \u2014 use a toast or inline message",
+      "Displaying simple supplementary information \u2014 use a popover or disclosure",
+      "The task needs a full page \u2014 use a dedicated route"
     ],
     "alternatives": [
       {
@@ -228,6 +228,13 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["dialog.final-focus"]
+    },
+    {
+      "id": "dialog.portal-keep-mount",
+      "description": "Dialog.Portal keeps its subtree mounted when closed and keepMounted is set.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["dialog.portal keep-mount"]
     }
   ],
   "states": {
@@ -247,7 +254,7 @@
       },
       {
         "source": "apg",
-        "title": "ARIA Authoring Practices — Dialog (Modal)",
+        "title": "ARIA Authoring Practices \u2014 Dialog (Modal)",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
         "version": "APG",
         "reviewedAt": "2026-11-30"
@@ -330,7 +337,8 @@
       "dialog.actions-ref",
       "dialog.trigger-id",
       "dialog.open-change-complete",
-      "dialog.final-focus"
+      "dialog.final-focus",
+      "dialog.portal keep-mount"
     ],
     "a11y": {
       "axe": true,

@@ -80,6 +80,21 @@ pnpm kavo parity --strict
 每波结束必须全绿才进入下一波；组件在门禁前保持 `experimental`，门禁后改 `beta`。stable 仍需人工
 VoiceOver 证据，本计划不涉及。
 
+### Wave 5–6 实施结果（2026-12-02）
+
+37 个组件全部 `covered`，但 `covered` 的准确含义是：**范围内** parts/scenarios 已覆盖。以下能力
+经评审后明确排除在 v0.1 范围之外，逐条记录在台账的 `excludedParts` / `excludedScenarios`：
+
+- Menu / ContextMenu：submenu、backdrop、arrow、viewport、typeahead、detached trigger。
+- Select：多选/对象值、typeahead、modal scroll lock、scroll arrows、alignItemWithTrigger。
+- Combobox / Autocomplete：多选/chips、async、result limit、virtualized list、非 list 的
+  `aria-autocomplete` 模式。
+- NavigationMenu：共享 viewport、嵌套/inline 子菜单、collision-aware placement。
+- Toast：update/promise、priority/limit/dedupe、anchored toast、swipe、pause on hover/focus。
+- Drawer：swipe、snap points、nested/indent、non-modal、virtual keyboard。
+
+这些排除项不是缺口遗留，而是 v0.1 的产品边界；需要时应先改台账与范围，再实现，不能静默绕过。
+
 ## 5. API 原则
 
 1. Compound parts，显式组合。
@@ -102,21 +117,26 @@ VoiceOver 证据，本计划不涉及。
 | CSP Provider                            | 不注入 inline style/script    | 无                                                  |
 | `mergeProps` / `useRender`              | 内部事件组合 / 无 render prop | `composeEventHandlers`；显式 part                   |
 | Render-prop children                    | 无 render prop                | `format` / `getAriaValueText` / `match` / data 属性 |
+| Menu/Select/Navigation 子菜单           | v0.1 范围外                   | 台账 `excludedScenarios`；保持菜单扁平              |
+| Combobox/Select 多选与 chips            | v0.1 范围外                   | CheckboxGroup + 自定义组合                          |
+| Toast 队列优先级/去重/更新              | v0.1 范围外                   | 当前 add/close + duration                           |
+| Drawer swipe/snap/indent/non-modal      | v0.1 范围外                   | Dialog 模态侧滑面板                                 |
 | Tabs pre-hydration script               | 不注入脚本                    | 挂载后测量 indicator                                |
 | Tabs as links                           | 页面导航用链接                | 原生链接 / NavigationMenu                           |
 | 内置虚拟化                              | 不引入虚拟化依赖              | `useFilteredItems` + 消费者虚拟化器                 |
 
 ## 7. 基础设施
 
-| 能力                                              | 落点                                   | Wave |
-| ------------------------------------------------- | -------------------------------------- | ---- |
-| Direction                                         | `core/direction` + `DirectionProvider` | 0    |
-| Field/Form 状态与校验                             | `primitives/field` + React runtime     | 1    |
-| Positioning / collision / arrow / autoUpdate      | `core/position`                        | 4    |
-| Popup dismissal / hover intent                    | `core/layer` 扩展 + React hooks        | 4    |
-| Collection / typeahead / list navigation / filter | `core/collection` 等                   | 5    |
-| Number / OTP / Slider / Scroll helpers            | `core/*`                               | 3    |
-| Toast manager / Drawer gesture                    | `core/toast`、`core/drawer`            | 6    |
+| 能力                                         | 落点                                   | Wave |
+| -------------------------------------------- | -------------------------------------- | ---- |
+| Direction                                    | `core/direction` + `DirectionProvider` | 0    |
+| Field/Form 状态与校验                        | `primitives/field` + React runtime     | 1    |
+| Positioning / collision / arrow / autoUpdate | `core/position`                        | 4    |
+| Popup dismissal / hover intent               | `core/layer` 扩展 + React hooks        | 4    |
+| Collection / roving focus                    | `core/roving-focus`、`core/collection` | 5    |
+| Number / OTP / Slider / Scroll helpers       | `core/*`                               | 3    |
+| Toast queue                                  | `react/unstyled/toast`                 | 6    |
+| Drawer 侧滑                                  | 未实现（台账排除）                     | 6    |
 
 ## 8. 刷新上游快照
 

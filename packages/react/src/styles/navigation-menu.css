@@ -1,0 +1,103 @@
+@layer kavo.components {
+  .kavo-navigation-menu {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-navigation-menu-list {
+    display: flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    margin: 0;
+    padding: var(--kavo-space-1);
+    list-style: none;
+  }
+
+  .kavo-navigation-menu-item {
+    position: relative;
+  }
+
+  .kavo-navigation-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    padding: var(--kavo-space-2) var(--kavo-space-3);
+    border: 0;
+    border-radius: var(--kavo-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--kavo-font-weight-medium);
+    cursor: pointer;
+  }
+
+  .kavo-navigation-menu-trigger:hover,
+  .kavo-navigation-menu-trigger[data-state='open'] {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-navigation-menu-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-navigation-menu-content {
+    position: absolute;
+    inset-block-start: calc(100% + var(--kavo-space-1));
+    inset-inline-start: 0;
+    z-index: var(--kavo-z-popover);
+    display: grid;
+    gap: var(--kavo-space-1);
+    min-inline-size: 16rem;
+    padding: var(--kavo-space-3);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface-overlay);
+    box-shadow: var(--kavo-shadow-lg);
+  }
+
+  .kavo-navigation-menu-link {
+    display: grid;
+    gap: var(--kavo-space-1);
+    padding: var(--kavo-space-2);
+    border-radius: var(--kavo-radius-sm);
+    color: inherit;
+    font-size: var(--kavo-font-size-sm);
+    text-decoration: none;
+  }
+
+  .kavo-navigation-menu-link:hover {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-navigation-menu-link:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 480px) {
+    .kavo-navigation-menu {
+      inline-size: 100%;
+    }
+
+    .kavo-navigation-menu-list {
+      flex-wrap: wrap;
+    }
+
+    .kavo-navigation-menu-content {
+      position: fixed;
+      inset-inline: var(--kavo-space-4);
+      inset-block-start: var(--kavo-space-6);
+      min-inline-size: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-navigation-menu-content {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "toast",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Toast",
+    "category": "feedback",
+    "summary": "A transient atomic status notification with auto-dismiss.",
+    "tags": ["notification", "status", "feedback"]
+  },
+  "intent": {
+    "useWhen": ["Confirming a background save", "Undoable actions", "Non-blocking errors"],
+    "avoidWhen": ["A blocking decision — use AlertDialog", "Persistent inline messages"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Toast",
+    "primitive": "@kavo-ui/primitives/toast",
+    "source": "packages/react/src/components/toast/toast.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Provider",
+      "required": true,
+      "description": "Owns the toast queue."
+    },
+    {
+      "name": "Viewport",
+      "required": true,
+      "description": "Fixed region that renders queued toasts."
+    },
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Role=status with aria-live=polite."
+    },
+    {
+      "name": "Title",
+      "required": true,
+      "description": "Short summary."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Supporting detail."
+    },
+    {
+      "name": "Close",
+      "required": false,
+      "description": "Dismiss button."
+    },
+    {
+      "name": "Action",
+      "required": false,
+      "description": "Optional action button."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "toast.provider",
+      "description": "The provider renders an atomic polite status with title and description.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["toast.provider"]
+    },
+    {
+      "id": "toast.close",
+      "description": "Close dismisses the notification.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.close"]
+    },
+    {
+      "id": "toast.duration",
+      "description": "duration auto-dismisses the toast.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.duration"]
+    },
+    {
+      "id": "toast.action",
+      "description": "Action exposes a native action button.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.action"]
+    },
+    {
+      "id": "toast.styles",
+      "description": "Styled parts expose kavo-toast classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["toast.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["open", "closing", "dismissed"],
+    "data": ["timed", "persistent"]
+  },
+  "accessibility": {
+    "pattern": "status",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Move to the next focusable control; toasts do not trap focus."
+      }
+    ],
+    "notes": [
+      "Toasts are atomic status regions; do not put essential information only in a toast.",
+      "Use AlertDialog when a decision is required."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface-overlay", "color.border-subtle", "z.toast"],
+    "dataAttributes": ["data-state"]
+  },
+  "relationships": {
+    "related": ["alert-dialog"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/toast/toast.stories.tsx",
+    "stories": ["Default", "Open"],
+    "testFiles": [
+      "packages/primitives/src/toast/contract.test.ts",
+      "packages/react/src/unstyled/toast/toast.test.tsx",
+      "packages/react/src/components/toast/toast.test.tsx"
+    ],
+    "tests": ["toast.provider", "toast.close", "toast.duration", "toast.action", "toast.styles"],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}

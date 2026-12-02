@@ -7,52 +7,61 @@
 
 当前证据：
 
-- **457** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **906** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
-- **114** 个组件级 axe 扫描（light/dark）零 violation。
-- **19** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress。
-- `kavo validate --trace`：28 个组件 + 1 个 pattern、151 个 `must` 行为、0 missing。
+- **514** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **1118** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1148。
+- **141** 个组件级 axe 扫描（light/dark）零 violation。
+- **25** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu、Combobox、NavigationMenu、Toast、Drawer。
+- `kavo validate --trace`：37 个组件 + 1 个 pattern、240 个行为（183 个 `must`）、0 missing。
 
-人工 VoiceOver/Safari 证据尚未记录，因此 28 个组件保持 **beta**，不标 stable。
+人工 VoiceOver/Safari 证据尚未记录，因此所有组件保持 **beta/experimental**，不标 stable。
 
-| 组件   | 要求                           | Vitest 证据                           | Playwright / axe 证据                                  | 人工 |
-| ------ | ------------------------------ | ------------------------------------- | ------------------------------------------------------ | ---- |
-| Button | 原生 button + 默认 type        | `button.native-element`               | `button.spec.ts` primary                               | 待补 |
-| Button | 可访问名称                     | `button.accessible-name`              | `button.spec.ts` role/name                             | 待补 |
-| Button | Enter/Space 激活               | `button.keyboard-activation`          | 原生按钮 + 键盘焦点测试                                | 待补 |
-| Button | disabled 不触发                | `button.disabled`                     | `button.spec.ts` disabled                              | 待补 |
-| Button | loading → aria-busy + disabled | `button.loading-state`                | `button.spec.ts` loading                               | 待补 |
-| Button | 可见焦点环                     | CSS contract                          | `button.spec.ts` focus ring（Chromium/Firefox/WebKit） | 待补 |
-| Field  | label 关联                     | `field.label-association`             | `field.spec.ts` label + ARIA field tree                | 待补 |
-| Field  | description/error 关联         | `field.description-error-association` | `field.spec.ts` invalid wiring                         | 待补 |
-| Field  | invalid → aria-invalid + alert | `field.invalid-state`                 | `field.spec.ts` + axe                                  | 待补 |
-| Field  | required 原生语义              | `field.required-state`                | `field.spec.ts` + axe                                  | 待补 |
-| Field  | disabled/readOnly              | `field.disabled-readonly`             | `field.spec.ts`                                        | 待补 |
-| Field  | 视觉星号 aria-hidden           | `field.required-indicator-hidden`     | axe label 规则                                         | 待补 |
-| Input  | 原生 input                     | `input.standalone`                    | `field.spec.ts` sizes/read-only                        | 待补 |
-| Input  | Field label 关联               | `input.label-association`             | `field.spec.ts` with-field                             | 待补 |
-| Input  | describedby                    | `input.description-error-association` | `field.spec.ts` invalid                                | 待补 |
-| Input  | aria-invalid                   | `input.invalid-state`                 | axe all inputs                                         | 待补 |
-| Input  | required                       | `input.required-state`                | axe + `field.spec.ts`                                  | 待补 |
-| Input  | disabled/readOnly              | `input.disabled-readonly`             | `field.spec.ts`                                        | 待补 |
-| Tabs   | roles 与关联                   | `tabs.roles`                          | `tabs.spec.ts` + ARIA tabs tree                        | 待补 |
-| Tabs   | aria-selected/tabIndex         | `tabs.selection`                      | `tabs.spec.ts`                                         | 待补 |
-| Tabs   | 方向键/Home/End                | `tabs.keyboard-navigation`            | `tabs.spec.ts` Chromium/Firefox/WebKit                 | 待补 |
-| Tabs   | manual activation              | `tabs.manual-activation`              | `tabs.spec.ts`                                         | 待补 |
-| Tabs   | vertical orientation           | `tabs.orientation`                    | `tabs.spec.ts` vertical                                | 待补 |
-| Tabs   | RTL                            | `tabs.rtl`                            | `tabs.spec.ts` + `adapt.spec.ts`                       | 待补 |
-| Tabs   | disabled 跳过                  | `tabs.disabled-skip`                  | `tabs.spec.ts` disabled                                | 待补 |
-| Dialog | 可访问名称                     | `dialog.accessible-name`              | `dialog.spec.ts` + ARIA dialog tree                    | 待补 |
-| Dialog | 焦点进入                       | `dialog.focus-enters`                 | `dialog.spec.ts` Cancel focused                        | 待补 |
-| Dialog | 焦点陷阱                       | `dialog.focus-trap`                   | `dialog.spec.ts` Tab/Shift+Tab                         | 待补 |
-| Dialog | 焦点恢复                       | `dialog.focus-restore`                | `dialog.spec.ts` trigger focused（含 WebKit）          | 待补 |
-| Dialog | Escape                         | `dialog.escape-to-close`              | `dialog.spec.ts`                                       | 待补 |
-| Dialog | outside press                  | `dialog.outside-press`                | `dialog.spec.ts` confirmation ignores outside          | 待补 |
-| Dialog | scroll lock                    | `dialog.scroll-lock`                  | `dialog.spec.ts` overflow hidden/restored              | 待补 |
-| Dialog | 背景 inert                     | `dialog.background-inert`             | `dialog.spec.ts` inert + axe                           | 待补 |
-| Dialog | 嵌套层级                       | `dialog.nested-layers`                | `dialog.spec.ts` nested                                | 待补 |
-| Dialog | alertdialog                    | `dialog.alertdialog`                  | `dialog.spec.ts` + axe                                 | 待补 |
-| Dialog | controlled                     | `dialog.controlled`                   | `dialog.spec.ts` defaultOpen                           | 待补 |
+| 组件           | 要求                               | Vitest 证据                           | Playwright / axe 证据                                  | 人工 |
+| -------------- | ---------------------------------- | ------------------------------------- | ------------------------------------------------------ | ---- |
+| Select         | combobox + listbox + 键盘          | `select.*`                            | `select.spec.ts`、axe、ARIA snapshot                   | 待补 |
+| Menu           | menu / menuitem / checkbox / radio | `menu.*`                              | `menu.spec.ts`、axe、ARIA snapshot                     | 待补 |
+| Context Menu   | contextmenu / Shift+F10            | `context-menu.*`                      | `context-menu.spec.ts`、axe                            | 待补 |
+| Menubar        | menubar + roving focus             | `menubar.*`                           | `menubar.spec.ts`、axe                                 | 待补 |
+| Combobox       | combobox + aria-activedescendant   | `combobox.*`                          | `combobox.spec.ts`、axe、ARIA snapshot                 | 待补 |
+| Autocomplete   | 过滤建议                           | `autocomplete.*`                      | `autocomplete.spec.ts`、axe                            | 待补 |
+| NavigationMenu | nav + region + hover               | `navigation-menu.*`                   | `navigation-menu.spec.ts`、axe、ARIA snapshot          | 待补 |
+| Toast          | status + aria-live + 自动关闭      | `toast.*`                             | `toast.spec.ts`、axe、ARIA snapshot                    | 待补 |
+| Drawer         | dialog + side + 焦点管理           | `drawer.*`                            | `drawer.spec.ts`、axe、ARIA snapshot                   | 待补 |
+| Button         | 原生 button + 默认 type            | `button.native-element`               | `button.spec.ts` primary                               | 待补 |
+| Button         | 可访问名称                         | `button.accessible-name`              | `button.spec.ts` role/name                             | 待补 |
+| Button         | Enter/Space 激活                   | `button.keyboard-activation`          | 原生按钮 + 键盘焦点测试                                | 待补 |
+| Button         | disabled 不触发                    | `button.disabled`                     | `button.spec.ts` disabled                              | 待补 |
+| Button         | loading → aria-busy + disabled     | `button.loading-state`                | `button.spec.ts` loading                               | 待补 |
+| Button         | 可见焦点环                         | CSS contract                          | `button.spec.ts` focus ring（Chromium/Firefox/WebKit） | 待补 |
+| Field          | label 关联                         | `field.label-association`             | `field.spec.ts` label + ARIA field tree                | 待补 |
+| Field          | description/error 关联             | `field.description-error-association` | `field.spec.ts` invalid wiring                         | 待补 |
+| Field          | invalid → aria-invalid + alert     | `field.invalid-state`                 | `field.spec.ts` + axe                                  | 待补 |
+| Field          | required 原生语义                  | `field.required-state`                | `field.spec.ts` + axe                                  | 待补 |
+| Field          | disabled/readOnly                  | `field.disabled-readonly`             | `field.spec.ts`                                        | 待补 |
+| Field          | 视觉星号 aria-hidden               | `field.required-indicator-hidden`     | axe label 规则                                         | 待补 |
+| Input          | 原生 input                         | `input.standalone`                    | `field.spec.ts` sizes/read-only                        | 待补 |
+| Input          | Field label 关联                   | `input.label-association`             | `field.spec.ts` with-field                             | 待补 |
+| Input          | describedby                        | `input.description-error-association` | `field.spec.ts` invalid                                | 待补 |
+| Input          | aria-invalid                       | `input.invalid-state`                 | axe all inputs                                         | 待补 |
+| Input          | required                           | `input.required-state`                | axe + `field.spec.ts`                                  | 待补 |
+| Input          | disabled/readOnly                  | `input.disabled-readonly`             | `field.spec.ts`                                        | 待补 |
+| Tabs           | roles 与关联                       | `tabs.roles`                          | `tabs.spec.ts` + ARIA tabs tree                        | 待补 |
+| Tabs           | aria-selected/tabIndex             | `tabs.selection`                      | `tabs.spec.ts`                                         | 待补 |
+| Tabs           | 方向键/Home/End                    | `tabs.keyboard-navigation`            | `tabs.spec.ts` Chromium/Firefox/WebKit                 | 待补 |
+| Tabs           | manual activation                  | `tabs.manual-activation`              | `tabs.spec.ts`                                         | 待补 |
+| Tabs           | vertical orientation               | `tabs.orientation`                    | `tabs.spec.ts` vertical                                | 待补 |
+| Tabs           | RTL                                | `tabs.rtl`                            | `tabs.spec.ts` + `adapt.spec.ts`                       | 待补 |
+| Tabs           | disabled 跳过                      | `tabs.disabled-skip`                  | `tabs.spec.ts` disabled                                | 待补 |
+| Dialog         | 可访问名称                         | `dialog.accessible-name`              | `dialog.spec.ts` + ARIA dialog tree                    | 待补 |
+| Dialog         | 焦点进入                           | `dialog.focus-enters`                 | `dialog.spec.ts` Cancel focused                        | 待补 |
+| Dialog         | 焦点陷阱                           | `dialog.focus-trap`                   | `dialog.spec.ts` Tab/Shift+Tab                         | 待补 |
+| Dialog         | 焦点恢复                           | `dialog.focus-restore`                | `dialog.spec.ts` trigger focused（含 WebKit）          | 待补 |
+| Dialog         | Escape                             | `dialog.escape-to-close`              | `dialog.spec.ts`                                       | 待补 |
+| Dialog         | outside press                      | `dialog.outside-press`                | `dialog.spec.ts` confirmation ignores outside          | 待补 |
+| Dialog         | scroll lock                        | `dialog.scroll-lock`                  | `dialog.spec.ts` overflow hidden/restored              | 待补 |
+| Dialog         | 背景 inert                         | `dialog.background-inert`             | `dialog.spec.ts` inert + axe                           | 待补 |
+| Dialog         | 嵌套层级                           | `dialog.nested-layers`                | `dialog.spec.ts` nested                                | 待补 |
+| Dialog         | alertdialog                        | `dialog.alertdialog`                  | `dialog.spec.ts` + axe                                 | 待补 |
+| Dialog         | controlled                         | `dialog.controlled`                   | `dialog.spec.ts` defaultOpen                           | 待补 |
 
 ## Wave 2 追加证据
 

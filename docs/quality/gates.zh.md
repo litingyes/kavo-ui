@@ -65,7 +65,7 @@ checkout
   → playwright install --with-deps chromium firefox webkit
   → pnpm test:browser（CI=1，静态 Storybook；axe/ARIA/keyboard/adapt）
   → pnpm kavo validate --trace
-  → pnpm kavo parity            # Wave 6 后改为 --strict
+  → pnpm kavo parity --strict   # 0 planned / 0 partial；排除项见台账
 ```
 
 提交前由 `.vite-hooks/pre-commit` 执行 `vp staged`，只检查暂存文件；CI 运行全量 `pnpm check`。

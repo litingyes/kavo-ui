@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "menubar",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Menubar",
+    "category": "navigation",
+    "summary": "A horizontal bar of menus with roving focus between top-level triggers.",
+    "tags": ["menubar", "application menu"]
+  },
+  "intent": {
+    "useWhen": ["Desktop-style application menus", "Editor menu bars"],
+    "avoidWhen": ["Page navigation — use NavigationMenu", "A single dropdown — use Menu"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Menubar",
+    "primitive": "@kavo-ui/primitives/menubar",
+    "source": "packages/react/src/components/menubar/menubar.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Role=menubar with roving focus."
+    },
+    {
+      "name": "Menu",
+      "required": true,
+      "description": "A Menu.Root per top-level menu."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Role=menuitem trigger with menu semantics."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "menubar.root",
+      "description": "The root exposes role=menubar and arrow keys rove between triggers.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["menubar.root"]
+    },
+    {
+      "id": "menubar.menu",
+      "description": "Top-level triggers open menus and items activate.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["menubar.menu"]
+    },
+    {
+      "id": "menubar.styles",
+      "description": "Styled root exposes kavo-menubar.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["menubar.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["idle", "focused", "open"],
+    "data": ["horizontal"]
+  },
+  "accessibility": {
+    "pattern": "menubar",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "action": "Move to the next top-level menu."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Move to the previous top-level menu."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Open the focused menu."
+      }
+    ],
+    "notes": [
+      "Top-level triggers use role=menuitem.",
+      "Keep menus flat until submenu support lands."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface", "color.surface-sunken", "color.border-subtle"],
+    "dataAttributes": ["data-orientation"]
+  },
+  "relationships": {
+    "related": ["menu", "navigation-menu"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/menubar/menubar.stories.tsx",
+    "stories": ["Default"],
+    "testFiles": [
+      "packages/primitives/src/menubar/contract.test.ts",
+      "packages/react/src/unstyled/menubar/menubar.test.tsx",
+      "packages/react/src/components/menubar/menubar.test.tsx"
+    ],
+    "tests": ["menubar.root", "menubar.menu", "menubar.styles"],
+    "a11y": {
+      "axe": false,
+      "manual": []
+    },
+    "visual": false
+  }
+}
