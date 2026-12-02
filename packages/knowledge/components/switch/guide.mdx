@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Switch" />
+
+# Switch
+
+`Switch` is a native checkbox with `role="switch"`. Use it for a binary setting that applies
+immediately; the track and thumb are decorative.
+
+## Structure
+
+```tsx
+<label htmlFor="wifi">
+  <Switch.Root id="wifi" defaultChecked>
+    <Switch.Thumb />
+  </Switch.Root>
+  Wi-Fi
+</label>
+```
+
+## Rules
+
+- Use `Switch` for on/off settings, `Checkbox` for independent choices, and `RadioGroup` for one-of-many.
+- Give the switch a visible label or `aria-label`.
+- Do not add `aria-checked` manually; the native checked state carries it.
+- Use `Field.Root` when the switch needs description or error wiring.
+
+## Accessibility
+
+- Space toggles the switch.
+- `readOnly` keeps the control focusable and announces the readonly state.
+- Inside `Field.Root`, the control inherits name, required and invalid state.

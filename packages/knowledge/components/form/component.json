@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "form",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Form",
+    "category": "form",
+    "summary": "A native form with field registration, consolidated validation and submit interception.",
+    "tags": ["form", "validation", "submit", "errors"]
+  },
+  "intent": {
+    "useWhen": [
+      "Submitting a group of fields with validation",
+      "Rendering server errors keyed by field name"
+    ],
+    "avoidWhen": [
+      "A single field with no submit step",
+      "A search box that submits on every keystroke"
+    ],
+    "alternatives": [
+      {
+        "id": "field",
+        "reason": "Use Field for a single field without a form container."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Form",
+    "primitive": "@kavo-ui/primitives/form",
+    "source": "packages/react/src/components/form/form.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "A native form that registers fields and consolidates validation."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "form.submit-values",
+      "description": "After custom validation succeeds, onFormSubmit receives FormData values as an object.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.submit-values"]
+    },
+    {
+      "id": "form.invalid-submit",
+      "description": "An invalid field blocks submit and receives focus.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.invalid-submit"]
+    },
+    {
+      "id": "form.submitting",
+      "description": "Asynchronous submission exposes data-submitting until it resolves.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.submitting"]
+    },
+    {
+      "id": "form.server-errors",
+      "description": "Server errors mark the form invalid and clear through onClearErrors when a field changes.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.server-errors"]
+    },
+    {
+      "id": "form.field-registration",
+      "description": "Fields register their validation and focus behavior with the nearest form.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.field-registration"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "submitting", "invalid", "disabled"],
+    "data": ["default", "validation", "server-errors"]
+  },
+  "accessibility": {
+    "pattern": "form",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": false,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Submit the form from a text input when not prevented."
+      }
+    ],
+    "notes": [
+      "Focus moves to the first invalid field after a failed submit.",
+      "Use Field.Error for field-level messages."
+    ]
+  },
+  "design": {
+    "tokens": ["form.gap", "color.text-primary"],
+    "dataAttributes": ["data-invalid", "data-submitting"]
+  },
+  "relationships": {
+    "related": ["field", "fieldset"],
+    "composedWith": ["field", "fieldset", "input", "checkbox", "switch", "radio-group"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/profile.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/form/form.stories.tsx",
+    "stories": ["Default", "Validation", "ServerErrors"],
+    "testFiles": [
+      "packages/primitives/src/form/contract.test.ts",
+      "packages/react/src/unstyled/form/form.test.tsx",
+      "packages/react/src/unstyled/field/field-validation.test.tsx",
+      "packages/react/src/components/form/form.test.tsx"
+    ],
+    "tests": [
+      "form.submit-values",
+      "form.invalid-submit",
+      "form.submitting",
+      "form.server-errors",
+      "form.field-registration"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

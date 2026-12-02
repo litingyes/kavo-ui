@@ -45,14 +45,14 @@ pnpm kavo parity
 pnpm kavo parity --missing
 ```
 
-## 验证状态（Wave 0）
+## 验证状态（Wave 0–1）
 
 | 项               | 结果                                                                           |
 | ---------------- | ------------------------------------------------------------------------------ |
 | TypeScript       | `tsc --noEmit` 通过                                                            |
 | Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                |
 | Vitest           | 217 tests / 39 files                                                           |
-| Playwright       | 260 tests：230 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
+| Playwright       | 460 tests：430 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
 | axe              | 31 个组件级扫描（light/dark）零 violation                                      |
 | ARIA snapshot    | Dialog、Tabs、Field                                                            |
 | Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing                           |

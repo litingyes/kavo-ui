@@ -42,3 +42,20 @@ test.describe('Field and Input', () => {
     await expect(page.getByLabel('Email')).toBeVisible();
   });
 });
+
+test.describe('Field validation', () => {
+  test('validates on blur and clears when the value becomes valid', async ({ page }) => {
+    await gotoStory(page, 'components-field--validation');
+    const input = page.getByLabel('Email');
+
+    await input.fill('invalid');
+    await input.blur();
+    await expect(page.getByRole('alert')).toHaveText('Enter a valid email.');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+
+    await input.fill('ada@example.com');
+    await input.blur();
+    await expect(page.getByRole('alert')).toBeHidden();
+    await expect(input).not.toHaveAttribute('aria-invalid');
+  });
+});

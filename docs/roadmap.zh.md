@@ -8,8 +8,8 @@
 
 | Wave | 内容                                                                                                      | 状态   |
 | ---- | --------------------------------------------------------------------------------------------------------- | ------ |
-| 0    | Parity 台账/schema/CLI/Storybook/文档 + DirectionProvider                                                 | 进行中 |
-| 1    | Field/Form/Fieldset + Checkbox/CheckboxGroup/Switch/RadioGroup/Toggle/ToggleGroup                         | 待开始 |
+| 0    | Parity 台账/schema/CLI/Storybook/文档 + DirectionProvider                                                 | 已完成 |
+| 1    | Field/Form/Fieldset + Checkbox/CheckboxGroup/Switch/RadioGroup/Toggle/ToggleGroup                         | 已完成 |
 | 2    | Collapsible/Accordion/Separator/Avatar/Progress/Meter/Toolbar/AlertDialog + Button/Input/Tabs/Dialog 对齐 | 待开始 |
 | 3    | NumberField/OTPField/Slider/ScrollArea                                                                    | 待开始 |
 | 4    | positioner/popup/hover kernel + Popover/Tooltip/PreviewCard                                               | 待开始 |

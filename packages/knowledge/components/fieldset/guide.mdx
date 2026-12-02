@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Fieldset" />
+
+# Fieldset
+
+`Fieldset` renders a native `<fieldset>` and `<legend>`. It groups related controls and propagates
+disabled state natively.
+
+## Structure
+
+```tsx
+<Fieldset.Root>
+  <Fieldset.Legend>Notifications</Fieldset.Legend>
+  <Field.Root>
+    <Field.Label>Email</Field.Label>
+    <Input type="email" />
+  </Field.Root>
+</Fieldset.Root>
+```
+
+## Rules
+
+- Use one legend per fieldset.
+- Use `Fieldset` to group checkboxes, radios or related fields; do not use `div role="group"`.
+- A disabled fieldset disables every descendant control.
+
+## Accessibility
+
+- The legend names the group; keep it visible.
+- Disabled and invalid state are exposed as `data-disabled` and `data-invalid`.

@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Radio Group" />
+
+# Radio Group
+
+`RadioGroup` provides shared state and `role="radiogroup"` for native radio inputs.
+
+## Structure
+
+```tsx
+<RadioGroup aria-label="Plan" defaultValue="free">
+  <label htmlFor="free">
+    <Radio.Root id="free" value="free">
+      <Radio.Indicator />
+    </Radio.Root>
+    Free
+  </label>
+  <label htmlFor="pro">
+    <Radio.Root id="pro" value="pro">
+      <Radio.Indicator />
+    </Radio.Root>
+    Pro
+  </label>
+</RadioGroup>
+```
+
+Use `Fieldset.Legend` for a visible group name:
+
+```tsx
+<Fieldset.Root>
+  <Fieldset.Legend>Plan</Fieldset.Legend>
+  <RadioGroup aria-label="Plan">...</RadioGroup>
+</Fieldset.Root>
+```
+
+## Rules
+
+- Use `RadioGroup` only when exactly one option is valid.
+- Give the group an accessible name; each radio needs its own label.
+- Prefer `Fieldset` + `Legend` over `Field.Label` for the group name.
+- Use `Select` or `Combobox` when the option list is long.
+
+## Accessibility
+
+- Native radio arrow keys move and select the next option.
+- `aria-required` and `aria-invalid` live on the radiogroup; native `checked` lives on the input.

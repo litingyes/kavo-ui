@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Checkbox" />
+
+# Checkbox
+
+`Checkbox` renders a real native checkbox input with a decorative indicator. Use it for independent choices,
+multi-select filters and parent/child groups.
+
+## Structure
+
+```tsx
+<Checkbox.Root id="terms">
+  <Checkbox.Indicator />
+</Checkbox.Root>
+<label htmlFor="terms">Accept terms</label>
+```
+
+Inside a field, the label comes from `Field.Label`:
+
+```tsx
+<Field.Root name="terms" required>
+  <Field.Label>Accept terms</Field.Label>
+  <Checkbox.Root>
+    <Checkbox.Indicator />
+  </Checkbox.Root>
+</Field.Root>
+```
+
+## Rules
+
+- Use `Switch` for a single immediate setting; use `RadioGroup` when exactly one option is valid.
+- Give every checkbox a visible label or `aria-label`.
+- Do not replace the native input with a `div`.
+- Use `CheckboxGroup` for array state and a parent select-all checkbox.
+- `Field.Error` should explain how to fix the problem.
+
+## Accessibility
+
+- The native checkbox carries the role, checked and mixed state; the indicator is `aria-hidden`.
+- Space toggles the focused checkbox.
+- Inside `Field.Root`, `aria-invalid`, `aria-describedby` and the field name are inherited.

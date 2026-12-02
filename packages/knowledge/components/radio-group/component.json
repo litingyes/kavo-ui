@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "radio-group",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Radio Group",
+    "category": "form",
+    "summary": "A single-selection group built from native radios with shared state.",
+    "tags": ["form", "selection", "radio", "native"]
+  },
+  "intent": {
+    "useWhen": ["Choosing exactly one option from a short list", "A plan or frequency selector"],
+    "avoidWhen": [
+      "Multiple options can be selected \u2014 use CheckboxGroup",
+      "The list is long enough to filter \u2014 use Select or Combobox"
+    ],
+    "alternatives": [
+      {
+        "id": "select",
+        "reason": "Use Select when the options would crowd the page."
+      },
+      {
+        "id": "checkbox-group",
+        "reason": "Use CheckboxGroup when more than one option is valid."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "RadioGroup",
+    "primitive": "@kavo-ui/primitives/radio-group",
+    "source": "packages/react/src/components/radio-group/radio-group.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "RadioGroup",
+      "required": true,
+      "description": "Owns the selected value and the radiogroup semantics."
+    },
+    {
+      "name": "Radio.Root",
+      "required": true,
+      "description": "Wraps a native radio input and its indicator."
+    },
+    {
+      "name": "Radio.Indicator",
+      "required": false,
+      "description": "A decorative selected dot."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "radio.roles",
+      "description": "Renders role=radiogroup containing native radio inputs.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["radio.roles"]
+    },
+    {
+      "id": "radio.selection",
+      "description": "Exactly one radio is checked; selecting another updates the value.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["radio.selection"]
+    },
+    {
+      "id": "radio.controlled",
+      "description": "value/defaultValue/onValueChange support controlled and uncontrolled selection.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["radio.controlled"]
+    },
+    {
+      "id": "radio.readonly",
+      "description": "readOnly prevents changes while keeping native radios focusable.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["radio.readonly"]
+    },
+    {
+      "id": "radio.form",
+      "description": "The selected radio submits its value under the group name.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["radio.form"]
+    },
+    {
+      "id": "radio.field",
+      "description": "Inside Field.Root the group inherits name, required and invalid state.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["radio.field"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": [
+      "default",
+      "hover",
+      "focus-visible",
+      "checked",
+      "unchecked",
+      "disabled",
+      "readonly",
+      "invalid"
+    ],
+    "data": ["controlled", "uncontrolled", "form"]
+  },
+  "accessibility": {
+    "pattern": "radio-group",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "apg",
+        "title": "ARIA Authoring Practices \u2014 Radio Group",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+        "version": "APG",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Move focus into and out of the radio group."
+      },
+      {
+        "key": "Arrow keys",
+        "action": "Move and select the next or previous radio natively."
+      }
+    ],
+    "notes": [
+      "Use Fieldset.Legend for the visible group name.",
+      "Do not use RadioGroup for multiple selection."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.action-primary",
+      "color.border-control",
+      "color.focus-ring",
+      "radio.size",
+      "radio.dot"
+    ],
+    "dataAttributes": [
+      "data-state",
+      "data-checked",
+      "data-disabled",
+      "data-readonly",
+      "data-required",
+      "data-invalid"
+    ]
+  },
+  "relationships": {
+    "related": ["checkbox-group", "select", "fieldset"],
+    "composedWith": ["field", "fieldset"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/plan.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/radio-group/radio-group.stories.tsx",
+    "stories": ["Default", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/radio-group/contract.test.ts",
+      "packages/react/src/unstyled/radio-group/radio.test.tsx",
+      "packages/react/src/components/radio-group/radio-group.test.tsx"
+    ],
+    "tests": [
+      "radio.roles",
+      "radio.selection",
+      "radio.controlled",
+      "radio.readonly",
+      "radio.form",
+      "radio.field"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

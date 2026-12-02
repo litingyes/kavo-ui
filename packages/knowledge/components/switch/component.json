@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "switch",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Switch",
+    "category": "form",
+    "summary": "A native checkbox with role=switch and a decorative track and thumb.",
+    "tags": ["form", "toggle", "settings", "native"]
+  },
+  "intent": {
+    "useWhen": [
+      "Turning a setting on or off immediately",
+      "A binary preference with no submit step"
+    ],
+    "avoidWhen": [
+      "Choosing between multiple options \u2014 use RadioGroup",
+      "Selecting one or more items \u2014 use Checkbox"
+    ],
+    "alternatives": [
+      {
+        "id": "checkbox",
+        "reason": "Use Checkbox for a grouped or multi-select option."
+      },
+      {
+        "id": "toggle",
+        "reason": "Use Toggle for a pressed action button rather than a setting."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Switch",
+    "primitive": "@kavo-ui/primitives/switch",
+    "source": "packages/react/src/components/switch/switch.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Wraps the native checkbox input and the decorative track."
+    },
+    {
+      "name": "Thumb",
+      "required": true,
+      "description": "A decorative thumb; hidden from assistive technology."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "switch.native-element",
+      "description": "Renders a native checkbox input with role=switch.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["switch.native-element"]
+    },
+    {
+      "id": "switch.toggle",
+      "description": "Click and Space toggle the checked state and call onCheckedChange.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["switch.toggle"]
+    },
+    {
+      "id": "switch.readonly",
+      "description": "readOnly prevents changes while keeping the control focusable and announced as readonly.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["switch.readonly"]
+    },
+    {
+      "id": "switch.field",
+      "description": "Inside Field.Root the switch inherits name, required, invalid and describedby.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["switch.field"]
+    },
+    {
+      "id": "switch.form",
+      "description": "A checked switch submits value; an unchecked switch submits uncheckedValue when provided.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["switch.form"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": [
+      "default",
+      "hover",
+      "focus-visible",
+      "checked",
+      "unchecked",
+      "disabled",
+      "readonly",
+      "invalid"
+    ],
+    "data": ["standalone", "form"]
+  },
+  "accessibility": {
+    "pattern": "switch",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Space",
+        "action": "Toggle the switch."
+      }
+    ],
+    "notes": [
+      "Give the switch a visible label or aria-label.",
+      "Do not add aria-checked manually; the native checked state carries it."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.action-primary",
+      "color.border-control",
+      "color.focus-ring",
+      "switch.width",
+      "switch.height",
+      "switch.thumb"
+    ],
+    "dataAttributes": [
+      "data-state",
+      "data-checked",
+      "data-disabled",
+      "data-readonly",
+      "data-required",
+      "data-invalid"
+    ]
+  },
+  "relationships": {
+    "related": ["checkbox", "toggle"],
+    "composedWith": ["field", "fieldset"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/settings.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/switch/switch.stories.tsx",
+    "stories": ["Default", "Checked", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/switch/contract.test.ts",
+      "packages/react/src/unstyled/switch/switch.test.tsx",
+      "packages/react/src/components/switch/switch.test.tsx"
+    ],
+    "tests": [
+      "switch.native-element",
+      "switch.toggle",
+      "switch.readonly",
+      "switch.field",
+      "switch.form"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

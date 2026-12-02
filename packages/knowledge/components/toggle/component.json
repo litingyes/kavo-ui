@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "toggle",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Toggle",
+    "category": "selection",
+    "summary": "A native button with a pressed state, usable alone or inside a ToggleGroup.",
+    "tags": ["action", "pressed", "button", "formatting"]
+  },
+  "intent": {
+    "useWhen": [
+      "Toggling a formatting or filter state",
+      "A pressed action that does not submit a form"
+    ],
+    "avoidWhen": [
+      "The setting is a form value \u2014 use Switch or Checkbox",
+      "The action is a one-shot command \u2014 use Button"
+    ],
+    "alternatives": [
+      {
+        "id": "switch",
+        "reason": "Use Switch for a persistent on/off setting."
+      },
+      {
+        "id": "button",
+        "reason": "Use Button for a command that is not a state."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Toggle",
+    "primitive": "@kavo-ui/primitives/toggle",
+    "source": "packages/react/src/components/toggle/toggle.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "A native button with aria-pressed and data-state."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "toggle.state",
+      "description": "aria-pressed and data-state reflect pressed and unpressed.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["toggle.state"]
+    },
+    {
+      "id": "toggle.keyboard",
+      "description": "Enter and Space activate the native button.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["toggle.keyboard"]
+    },
+    {
+      "id": "toggle.controlled",
+      "description": "pressed/defaultPressed/onPressedChange support controlled and uncontrolled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toggle.controlled"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "hover", "focus-visible", "pressed", "unpressed", "disabled"],
+    "data": ["standalone", "in-group"]
+  },
+  "accessibility": {
+    "pattern": "toggle-button",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA 1.2",
+        "url": "https://www.w3.org/TR/wai-aria-1.2/",
+        "version": "1.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Enter",
+        "action": "Toggle the pressed state."
+      },
+      {
+        "key": "Space",
+        "action": "Toggle the pressed state."
+      }
+    ],
+    "notes": [
+      "Give icon-only toggles an aria-label.",
+      "Inside ToggleGroup, arrow keys move focus and Space/Enter toggles."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.surface-sunken",
+      "color.text-secondary",
+      "color.focus-ring",
+      "toggle.height",
+      "toggle.radius"
+    ],
+    "dataAttributes": ["data-state", "data-pressed", "data-disabled", "data-value"]
+  },
+  "relationships": {
+    "related": ["toggle-group", "button", "switch"],
+    "composedWith": ["toggle-group", "toolbar"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/formatting.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/toggle/toggle.stories.tsx",
+    "stories": ["Default", "Pressed"],
+    "testFiles": [
+      "packages/primitives/src/toggle/contract.test.ts",
+      "packages/react/src/unstyled/toggle/toggle.test.tsx",
+      "packages/react/src/components/toggle/toggle.test.tsx"
+    ],
+    "tests": ["toggle.state", "toggle.keyboard", "toggle.controlled"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

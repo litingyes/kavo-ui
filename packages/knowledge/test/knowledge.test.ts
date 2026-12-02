@@ -23,14 +23,22 @@ function requireEntry<T extends { id: string }>(entries: T[], id: string): T {
 }
 
 describe('knowledge bundle', () => {
-  it('loads the pilot components and pattern', () => {
+  it('loads the component catalog and pattern', () => {
     const bundle = buildBundle();
     expect(bundle.components.map((entry) => entry.id)).toEqual([
       'button',
+      'checkbox',
+      'checkbox-group',
       'dialog',
       'field',
+      'fieldset',
+      'form',
       'input',
+      'radio-group',
+      'switch',
       'tabs',
+      'toggle',
+      'toggle-group',
     ]);
     expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation']);
   });

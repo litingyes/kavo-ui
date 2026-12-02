@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Toggle Group" />
+
+# Toggle Group
+
+`ToggleGroup` owns single or multiple selection and roving focus across a set of toggles.
+
+## Structure
+
+```tsx
+<ToggleGroup aria-label="Text formatting" defaultValue="bold">
+  <Toggle value="bold">Bold</Toggle>
+  <Toggle value="italic">Italic</Toggle>
+</ToggleGroup>
+```
+
+Use `multiple` for independent toggles:
+
+```tsx
+<ToggleGroup aria-label="Text formatting" multiple>
+  <Toggle value="bold">Bold</Toggle>
+  <Toggle value="italic">Italic</Toggle>
+</ToggleGroup>
+```
+
+## Rules
+
+- Give the group an `aria-label`.
+- Use `multiple` only when more than one option can be active.
+- Use `CheckboxGroup` or `RadioGroup` when the values are form data.
+- Use `Toolbar` when the group also contains inputs, links or separators.
+
+## Accessibility
+
+- One toggle is in the tab order; arrow keys move focus, Home/End jump to the ends.
+- Disabled toggles are skipped by roving focus.

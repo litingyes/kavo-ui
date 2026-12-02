@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Form" />
+
+# Form
+
+`Form` renders a native `<form>`, registers descendant fields and consolidates validation. When
+`onFormSubmit` is provided, Kavo validates registered fields, focuses the first invalid control and
+only then passes the submitted values to the handler.
+
+## Structure
+
+```tsx
+<Form aria-label="Profile" validationMode="onBlur" onFormSubmit={(values) => save(values)}>
+  <Field.Root name="email" validate={(value) => (value ? undefined : 'Email is required.')}>
+    <Field.Label>Email</Field.Label>
+    <Input type="email" />
+    <Field.Error />
+  </Field.Root>
+  <Button type="submit">Save</Button>
+</Form>
+```
+
+## Rules
+
+- Give every field a `name` so it can register, receive server errors and appear in submitted values.
+- Use `onFormSubmit` when Kavo should intercept the submit for validation.
+- `errors` is keyed by field name; clear it with `onClearErrors` when the user edits the field.
+- `validationMode` on `Field.Root` takes precedence over `Form`.
+- Do not rely on `onSubmit` for validated submits; use `onFormSubmit` so async validation can finish first.
+
+## Accessibility
+
+- Failed submits move focus to the first invalid control.
+- Field errors carry `role="alert"` and are linked through `aria-describedby`.
+- `data-submitting` exposes pending asynchronous submission for styling.

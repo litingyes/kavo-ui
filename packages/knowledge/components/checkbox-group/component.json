@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "checkbox-group",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Checkbox Group",
+    "category": "form",
+    "summary": "Shares an array value, parent state and disabled state across a set of checkboxes.",
+    "tags": ["form", "selection", "group", "parent"]
+  },
+  "intent": {
+    "useWhen": [
+      "Choosing zero or more permissions",
+      "Selecting multiple filters",
+      "A parent checkbox should select all children"
+    ],
+    "avoidWhen": [
+      "Exactly one choice is valid \u2014 use RadioGroup",
+      "A single independent setting \u2014 use Checkbox"
+    ],
+    "alternatives": [
+      {
+        "id": "radio-group",
+        "reason": "Use RadioGroup when exactly one option is valid."
+      },
+      {
+        "id": "fieldset",
+        "reason": "Use Fieldset to add a visible legend around the group."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "CheckboxGroup",
+    "primitive": "@kavo-ui/primitives/checkbox",
+    "source": "packages/react/src/components/checkbox/checkbox.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the array value, parent state and group semantics."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "checkbox-group.roles",
+      "description": "Renders role=group with an accessible name from aria-label or aria-labelledby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["checkbox-group.selection"]
+    },
+    {
+      "id": "checkbox-group.values",
+      "description": "value/defaultValue/onValueChange use a string array and deduplicate toggles.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox-group.selection"]
+    },
+    {
+      "id": "checkbox-group.parent",
+      "description": "The parent checkbox derives checked and indeterminate from allValues.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox-group.parent"]
+    },
+    {
+      "id": "checkbox-group.controlled",
+      "description": "A controlled value is reflected by the child checkboxes.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox-group.controlled"]
+    },
+    {
+      "id": "checkbox-group.disabled",
+      "description": "A disabled group disables every child and exposes data-disabled.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["checkbox-group.disabled"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": [
+      "default",
+      "checked",
+      "unchecked",
+      "indeterminate",
+      "disabled",
+      "readonly",
+      "invalid"
+    ],
+    "data": ["controlled", "uncontrolled", "parent", "nested"]
+  },
+  "accessibility": {
+    "pattern": "checkbox-group",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Move focus between checkboxes."
+      }
+    ],
+    "notes": [
+      "Name the group with aria-label or aria-labelledby; Fieldset.Legend is the preferred visible legend.",
+      "Each checkbox needs its own label."
+    ]
+  },
+  "design": {
+    "tokens": ["control.gap", "color.focus-ring"],
+    "dataAttributes": [
+      "data-kavo-checkbox-group",
+      "data-disabled",
+      "data-readonly",
+      "data-required",
+      "data-invalid"
+    ]
+  },
+  "relationships": {
+    "related": ["checkbox", "fieldset", "field"],
+    "composedWith": ["fieldset", "field"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/permissions.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/checkbox/checkbox.stories.tsx",
+    "stories": ["Group"],
+    "testFiles": [
+      "packages/primitives/src/checkbox/contract.test.ts",
+      "packages/react/src/unstyled/checkbox/checkbox.test.tsx",
+      "packages/react/src/components/checkbox/checkbox.test.tsx"
+    ],
+    "tests": [
+      "checkbox-group.roles",
+      "checkbox-group.values",
+      "checkbox-group.parent",
+      "checkbox-group.controlled",
+      "checkbox-group.disabled"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

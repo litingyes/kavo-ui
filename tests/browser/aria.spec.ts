@@ -37,3 +37,44 @@ test.describe('ARIA snapshots', () => {
     `);
   });
 });
+
+test('checkbox group accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-checkbox--group');
+  await expect(page.getByRole('group', { name: 'Permissions' })).toMatchAriaSnapshot(`
+      - group "Permissions":
+        - checkbox "Read" [checked]
+        - checkbox "Write"
+        - checkbox "Admin"
+        - checkbox "All permissions"
+    `);
+});
+
+test('radio group accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-radiogroup--default');
+  await expect(page.getByRole('radiogroup', { name: 'Plan' })).toMatchAriaSnapshot(`
+      - radiogroup "Plan":
+        - radio "Free" [checked]
+        - radio "Pro"
+        - radio "Team"
+    `);
+});
+
+test('toggle group accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-toggle--group');
+  await expect(page.getByRole('group', { name: 'Text formatting' })).toMatchAriaSnapshot(`
+      - group "Text formatting":
+        - button "Bold" [pressed]
+        - button "Italic"
+        - button "Underline"
+    `);
+});
+
+test('form accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-form--validation');
+  await expect(page.getByRole('form', { name: 'Validation form' })).toMatchAriaSnapshot(`
+      - form "Validation form":
+        - text: Name
+        - textbox "Name"
+        - button "Continue"
+    `);
+});

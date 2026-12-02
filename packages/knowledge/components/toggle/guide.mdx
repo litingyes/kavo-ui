@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Toggle" />
+
+# Toggle
+
+`Toggle` is a native button with `aria-pressed`. Use it for a pressed action, not for form data.
+
+## Structure
+
+```tsx
+<Toggle defaultPressed>Bold</Toggle>
+```
+
+Inside `ToggleGroup`, `Toggle` reads the group value:
+
+```tsx
+<ToggleGroup aria-label="Formatting">
+  <Toggle value="bold">Bold</Toggle>
+</ToggleGroup>
+```
+
+## Rules
+
+- Use `Switch` for a persistent setting and `Button` for a one-shot command.
+- Give icon-only toggles an `aria-label`.
+- Inside a group, use `value` so selection can be tracked.
+- Do not use `Toggle` as a form control; use `Checkbox` or `Switch`.
+
+## Accessibility
+
+- Enter and Space activate the button.
+- `aria-pressed` and `data-state` expose the pressed state.

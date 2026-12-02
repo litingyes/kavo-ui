@@ -36,7 +36,7 @@ from them. Do not reimplement a component that Kavo already provides.
 
 ## Rules
 
-- **Never reimplement** Button, Field, Input, Tabs, Dialog or their documented behavior.
+- **Never reimplement** a component or behavior that Kavo already provides. Check `pnpm kavo list` and `pnpm kavo parity`.
 - **Native first.** Use a native button/input; ARIA is for composite and overlay widgets.
 - **Dialog.** Render `Dialog.Title` or pass `aria-label`. Put `Dialog.Content` inside
   `Dialog.Portal`. Use `role="alertdialog"`, `closeOnOutsidePress={false}` and `initialFocusRef` for
@@ -55,14 +55,21 @@ from them. Do not reimplement a component that Kavo already provides.
 The catalog is expanding under the Base UI parity program. `pnpm kavo list` and
 `packages/knowledge/dist/knowledge.json` are authoritative; do not assume this table is complete.
 
-| id                       | Use for                                      |
-| ------------------------ | -------------------------------------------- |
-| `button`                 | actions, submit, dialog footer               |
-| `field`                  | label + description + error + control wiring |
-| `input`                  | single-line text/email/password/search       |
-| `tabs`                   | related panels, settings sections            |
-| `dialog`                 | focused forms, confirmations, modal content  |
-| `confirmation` (pattern) | destructive/irreversible confirmation        |
+| id                        | Use for                                       |
+| ------------------------- | --------------------------------------------- |
+| `button`                  | actions, submit, dialog footer                |
+| `checkbox`                | independent choices, parent/child selection   |
+| `checkbox-group`          | array values, select-all parent               |
+| `switch`                  | immediate on/off settings                     |
+| `radio-group`             | exactly one option from a short list          |
+| `toggle` / `toggle-group` | pressed formatting/filter actions             |
+| `fieldset`                | native group + legend, disabled section       |
+| `form`                    | field registration, validation, server errors |
+| `field`                   | label + description + error + control wiring  |
+| `input`                   | single-line text/email/password/search        |
+| `tabs`                    | related panels, settings sections             |
+| `dialog`                  | focused forms, confirmations, modal content   |
+| `confirmation` (pattern)  | destructive/irreversible confirmation         |
 
 ## Base UI parity
 

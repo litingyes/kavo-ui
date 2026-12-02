@@ -5,31 +5,66 @@ import { Meta } from '@storybook/addon-docs/blocks';
 # Field
 
 `Field` wires a label, helper text, validation error and control into one accessible unit. `Input`
-consumes the Field context automatically.
+and `Field.Control` consume the Field context automatically.
 
 ## Structure
 
 ```tsx
-<Field.Root invalid={!!error} required>
+<Field.Root name="email" invalid={!!error} required>
   <Field.Label>Email</Field.Label>
-  <Input type="email" />
+  <Field.Control type="email" />
   <Field.Description>We will never share your email.</Field.Description>
   <Field.Error>{error}</Field.Error>
 </Field.Root>
 ```
 
+## Validation
+
+`Field.Root` accepts a synchronous or asynchronous `validate` function. It returns a string, an
+array of strings, or nothing when the value is valid.
+
+```tsx
+<Field.Root
+  name="email"
+  validate={async (value) => (isAvailable(value) ? undefined : 'Email already in use.')}
+  validationMode="onBlur"
+  validationDebounceTime={250}
+>
+  <Field.Label>Email</Field.Label>
+  <Field.Control type="email" />
+  <Field.Error />
+</Field.Root>
+```
+
+Validation modes:
+
+- `onSubmit` (default): validate on submit, then re-validate on change after the first submit.
+- `onBlur`: validate when the control loses focus.
+- `onChange`: validate while typing; use `validationDebounceTime` to avoid a request per keystroke.
+
+`Form` can provide the default mode; `Field.Root` overrides it. `actionsRef` exposes
+`validate()` imperatively.
+
+## Groups and conditional content
+
+- `Field.Item` groups checkboxes or radios and shares disabled/invalid state.
+- `Field.Validity` exposes validity through `data-state` and hides content when `match` does not
+  match. This replaces render-prop children.
+- `Field.Error` accepts `match` to show a custom message regardless of the invalid state.
+
 ## Rules
 
 - Always render `Field.Label` for a visible label. Use `aria-label` only for standalone controls.
-- The label is linked with `htmlFor`; do not override the input id without passing `controlId` to
+- The label is linked with `htmlFor`; do not override the control id without passing `controlId` to
   `Field.Root`.
-- `Field.Error` renders only when `invalid` is true and it has content.
+- `Field.Error` renders only when the field is invalid and it has content unless `match` overrides it.
 - Error text should explain how to fix the value.
 - The required star is visual only; the native `required` attribute carries the semantics.
+- For checkbox and radio groups, prefer `Fieldset.Legend` over `Field.Label`.
 
 ## Accessibility
 
 - Label association is required for WCAG 1.3.1 and 4.1.2.
 - Description and error text are linked through `aria-describedby`.
 - Errors use `role="alert"`, so they are announced when they appear.
-- Disabled and read-only fields keep their labels visible.
+- Dirty, touched, filled and focused state are exposed as `data-*` for styling only.

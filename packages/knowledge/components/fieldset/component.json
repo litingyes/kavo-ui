@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "fieldset",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Fieldset",
+    "category": "form",
+    "summary": "A native fieldset and legend that group related controls and propagate disabled state.",
+    "tags": ["form", "group", "legend", "native"]
+  },
+  "intent": {
+    "useWhen": [
+      "Grouping related form controls under one legend",
+      "Disabling a whole section of a form"
+    ],
+    "avoidWhen": [
+      "The controls are unrelated",
+      "A visual card is needed \u2014 use layout primitives"
+    ],
+    "alternatives": [
+      {
+        "id": "field",
+        "reason": "Use Field for a single control and its label."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Fieldset",
+    "primitive": "@kavo-ui/primitives/fieldset",
+    "source": "packages/react/src/components/fieldset/fieldset.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "A native fieldset that owns disabled and invalid state."
+    },
+    {
+      "name": "Legend",
+      "required": true,
+      "description": "A native legend that names the group."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "fieldset.native-element",
+      "description": "Renders a native fieldset named by its legend.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["fieldset.native-element"]
+    },
+    {
+      "id": "fieldset.disabled",
+      "description": "Disabled disables every descendant control natively.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["fieldset.disabled"]
+    },
+    {
+      "id": "fieldset.invalid",
+      "description": "Invalid state is exposed as data-invalid for styling and grouping.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["fieldset.invalid"]
+    },
+    {
+      "id": "fieldset.legend",
+      "description": "The legend carries the fieldset marker and styles.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["fieldset.legend"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "disabled", "invalid"],
+    "data": ["default", "with-description"]
+  },
+  "accessibility": {
+    "pattern": "fieldset",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Use one legend per fieldset.",
+      "Do not use a div with role=group to replace a native fieldset."
+    ]
+  },
+  "design": {
+    "tokens": ["fieldset.gap", "color.text-primary", "color.text-muted"],
+    "dataAttributes": ["data-disabled", "data-invalid"]
+  },
+  "relationships": {
+    "related": ["field", "form"],
+    "composedWith": ["field", "checkbox-group", "radio-group"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/account.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/fieldset/fieldset.stories.tsx",
+    "stories": ["Default", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/fieldset/contract.test.ts",
+      "packages/react/src/unstyled/fieldset/fieldset.test.tsx",
+      "packages/react/src/components/fieldset/fieldset.test.tsx"
+    ],
+    "tests": [
+      "fieldset.native-element",
+      "fieldset.disabled",
+      "fieldset.invalid",
+      "fieldset.legend"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

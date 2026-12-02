@@ -37,7 +37,7 @@
     {
       "name": "Root",
       "required": true,
-      "description": "Owns ids, invalid/disabled/required/readOnly state and context."
+      "description": "Owns ids, state, validation and context."
     },
     {
       "name": "Label",
@@ -45,14 +45,29 @@
       "description": "A native label linked to the control id."
     },
     {
+      "name": "Control",
+      "required": false,
+      "description": "A native input wired to the field state."
+    },
+    {
       "name": "Description",
       "required": false,
       "description": "Helper text linked through aria-describedby."
     },
     {
+      "name": "Item",
+      "required": false,
+      "description": "Groups checkbox or radio items under the field state."
+    },
+    {
       "name": "Error",
       "required": false,
       "description": "Validation message with role=alert, linked through aria-describedby."
+    },
+    {
+      "name": "Validity",
+      "required": false,
+      "description": "Exposes validity state and conditionally reveals content through match."
     }
   ],
   "behavior": [
@@ -104,19 +119,110 @@
       "source": "wcag",
       "level": "should",
       "testIds": ["field.required-indicator-hidden"]
+    },
+    {
+      "id": "field.validation-on-blur",
+      "description": "validationMode=\"onBlur\" runs validate when the control loses focus.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.validation-on-blur"]
+    },
+    {
+      "id": "field.validation-on-change",
+      "description": "validationMode=\"onChange\" validates while typing with validationDebounceTime.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.validation-on-change"]
+    },
+    {
+      "id": "field.async-validation",
+      "description": "An asynchronous validate result is applied only when it is the latest request.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.async-validation"]
+    },
+    {
+      "id": "field.dirty-touched-filled",
+      "description": "Dirty, touched and filled state are derived from the control and exposed as data attributes.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.dirty-touched-filled"]
+    },
+    {
+      "id": "field.actions-ref",
+      "description": "actionsRef exposes validate() for imperative validation.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.actions-ref"]
+    },
+    {
+      "id": "field.control-item-validity",
+      "description": "Field.Control renders a native control, Field.Item groups controls and Field.Validity hides non-matching content.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["field.control-item-validity"]
+    },
+    {
+      "id": "field.error-match",
+      "description": "Field.Error match=true shows a message even when the field is otherwise valid.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["field.error-match"]
+    },
+    {
+      "id": "field.state-data",
+      "description": "Root data attributes expose valid, dirty, touched, filled and focused state.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["field.state-data"]
+    },
+    {
+      "id": "field.item",
+      "description": "Field.Item carries invalid, disabled and required state for grouped controls.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["field.item"]
+    },
+    {
+      "id": "field.validity",
+      "description": "Field.Validity maps state and hides content when match does not match.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["field.validity"]
     }
   ],
   "states": {
     "appearance": ["default"],
-    "interaction": ["default", "focus", "disabled", "readOnly"],
-    "data": ["valid", "invalid", "required", "with-description", "with-error"]
+    "interaction": [
+      "default",
+      "focus",
+      "disabled",
+      "readOnly",
+      "valid",
+      "invalid",
+      "validating",
+      "submitting"
+    ],
+    "data": [
+      "valid",
+      "invalid",
+      "required",
+      "with-description",
+      "with-error",
+      "dirty",
+      "touched",
+      "filled",
+      "focused",
+      "validation",
+      "server-errors"
+    ]
   },
   "accessibility": {
     "pattern": "field",
     "standards": [
       {
         "source": "html",
-        "title": "HTML forms — label and input",
+        "title": "HTML forms \u2014 label and input",
         "url": "https://html.spec.whatwg.org/multipage/forms.html",
         "version": "living",
         "reviewedAt": "2026-11-30"
@@ -140,29 +246,60 @@
   },
   "design": {
     "tokens": ["field.gap", "color.text-muted", "color.danger-text", "font.size.sm"],
-    "dataAttributes": ["data-invalid", "data-disabled", "data-required", "data-readonly"]
+    "dataAttributes": [
+      "data-invalid",
+      "data-valid",
+      "data-disabled",
+      "data-required",
+      "data-readonly",
+      "data-dirty",
+      "data-touched",
+      "data-filled",
+      "data-focused",
+      "data-kavo-field-item",
+      "data-kavo-field-validity"
+    ]
   },
   "relationships": {
-    "related": ["input"],
-    "composedWith": ["input"]
+    "related": ["input", "fieldset", "form"],
+    "composedWith": ["input", "checkbox", "checkbox-group", "switch", "radio-group", "form"]
   },
   "documentation": {
     "guide": "./guide.mdx",
-    "examples": ["./examples/with-input.tsx"]
+    "examples": ["./examples/with-input.tsx", "./examples/validation.tsx"]
   },
   "verification": {
     "storyFile": "packages/react/src/components/field/field.stories.tsx",
-    "stories": ["Default", "WithDescription", "Required", "Invalid", "Disabled", "ReadOnly"],
+    "stories": [
+      "Default",
+      "WithDescription",
+      "Required",
+      "Invalid",
+      "Disabled",
+      "ReadOnly",
+      "Validation"
+    ],
     "testFiles": [
       "packages/primitives/src/field/contract.test.ts",
       "packages/react/src/unstyled/field/field.test.tsx",
+      "packages/react/src/unstyled/field/field-validation.test.tsx",
       "packages/react/src/components/field/field.test.tsx"
     ],
     "tests": [
       "field.label-association",
       "field.description-error-association",
       "field.invalid-state",
-      "field.required-state"
+      "field.required-state",
+      "field.validation-on-blur",
+      "field.validation-on-change",
+      "field.async-validation",
+      "field.dirty-touched-filled",
+      "field.actions-ref",
+      "field.control-item-validity",
+      "field.error-match",
+      "field.state-data",
+      "field.item",
+      "field.validity"
     ],
     "a11y": {
       "axe": true,

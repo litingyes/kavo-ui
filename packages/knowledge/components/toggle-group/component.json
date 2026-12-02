@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "toggle-group",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Toggle Group",
+    "category": "selection",
+    "summary": "A roving-focus group of toggles with single or multiple selection.",
+    "tags": ["group", "pressed", "roving-focus", "formatting"]
+  },
+  "intent": {
+    "useWhen": ["A formatting toolbar", "A filter bar with multiple active options"],
+    "avoidWhen": [
+      "The options are a form value \u2014 use CheckboxGroup or RadioGroup",
+      "The group is a full toolbar with inputs and links \u2014 use Toolbar"
+    ],
+    "alternatives": [
+      {
+        "id": "checkbox-group",
+        "reason": "Use CheckboxGroup when the options are form data."
+      },
+      {
+        "id": "toolbar",
+        "reason": "Use Toolbar when the group also contains inputs or links."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "ToggleGroup",
+    "primitive": "@kavo-ui/primitives/toggle",
+    "source": "packages/react/src/components/toggle/toggle.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the value, orientation and roving focus."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "toggle-group.single",
+      "description": "Without multiple, selecting a toggle replaces the current value.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toggle-group.single"]
+    },
+    {
+      "id": "toggle-group.multiple",
+      "description": "With multiple, toggles add and remove values from an array.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toggle-group.multiple"]
+    },
+    {
+      "id": "toggle-group.roving",
+      "description": "Arrow keys move focus without changing the pressed state; disabled toggles are skipped.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["toggle-group.roving"]
+    },
+    {
+      "id": "toggle-group.disabled",
+      "description": "A disabled group disables every toggle.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["toggle-group.disabled"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "hover", "focus-visible", "pressed", "disabled"],
+    "data": ["single", "multiple", "horizontal", "vertical"]
+  },
+  "accessibility": {
+    "pattern": "toggle-group",
+    "standards": [
+      {
+        "source": "apg",
+        "title": "ARIA Authoring Practices \u2014 Toolbar",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+        "version": "APG",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Arrow keys",
+        "action": "Move focus between toggles."
+      },
+      {
+        "key": "Home / End",
+        "action": "Move focus to the first or last toggle."
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Toggle the focused item."
+      }
+    ],
+    "notes": ["Give the group an aria-label.", "Roving focus keeps one tab stop for the group."]
+  },
+  "design": {
+    "tokens": ["control.gap", "toggle.height", "toggle.radius", "color.focus-ring"],
+    "dataAttributes": ["data-kavo-toggle-group", "data-orientation", "data-disabled"]
+  },
+  "relationships": {
+    "related": ["toggle", "toolbar", "checkbox-group"],
+    "composedWith": ["toolbar", "toggle"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/formatting-group.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/toggle/toggle.stories.tsx",
+    "stories": ["Group", "Multiple", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/toggle/contract.test.ts",
+      "packages/react/src/unstyled/toggle/toggle.test.tsx",
+      "packages/react/src/components/toggle/toggle.test.tsx"
+    ],
+    "tests": [
+      "toggle-group.single",
+      "toggle-group.multiple",
+      "toggle-group.roving",
+      "toggle-group.disabled"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

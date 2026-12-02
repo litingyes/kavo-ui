@@ -1,0 +1,223 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "checkbox",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Checkbox",
+    "category": "form",
+    "summary": "A native checkbox with a decorative indicator, indeterminate and group support.",
+    "tags": ["form", "selection", "indeterminate", "native"]
+  },
+  "intent": {
+    "useWhen": [
+      "Selecting one or more independent options",
+      "Accepting terms or conditions",
+      "Toggling a setting that is part of a group"
+    ],
+    "avoidWhen": [
+      "A single immediate on/off setting \u2014 use Switch",
+      "Exactly one option from a short list \u2014 use RadioGroup"
+    ],
+    "alternatives": [
+      {
+        "id": "switch",
+        "reason": "Use Switch for a single immediate setting."
+      },
+      {
+        "id": "radio-group",
+        "reason": "Use RadioGroup when exactly one option is valid."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Checkbox",
+    "primitive": "@kavo-ui/primitives/checkbox",
+    "source": "packages/react/src/components/checkbox/checkbox.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Wraps a real checkbox input and the decorative indicator."
+    },
+    {
+      "name": "Indicator",
+      "required": false,
+      "description": "A decorative check or dash; hidden from assistive technology."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "checkbox.native-element",
+      "description": "Renders a native checkbox input; no div role=checkbox.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["checkbox.toggle"]
+    },
+    {
+      "id": "checkbox.states",
+      "description": "Checked, unchecked and indeterminate states are exposed through data-state and the native input.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["checkbox.toggle", "checkbox.indeterminate"]
+    },
+    {
+      "id": "checkbox.keyboard",
+      "description": "Space toggles the focused checkbox through native behavior.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["checkbox.keyboard"]
+    },
+    {
+      "id": "checkbox.controlled",
+      "description": "checked/onCheckedChange support controlled use; defaultChecked supports uncontrolled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox.controlled"]
+    },
+    {
+      "id": "checkbox.indeterminate",
+      "description": "Indeterminate sets the native indeterminate property and the mixed visual state.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["checkbox.indeterminate"]
+    },
+    {
+      "id": "checkbox.readonly",
+      "description": "readOnly prevents changes while keeping the control focusable and announced as readonly.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox.readonly"]
+    },
+    {
+      "id": "checkbox.field",
+      "description": "Inside Field.Root the control inherits name, label, invalid and describedby wiring.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox.field"]
+    },
+    {
+      "id": "checkbox.form",
+      "description": "A checked box submits value; an unchecked box submits uncheckedValue when provided.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["checkbox.form"]
+    },
+    {
+      "id": "checkbox.group-values",
+      "description": "CheckboxGroup owns an array value and each Checkbox.Root toggles its value.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox-group.selection"]
+    },
+    {
+      "id": "checkbox.group-parent",
+      "description": "A parent checkbox selects or clears allValues and exposes an indeterminate state.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["checkbox-group.parent"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": [
+      "default",
+      "hover",
+      "focus-visible",
+      "checked",
+      "unchecked",
+      "indeterminate",
+      "disabled",
+      "readonly",
+      "invalid"
+    ],
+    "data": ["standalone", "group", "parent", "form"]
+  },
+  "accessibility": {
+    "pattern": "checkbox",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML forms",
+        "url": "https://html.spec.whatwg.org/multipage/forms.html",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Space",
+        "action": "Toggle the checkbox."
+      }
+    ],
+    "notes": [
+      "Give the checkbox a visible label or aria-label.",
+      "Do not replace the native checkbox with a div.",
+      "The indicator is decorative; state is carried by the input."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "color.action-primary",
+      "color.border-control",
+      "color.focus-ring",
+      "checkbox.size",
+      "checkbox.radius"
+    ],
+    "dataAttributes": [
+      "data-state",
+      "data-checked",
+      "data-indeterminate",
+      "data-disabled",
+      "data-readonly",
+      "data-required",
+      "data-invalid"
+    ]
+  },
+  "relationships": {
+    "related": ["switch", "radio-group", "field"],
+    "composedWith": ["field", "fieldset", "checkbox-group"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/group.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/checkbox/checkbox.stories.tsx",
+    "stories": ["Default", "Checked", "Indeterminate", "Disabled", "Group"],
+    "testFiles": [
+      "packages/primitives/src/checkbox/contract.test.ts",
+      "packages/react/src/unstyled/checkbox/checkbox.test.tsx",
+      "packages/react/src/components/checkbox/checkbox.test.tsx"
+    ],
+    "tests": [
+      "checkbox.native-element",
+      "checkbox.states",
+      "checkbox.keyboard",
+      "checkbox.controlled",
+      "checkbox.readonly",
+      "checkbox.field",
+      "checkbox.form",
+      "checkbox.group-values",
+      "checkbox.group-parent"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

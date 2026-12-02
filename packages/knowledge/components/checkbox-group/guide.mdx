@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Checkbox Group" />
+
+# Checkbox Group
+
+`CheckboxGroup` shares an array value, disabled/readOnly state and an optional parent checkbox across
+a set of checkboxes.
+
+## Structure
+
+```tsx
+<CheckboxGroup aria-label="Permissions" allValues={['read', 'write']}>
+  <label htmlFor="read">
+    <Checkbox.Root id="read" value="read">
+      <Checkbox.Indicator />
+    </Checkbox.Root>
+    Read
+  </label>
+  <label htmlFor="all">
+    <Checkbox.Root id="all" parent>
+      <Checkbox.Indicator />
+    </Checkbox.Root>
+    All
+  </label>
+</CheckboxGroup>
+```
+
+## Rules
+
+- Provide `aria-label` or `aria-labelledby`; prefer `Fieldset.Legend` for a visible legend.
+- Pass `allValues` when using a parent checkbox.
+- Each child needs `value` and its own label.
+- Use `value/defaultValue/onValueChange` for a string array.
+- Do not use a checkbox group for exactly-one selection.
+
+## Accessibility
+
+- The group renders `role="group"` and shares disabled/required/invalid state with its children.
+- The parent checkbox exposes checked, unchecked and indeterminate states.

@@ -11,6 +11,15 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-field--invalid');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-checkbox--group');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-toggle--group');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-form--validation');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-dialog--open');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
