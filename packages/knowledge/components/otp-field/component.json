@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "otp-field",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "OTP Field",
+    "category": "form",
+    "summary": "A one-time-code input that keeps digits, enforces length and reports completion.",
+    "tags": ["verification", "code", "one-time", "input"]
+  },
+  "intent": {
+    "useWhen": ["Two-factor and email verification codes", "Short numeric confirmation codes"],
+    "avoidWhen": [
+      "Long-form numeric entry — use NumberField",
+      "Password entry — use Input type=password"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "OTPField",
+    "primitive": "@kavo-ui/primitives/otp-field",
+    "source": "packages/react/src/components/otp-field/otp-field.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns the sanitized value and length."
+    },
+    {
+      "name": "Input",
+      "required": true,
+      "description": "Numeric one-time-code text input."
+    },
+    {
+      "name": "Separator",
+      "required": false,
+      "description": "Decorative divider between visual groups."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "otp-field.input",
+      "description": "The input uses inputMode=numeric, autocomplete=one-time-code and the configured maxLength.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["otp-field.input"]
+    },
+    {
+      "id": "otp-field.sanitize",
+      "description": "Non-digit characters are stripped and the value is limited to the length.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["otp-field.sanitize"]
+    },
+    {
+      "id": "otp-field.complete",
+      "description": "onComplete fires once when the code reaches the full length.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["otp-field.complete"]
+    },
+    {
+      "id": "otp-field.controlled",
+      "description": "value/onValueChange support controlled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["otp-field.controlled"]
+    },
+    {
+      "id": "otp-field.disabled",
+      "description": "Disabled disables the input.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["otp-field.disabled"]
+    },
+    {
+      "id": "otp-field.separator",
+      "description": "Separators are decorative and hidden from assistive technology.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["otp-field.separator"]
+    },
+    {
+      "id": "otp-field.field",
+      "description": "Inside Field.Root the input inherits name and describedby.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["otp-field.field"]
+    },
+    {
+      "id": "otp-field.styles",
+      "description": "Styled parts expose kavo-otp-field classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["otp-field.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["empty", "partial", "complete", "disabled", "invalid"],
+    "data": ["length", "controlled"]
+  },
+  "accessibility": {
+    "pattern": "textbox",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "0-9",
+        "action": "Enter a digit; other characters are ignored."
+      }
+    ],
+    "notes": [
+      "Always provide an accessible name, such as Field.Label.",
+      "Do not split the code into separate inputs; a single input supports paste and autofill.",
+      "Use autocomplete=one-time-code."
+    ]
+  },
+  "design": {
+    "tokens": ["otp-field.width", "color.border-control", "color.focus-ring", "color.danger"],
+    "dataAttributes": ["data-length", "data-disabled", "data-invalid"]
+  },
+  "relationships": {
+    "related": ["field", "input"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/otp-field/otp-field.stories.tsx",
+    "stories": ["Default", "Filled", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/otp-field/contract.test.ts",
+      "packages/react/src/unstyled/otp-field/otp-field.test.tsx",
+      "packages/react/src/components/otp-field/otp-field.test.tsx"
+    ],
+    "tests": [
+      "otp-field.input",
+      "otp-field.sanitize",
+      "otp-field.complete",
+      "otp-field.controlled",
+      "otp-field.disabled",
+      "otp-field.separator",
+      "otp-field.field",
+      "otp-field.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

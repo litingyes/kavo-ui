@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "slider",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Slider",
+    "category": "form",
+    "summary": "A draggable control for selecting one value or a range within bounds.",
+    "tags": ["range", "input", "value"]
+  },
+  "intent": {
+    "useWhen": [
+      "Volume, price or opacity controls",
+      "Filtering a numeric range",
+      "Settings with bounded values"
+    ],
+    "avoidWhen": [
+      "Free-form numeric entry — use NumberField",
+      "A measurement with low/high context — use Meter"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Slider",
+    "primitive": "@kavo-ui/primitives/slider",
+    "source": "packages/react/src/components/slider/slider.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns values, range, step, orientation and disabled."
+    },
+    {
+      "name": "Label",
+      "required": false,
+      "description": "Visible label linked to each thumb."
+    },
+    {
+      "name": "Control",
+      "required": false,
+      "description": "Pointer and drag surface."
+    },
+    {
+      "name": "Track",
+      "required": true,
+      "description": "The rail behind the indicator."
+    },
+    {
+      "name": "Indicator",
+      "required": false,
+      "description": "The filled portion between the values."
+    },
+    {
+      "name": "Thumb",
+      "required": true,
+      "description": "Role=slider focusable handle."
+    },
+    {
+      "name": "Value",
+      "required": false,
+      "description": "Formatted value output."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "slider.aria",
+      "description": "Thumbs expose role=slider with aria-valuemin/max/now and orientation.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["slider.aria"]
+    },
+    {
+      "id": "slider.keyboard",
+      "description": "Arrows, PageUp/PageDown and Home/End update the focused thumb.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["slider.keyboard"]
+    },
+    {
+      "id": "slider.range",
+      "description": "Range sliders render two thumbs and keep values ordered.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["slider.range"]
+    },
+    {
+      "id": "slider.disabled",
+      "description": "Disabled removes the tab stop and ignores input.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["slider.disabled"]
+    },
+    {
+      "id": "slider.controlled",
+      "description": "value/onValueChange support controlled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["slider.controlled"]
+    },
+    {
+      "id": "slider.styles",
+      "description": "Styled parts expose kavo-slider classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["slider.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "hover", "focus-visible", "dragging", "disabled"],
+    "data": ["horizontal", "vertical", "single", "range"]
+  },
+  "accessibility": {
+    "pattern": "slider",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowRight",
+        "action": "Increase by one step."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Decrease by one step."
+      },
+      {
+        "key": "ArrowUp",
+        "action": "Increase by one step."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Decrease by one step."
+      },
+      {
+        "key": "PageUp",
+        "action": "Increase by a large step."
+      },
+      {
+        "key": "PageDown",
+        "action": "Decrease by a large step."
+      },
+      {
+        "key": "Home",
+        "action": "Set the minimum."
+      },
+      {
+        "key": "End",
+        "action": "Set the maximum."
+      }
+    ],
+    "notes": [
+      "Use one thumb for a single value and two for a range.",
+      "Always provide a label or aria-label.",
+      "Do not use a slider when precise numeric entry is required."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "slider.height",
+      "slider.thumb",
+      "slider.hit-size",
+      "color.action-primary",
+      "color.focus-ring"
+    ],
+    "dataAttributes": ["data-orientation", "data-disabled"]
+  },
+  "relationships": {
+    "related": ["number-field", "meter"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/slider/slider.stories.tsx",
+    "stories": ["Default", "Range", "Vertical", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/slider/contract.test.ts",
+      "packages/react/src/unstyled/slider/slider.test.tsx",
+      "packages/react/src/components/slider/slider.test.tsx"
+    ],
+    "tests": [
+      "slider.aria",
+      "slider.keyboard",
+      "slider.range",
+      "slider.disabled",
+      "slider.controlled",
+      "slider.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

@@ -87,6 +87,22 @@
     "./alert-dialog": {
       "types": "./dist/alert-dialog/index.d.ts",
       "import": "./dist/alert-dialog/index.js"
+    },
+    "./slider": {
+      "types": "./dist/slider/index.d.ts",
+      "import": "./dist/slider/index.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field/index.d.ts",
+      "import": "./dist/number-field/index.js"
+    },
+    "./otp-field": {
+      "types": "./dist/otp-field/index.d.ts",
+      "import": "./dist/otp-field/index.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area/index.d.ts",
+      "import": "./dist/scroll-area/index.js"
     }
   },
   "scripts": {

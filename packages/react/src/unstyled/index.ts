@@ -1,3 +1,4 @@
+/* oxlint-disable eslint/max-lines -- public barrel file lists the full component surface. */
 export {
   Accordion,
   AccordionContext,
@@ -235,3 +236,73 @@ export {
 export { TabsIndicator, type TabsIndicatorProps } from './tabs';
 export { DialogViewport, type DialogViewportProps, type DialogActions } from './dialog';
 export * from './alert-dialog';
+export {
+  Slider,
+  SliderContext,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderRoot,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+  useSliderContext,
+  type SliderContextValue,
+  type SliderControlProps,
+  type SliderIndicatorProps,
+  type SliderLabelProps,
+  type SliderRootProps,
+  type SliderThumbProps,
+  type SliderTrackProps,
+  type SliderValueProps,
+} from './slider';
+export {
+  NumberField,
+  NumberFieldContext,
+  NumberFieldDecrement,
+  NumberFieldGroup,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldRoot,
+  NumberFieldScrubArea,
+  NumberFieldScrubAreaCursor,
+  useNumberFieldContext,
+  type NumberFieldContextValue,
+  type NumberFieldDecrementProps,
+  type NumberFieldGroupProps,
+  type NumberFieldIncrementProps,
+  type NumberFieldInputProps,
+  type NumberFieldRootProps,
+  type NumberFieldScrubAreaCursorProps,
+  type NumberFieldScrubAreaProps,
+} from './number-field';
+export {
+  OTPField,
+  OTPFieldContext,
+  OTPFieldInput,
+  OTPFieldRoot,
+  OTPFieldSeparator,
+  useOTPFieldContext,
+  type OTPFieldContextValue,
+  type OTPFieldInputProps,
+  type OTPFieldRootProps,
+  type OTPFieldSeparatorProps,
+} from './otp-field';
+export {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaContext,
+  ScrollAreaCorner,
+  ScrollAreaRoot,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+  useScrollAreaContext,
+  type ScrollAreaContentProps,
+  type ScrollAreaContextValue,
+  type ScrollAreaCornerProps,
+  type ScrollAreaRootProps,
+  type ScrollAreaScrollbarProps,
+  type ScrollAreaThumbProps,
+  type ScrollAreaViewportProps,
+} from './scroll-area';

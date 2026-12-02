@@ -7,13 +7,13 @@
 
 当前证据：
 
-- **386** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **678** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
-- **87** 个组件级 axe 扫描（light/dark）零 violation。
-- **13** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress。
-- `kavo validate --trace`：21 个组件 + 1 个 pattern、115 个 `must` 行为、0 missing。
+- **428** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **818** 个 Playwright 测试通过（30 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit。
+- **104** 个组件级 axe 扫描（light/dark）零 violation。
+- **16** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress。
+- `kavo validate --trace`：25 个组件 + 1 个 pattern、137 个 `must` 行为、0 missing。
 
-人工 VoiceOver/Safari 证据尚未记录，因此 21 个组件保持 **beta**，不标 stable。
+人工 VoiceOver/Safari 证据尚未记录，因此 25 个组件保持 **beta**，不标 stable。
 
 | 组件   | 要求                           | Vitest 证据                           | Playwright / axe 证据                                  | 人工 |
 | ------ | ------------------------------ | ------------------------------------- | ------------------------------------------------------ | ---- |
@@ -66,6 +66,15 @@
 | Meter       | `meter.spec.ts`、axe default/poor                       | 否            |
 | Toolbar     | `toolbar.spec.ts`、axe default/vertical/disabled        | 是            |
 | AlertDialog | `alert-dialog.spec.ts`、axe open                        | 是            |
+
+## Wave 3 追加证据
+
+| 组件        | Playwright / axe                                      | ARIA snapshot |
+| ----------- | ----------------------------------------------------- | ------------- |
+| Slider      | `slider.spec.ts`、axe default/range/vertical/disabled | 是            |
+| NumberField | `number-field.spec.ts`、axe default/bounds/disabled   | 是            |
+| OTPField    | `otp-field.spec.ts`、axe default/filled/disabled      | 是            |
+| ScrollArea  | `scroll-area.spec.ts`、axe default/horizontal/both    | 否            |
 
 ## 说明
 

@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "scroll-area",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Scroll Area",
+    "category": "layout",
+    "summary": "A styled scroll container with custom scrollbars and a keyboard-focusable viewport.",
+    "tags": ["scroll", "overflow", "custom scrollbar"]
+  },
+  "intent": {
+    "useWhen": [
+      "Long lists or panels inside a fixed-height container",
+      "Horizontal timelines and code blocks",
+      "Overlays that need a consistent custom scrollbar"
+    ],
+    "avoidWhen": [
+      "The page itself scrolls — use native page scrolling",
+      "A virtualized list — use a virtualizer with a scroll area viewport"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "ScrollArea",
+    "primitive": "@kavo-ui/primitives/scroll-area",
+    "source": "packages/react/src/components/scroll-area/scroll-area.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Positions the viewport and custom scrollbars."
+    },
+    {
+      "name": "Viewport",
+      "required": true,
+      "description": "Overflow container, focusable for keyboard scrolling."
+    },
+    {
+      "name": "Content",
+      "required": false,
+      "description": "Sizing wrapper for the content."
+    },
+    {
+      "name": "Scrollbar",
+      "required": false,
+      "description": "Decorative custom scrollbar for one orientation."
+    },
+    {
+      "name": "Thumb",
+      "required": false,
+      "description": "Decorative draggable thumb."
+    },
+    {
+      "name": "Corner",
+      "required": false,
+      "description": "Decorative corner filler."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "scroll-area.viewport",
+      "description": "The viewport is focusable and exposes the scrollable content.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["scroll-area.viewport"]
+    },
+    {
+      "id": "scroll-area.scrollbar",
+      "description": "Scrollbars render only on overflow and are hidden from assistive technology.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["scroll-area.scrollbar"]
+    },
+    {
+      "id": "scroll-area.corner",
+      "description": "The corner filler is decorative.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["scroll-area.corner"]
+    },
+    {
+      "id": "scroll-area.styles",
+      "description": "Styled parts expose kavo-scroll-area classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["scroll-area.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["overflowing", "not-overflowing", "scrolling"],
+    "data": ["vertical", "horizontal", "both"]
+  },
+  "accessibility": {
+    "pattern": "region",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "PageDown",
+        "action": "Scroll the focused viewport down."
+      },
+      {
+        "key": "PageUp",
+        "action": "Scroll the focused viewport up."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Scroll horizontally when the viewport is focused."
+      }
+    ],
+    "notes": [
+      "Keep the viewport in the tab order so keyboard users can scroll.",
+      "Custom scrollbars are decorative; the viewport must remain scrollable.",
+      "Do not put focusable content inside an aria-hidden scrollbar."
+    ]
+  },
+  "design": {
+    "tokens": ["scroll-area.scrollbar-size", "color.border-subtle", "color.border-strong"],
+    "dataAttributes": ["data-orientation"]
+  },
+  "relationships": {
+    "related": ["separator"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/scroll-area/scroll-area.stories.tsx",
+    "stories": ["Default", "Horizontal", "Both"],
+    "testFiles": [
+      "packages/primitives/src/scroll-area/contract.test.ts",
+      "packages/react/src/unstyled/scroll-area/scroll-area.test.tsx",
+      "packages/react/src/components/scroll-area/scroll-area.test.tsx"
+    ],
+    "tests": [
+      "scroll-area.viewport",
+      "scroll-area.scrollbar",
+      "scroll-area.corner",
+      "scroll-area.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

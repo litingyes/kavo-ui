@@ -1,0 +1,53 @@
+@layer kavo.components {
+  .kavo-otp-field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-space-2);
+    font-family: var(--kavo-font-family-mono);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-otp-field-input {
+    inline-size: var(--kavo-otp-field-width);
+    padding-block: var(--kavo-space-2);
+    padding-inline: var(--kavo-space-3);
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    font: inherit;
+    font-size: var(--kavo-font-size-xl);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.4em;
+    text-align: center;
+  }
+
+  .kavo-otp-field-input:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-otp-field-input[aria-invalid='true'] {
+    border-color: var(--kavo-color-danger);
+  }
+
+  .kavo-otp-field-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .kavo-otp-field-separator {
+    inline-size: var(--kavo-space-3);
+    block-size: 1px;
+    background: var(--kavo-color-border-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-otp-field-input {
+      border-color: ButtonText;
+    }
+
+    .kavo-otp-field-separator {
+      background: CanvasText;
+    }
+  }
+}

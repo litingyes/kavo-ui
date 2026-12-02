@@ -12,9 +12,13 @@
 @import './form.css';
 @import './input.css';
 @import './meter.css';
+@import './number-field.css';
+@import './otp-field.css';
 @import './progress.css';
 @import './radio.css';
+@import './scroll-area.css';
 @import './separator.css';
+@import './slider.css';
 @import './switch.css';
 @import './tabs.css';
 @import './toggle.css';

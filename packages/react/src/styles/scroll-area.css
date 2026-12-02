@@ -1,0 +1,82 @@
+@layer kavo.components {
+  .kavo-scroll-area {
+    position: relative;
+    overflow: hidden;
+    min-inline-size: 0;
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+  }
+
+  .kavo-scroll-area-viewport {
+    overflow: auto;
+    scrollbar-width: none;
+    max-block-size: 100%;
+  }
+
+  .kavo-scroll-area-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kavo-scroll-area-viewport:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  .kavo-scroll-area-content {
+    min-inline-size: 100%;
+  }
+
+  .kavo-scroll-area-scrollbar {
+    position: absolute;
+    border-radius: var(--kavo-radius-full);
+    background: color-mix(in oklab, var(--kavo-color-border-subtle) 65%, transparent);
+    touch-action: none;
+  }
+
+  .kavo-scroll-area-scrollbar[data-orientation='vertical'] {
+    inset-block: var(--kavo-space-1);
+    inset-inline-end: var(--kavo-space-1);
+    inline-size: var(--kavo-scroll-area-scrollbar-size);
+  }
+
+  .kavo-scroll-area-scrollbar[data-orientation='horizontal'] {
+    inset-block-end: var(--kavo-space-1);
+    inset-inline: var(--kavo-space-1);
+    block-size: var(--kavo-scroll-area-scrollbar-size);
+  }
+
+  .kavo-scroll-area-thumb {
+    position: absolute;
+    border-radius: inherit;
+    background: var(--kavo-color-border-strong);
+    cursor: grab;
+  }
+
+  .kavo-scroll-area-thumb[data-orientation='vertical'] {
+    inset-inline: 0;
+  }
+
+  .kavo-scroll-area-thumb[data-orientation='horizontal'] {
+    inset-block: 0;
+  }
+
+  .kavo-scroll-area-corner {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: var(--kavo-scroll-area-scrollbar-size);
+    block-size: var(--kavo-scroll-area-scrollbar-size);
+    background: var(--kavo-color-surface);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-scroll-area {
+      border-color: CanvasText;
+    }
+
+    .kavo-scroll-area-thumb {
+      background: Highlight;
+    }
+  }
+}

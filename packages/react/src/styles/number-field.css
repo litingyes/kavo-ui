@@ -1,0 +1,103 @@
+@layer kavo.components {
+  .kavo-number-field {
+    display: grid;
+    gap: var(--kavo-space-2);
+    inline-size: fit-content;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-number-field-group {
+    display: inline-flex;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+  }
+
+  .kavo-number-field-group:focus-within {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-number-field-input {
+    inline-size: 5.5rem;
+    min-inline-size: 0;
+    padding-block: var(--kavo-space-2);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kavo-number-field-input:focus {
+    outline: none;
+  }
+
+  .kavo-number-field-input[aria-invalid='true'] {
+    color: var(--kavo-color-danger-text);
+  }
+
+  .kavo-number-field-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+    font: inherit;
+    font-size: var(--kavo-font-size-lg);
+    cursor: pointer;
+  }
+
+  .kavo-number-field-button:hover:not(:disabled) {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-number-field-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  .kavo-number-field-scrub-area {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    inline-size: fit-content;
+    cursor: ew-resize;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .kavo-number-field-scrub-area-cursor {
+    display: inline-block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 1px solid var(--kavo-color-border-strong);
+    border-radius: var(--kavo-radius-full);
+    background: var(--kavo-color-surface);
+  }
+
+  .kavo-number-field[data-disabled] {
+    opacity: 0.55;
+  }
+
+  .kavo-number-field[data-invalid] .kavo-number-field-group {
+    border-color: var(--kavo-color-danger);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-number-field-group {
+      border-color: ButtonText;
+    }
+
+    .kavo-number-field-group:focus-within {
+      outline-color: Highlight;
+    }
+  }
+}

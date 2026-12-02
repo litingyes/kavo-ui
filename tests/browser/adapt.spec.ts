@@ -32,6 +32,18 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-alertdialog--open');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-slider--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-numberfield--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-otpfield--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-scrollarea--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-dialog--open');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

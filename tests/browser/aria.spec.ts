@@ -143,3 +143,24 @@ test('progress accessible tree', async ({ page }) => {
       - progressbar "Uploading files"
     `);
 });
+
+test('slider accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-slider--default');
+  await expect(page.getByRole('slider', { name: 'Volume' })).toMatchAriaSnapshot(`
+      - slider "Volume"
+    `);
+});
+
+test('number field accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-numberfield--default');
+  await expect(page.getByRole('spinbutton', { name: 'Quantity' })).toMatchAriaSnapshot(`
+      - spinbutton "Quantity": "5"
+    `);
+});
+
+test('otp field accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-otpfield--filled');
+  await expect(page.getByRole('textbox', { name: 'Verification code' })).toMatchAriaSnapshot(`
+      - textbox "Verification code": "123456"
+    `);
+});

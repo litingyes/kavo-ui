@@ -1,0 +1,236 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "number-field",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Number Field",
+    "category": "form",
+    "summary": "A numeric input with stepper buttons, bounds and optional scrub area.",
+    "tags": ["number", "stepper", "input", "scrub"]
+  },
+  "intent": {
+    "useWhen": [
+      "Quantities, prices and bounded numeric settings",
+      "Forms that need step and min/max",
+      "Numeric input with increment/decrement controls"
+    ],
+    "avoidWhen": ["Free-range selection — use Slider", "A measurement gauge — use Meter"],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "NumberField",
+    "primitive": "@kavo-ui/primitives/number-field",
+    "source": "packages/react/src/components/number-field/number-field.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns value, range, step and disabled."
+    },
+    {
+      "name": "ScrubArea",
+      "required": false,
+      "description": "Pointer drag surface for changing the value."
+    },
+    {
+      "name": "ScrubAreaCursor",
+      "required": false,
+      "description": "Decorative cursor indicator."
+    },
+    {
+      "name": "Group",
+      "required": false,
+      "description": "Role=group around the controls."
+    },
+    {
+      "name": "Decrement",
+      "required": true,
+      "description": "Step-down button."
+    },
+    {
+      "name": "Input",
+      "required": true,
+      "description": "Role=spinbutton text input."
+    },
+    {
+      "name": "Increment",
+      "required": true,
+      "description": "Step-up button."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "number-field.input",
+      "description": "The input exposes role=spinbutton and aria-valuenow/min/max.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["number-field.input"]
+    },
+    {
+      "id": "number-field.buttons",
+      "description": "Increment and decrement step the value and disable at bounds.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["number-field.buttons"]
+    },
+    {
+      "id": "number-field.keyboard",
+      "description": "Arrow and Page keys step the value; Home/End jump to bounds.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["number-field.keyboard"]
+    },
+    {
+      "id": "number-field.bounds",
+      "description": "Buttons disable at the min and max.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["number-field.bounds"]
+    },
+    {
+      "id": "number-field.typing",
+      "description": "Typed values are parsed and clamped on blur.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["number-field.typing"]
+    },
+    {
+      "id": "number-field.disabled",
+      "description": "Disabled disables the input and buttons.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["number-field.disabled"]
+    },
+    {
+      "id": "number-field.field",
+      "description": "Inside Field.Root the input inherits name and describedby.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["number-field.field"]
+    },
+    {
+      "id": "number-field.scrub-area",
+      "description": "Pointer movement on the scrub area changes the value.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["number-field.scrub-area"]
+    },
+    {
+      "id": "number-field.styles",
+      "description": "Styled parts expose kavo-number-field classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["number-field.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["default", "focus", "hover", "disabled", "readonly"],
+    "data": ["bounded", "unbounded", "scrubbable"]
+  },
+  "accessibility": {
+    "pattern": "spinbutton",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "ArrowUp",
+        "action": "Increase by one step."
+      },
+      {
+        "key": "ArrowDown",
+        "action": "Decrease by one step."
+      },
+      {
+        "key": "PageUp",
+        "action": "Increase by a large step."
+      },
+      {
+        "key": "PageDown",
+        "action": "Decrease by a large step."
+      },
+      {
+        "key": "Home",
+        "action": "Set the minimum."
+      },
+      {
+        "key": "End",
+        "action": "Set the maximum."
+      },
+      {
+        "key": "Enter",
+        "action": "Commit the typed value."
+      }
+    ],
+    "notes": [
+      "Always provide an accessible name through Field.Label or aria-label.",
+      "Clamp values on blur; do not silently accept out-of-range input.",
+      "Stepper buttons are mouse accelerators; the input carries the value semantics."
+    ]
+  },
+  "design": {
+    "tokens": ["color.border-control", "color.focus-ring", "color.danger"],
+    "dataAttributes": ["data-disabled", "data-readonly", "data-invalid"]
+  },
+  "relationships": {
+    "related": ["field", "slider"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/number-field/number-field.stories.tsx",
+    "stories": ["Default", "Bounds", "Disabled"],
+    "testFiles": [
+      "packages/primitives/src/number-field/contract.test.ts",
+      "packages/react/src/unstyled/number-field/number-field.test.tsx",
+      "packages/react/src/components/number-field/number-field.test.tsx"
+    ],
+    "tests": [
+      "number-field.input",
+      "number-field.buttons",
+      "number-field.keyboard",
+      "number-field.bounds",
+      "number-field.typing",
+      "number-field.disabled",
+      "number-field.field",
+      "number-field.scrub-area",
+      "number-field.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}
