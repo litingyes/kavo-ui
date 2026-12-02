@@ -1,17 +1,6 @@
-export interface FieldLike {
-  ids: {
-    controlId: string;
-    labelId: string;
-    descriptionId: string;
-    errorId: string;
-  };
-  invalid: boolean;
-  disabled: boolean;
-  required: boolean;
-  readOnly: boolean;
-  hasDescription: boolean;
-  hasError: boolean;
-}
+import { getFieldDescribedBy, type FieldControlContext } from '../field/contract';
+
+export type FieldLike = FieldControlContext;
 
 export interface InputState {
   /** The enclosing field, when the input is rendered inside `Field.Root`. */
@@ -52,11 +41,7 @@ export function getInputProps(state: InputState = {}): InputPartProps {
   const readOnly = state.readOnly ?? field?.readOnly ?? false;
 
   const describedBy =
-    [
-      state.ariaDescribedBy,
-      field?.hasDescription ? field.ids.descriptionId : null,
-      field?.hasError ? field.ids.errorId : null,
-    ]
+    [state.ariaDescribedBy, getFieldDescribedBy(field)]
       .filter((value): value is string => Boolean(value))
       .join(' ') || undefined;
 

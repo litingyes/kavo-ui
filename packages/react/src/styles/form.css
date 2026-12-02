@@ -1,0 +1,13 @@
+@layer kavo.components {
+  .kavo-form {
+    display: grid;
+    gap: var(--kavo-form-gap);
+    min-width: 0;
+    font-family: var(--kavo-font-family-sans);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-form[data-submitting] {
+    cursor: progress;
+  }
+}

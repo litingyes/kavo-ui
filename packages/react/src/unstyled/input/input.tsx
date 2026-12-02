@@ -16,7 +16,16 @@ function isDev(): boolean {
  * invalid/disabled/required/readOnly state, and `aria-describedby` wiring.
  */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
-  { invalid, id, disabled, required, readOnly, 'aria-describedby': ariaDescribedBy, ...props },
+  {
+    invalid,
+    id,
+    name,
+    disabled,
+    required,
+    readOnly,
+    'aria-describedby': ariaDescribedBy,
+    ...props
+  },
   ref,
 ) {
   const field = useFieldContext();
@@ -41,6 +50,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
         readOnly,
         ariaDescribedBy,
       })}
+      name={name ?? field?.name}
       {...props}
     />
   );

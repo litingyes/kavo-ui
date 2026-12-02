@@ -3,10 +3,17 @@ import * as React from 'react';
 
 export interface FieldContextValue {
   ids: FieldIds;
+  name?: string;
   invalid: boolean;
+  valid: boolean;
+  dirty: boolean;
+  touched: boolean;
+  filled: boolean;
+  focused: boolean;
   disabled: boolean;
   required: boolean;
   readOnly: boolean;
+  errors: string[];
   hasDescription: boolean;
   hasError: boolean;
   setHasDescription: (value: boolean) => void;

@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   getFieldDescriptionProps,
   getFieldErrorProps,
+  getFieldItemProps,
   getFieldIds,
   getFieldLabelProps,
   getFieldRootProps,
+  getFieldValidityProps,
   isFieldErrorVisible,
 } from './contract';
 
@@ -58,5 +60,50 @@ describe('field contract', () => {
     expect(isFieldErrorVisible({ invalid: true, hasContent: true })).toBe(true);
     expect(isFieldErrorVisible({ invalid: true, hasContent: false })).toBe(false);
     expect(isFieldErrorVisible({ invalid: false, hasContent: true })).toBe(false);
+  });
+});
+
+describe('field state and validity contract', () => {
+  it('field.state-data: exposes valid, dirty, touched, filled and focused', () => {
+    const props = getFieldRootProps({
+      valid: true,
+      dirty: true,
+      touched: true,
+      filled: true,
+      focused: true,
+    });
+
+    expect(props['data-valid']).toBe('');
+    expect(props['data-dirty']).toBe('');
+    expect(props['data-touched']).toBe('');
+    expect(props['data-filled']).toBe('');
+    expect(props['data-focused']).toBe('');
+  });
+
+  it('field.item: carries validity and disabled state for grouped controls', () => {
+    const props = getFieldItemProps({ invalid: true, disabled: true, required: true });
+    expect(props['data-kavo-field-item']).toBe('');
+    expect(props['data-invalid']).toBe('');
+    expect(props['data-disabled']).toBe('');
+    expect(props['data-required']).toBe('');
+    expect(props['data-readonly']).toBeUndefined();
+  });
+
+  it('field.validity: maps state and hides non-matching content', () => {
+    const valid = getFieldValidityProps({ valid: true, filled: true }, 'valid');
+    expect(valid['data-state']).toBe('valid');
+    expect(valid.hidden).toBeUndefined();
+
+    const invalid = getFieldValidityProps({ invalid: true, valid: false }, 'valid');
+    expect(invalid['data-state']).toBe('invalid');
+    expect(invalid.hidden).toBe(true);
+
+    expect(getFieldValidityProps({ dirty: true }, 'dirty').hidden).toBeUndefined();
+    expect(getFieldValidityProps({ dirty: false }, 'dirty').hidden).toBe(true);
+  });
+
+  it('field.error-match: match true and false override the invalid default', () => {
+    expect(isFieldErrorVisible({ invalid: false, hasContent: true, match: true })).toBe(true);
+    expect(isFieldErrorVisible({ invalid: true, hasContent: true, match: false })).toBe(false);
   });
 });

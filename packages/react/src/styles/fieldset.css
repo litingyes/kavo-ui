@@ -1,0 +1,29 @@
+@layer kavo.components {
+  .kavo-fieldset {
+    display: grid;
+    gap: var(--kavo-fieldset-gap);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .kavo-fieldset-legend {
+    padding: 0;
+    color: var(--kavo-color-text-primary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-semibold);
+    line-height: var(--kavo-font-line-height-snug);
+  }
+
+  .kavo-fieldset[data-disabled] .kavo-fieldset-legend {
+    color: var(--kavo-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .kavo-fieldset-legend {
+      color: CanvasText;
+    }
+  }
+}

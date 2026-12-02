@@ -23,6 +23,16 @@
     font-weight: var(--kavo-font-weight-regular);
   }
 
+  .kavo-field-item {
+    display: grid;
+    gap: var(--kavo-field-gap);
+    min-width: 0;
+  }
+
+  .kavo-field-validity {
+    min-width: 0;
+  }
+
   .kavo-field-description {
     margin: 0;
     color: var(--kavo-color-text-muted);

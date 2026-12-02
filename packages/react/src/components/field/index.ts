@@ -1,11 +1,17 @@
 export {
   Field,
+  FieldControl,
   FieldDescription,
   FieldError,
+  FieldItem,
   FieldLabel,
   FieldRoot,
+  FieldValidity,
+  type FieldControlProps,
   type FieldDescriptionProps,
   type FieldErrorProps,
+  type FieldItemProps,
   type FieldLabelProps,
   type FieldRootProps,
+  type FieldValidityProps,
 } from './field';
