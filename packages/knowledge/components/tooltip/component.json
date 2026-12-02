@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "tooltip",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Tooltip",
+    "category": "overlay",
+    "summary": "Short descriptive text that appears on hover or focus and describes its trigger.",
+    "tags": ["hint", "description", "hover", "floating"]
+  },
+  "intent": {
+    "useWhen": [
+      "Explaining an icon-only control",
+      "Showing a keyboard shortcut",
+      "Clarifying a short label"
+    ],
+    "avoidWhen": [
+      "Interactive content — use Popover",
+      "Long content — use PreviewCard",
+      "Blocking information — use a dialog"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Tooltip",
+    "primitive": "@kavo-ui/primitives/tooltip",
+    "source": "packages/react/src/components/tooltip/tooltip.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state and open/close delays."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Button described by the tooltip while open."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Renders the tooltip at the document edge."
+    },
+    {
+      "name": "Positioner",
+      "required": true,
+      "description": "Computes and applies fixed coordinates."
+    },
+    {
+      "name": "Popup",
+      "required": true,
+      "description": "Role=tooltip content."
+    },
+    {
+      "name": "Arrow",
+      "required": false,
+      "description": "Decorative arrow."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "tooltip.hover",
+      "description": "Hovering the trigger opens the tooltip and sets aria-describedby.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["tooltip.hover"]
+    },
+    {
+      "id": "tooltip.focus",
+      "description": "Focusing the trigger opens the tooltip; blur closes it.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["tooltip.focus"]
+    },
+    {
+      "id": "tooltip.escape",
+      "description": "Escape closes the open tooltip.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["tooltip.escape"]
+    },
+    {
+      "id": "tooltip.arrow",
+      "description": "The arrow is decorative and aria-hidden.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["tooltip.arrow"]
+    },
+    {
+      "id": "tooltip.styles",
+      "description": "Styled parts expose kavo-tooltip classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["tooltip.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus", "escape"],
+    "data": ["top", "bottom", "left", "right"]
+  },
+  "accessibility": {
+    "pattern": "tooltip",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Escape",
+        "action": "Dismiss the tooltip."
+      }
+    ],
+    "notes": [
+      "Tooltip content must not contain interactive controls.",
+      "Do not use a tooltip as the only label for a control.",
+      "Open on hover and focus; never require a click."
+    ]
+  },
+  "design": {
+    "tokens": ["color.action-primary", "color.text-inverse", "z.tooltip"],
+    "dataAttributes": ["data-state", "data-side", "data-align", "data-positioned"]
+  },
+  "relationships": {
+    "related": ["popover", "preview-card"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/tooltip/tooltip.stories.tsx",
+    "stories": ["Default", "WithArrow", "Open"],
+    "testFiles": [
+      "packages/primitives/src/tooltip/contract.test.ts",
+      "packages/react/src/unstyled/tooltip/tooltip.test.tsx",
+      "packages/react/src/components/tooltip/tooltip.test.tsx"
+    ],
+    "tests": [
+      "tooltip.hover",
+      "tooltip.focus",
+      "tooltip.escape",
+      "tooltip.arrow",
+      "tooltip.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

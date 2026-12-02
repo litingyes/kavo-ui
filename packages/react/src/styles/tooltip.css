@@ -1,0 +1,78 @@
+@layer kavo.components {
+  .kavo-tooltip-positioner {
+    z-index: var(--kavo-z-tooltip);
+  }
+
+  .kavo-tooltip-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--kavo-color-text-primary);
+    font: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+  }
+
+  .kavo-tooltip-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-tooltip-popup {
+    position: relative;
+    max-inline-size: min(18rem, calc(100vw - 2 * var(--kavo-space-4)));
+    padding: var(--kavo-space-2) var(--kavo-space-3);
+    border-radius: var(--kavo-radius-sm);
+    background: var(--kavo-color-action-primary);
+    color: var(--kavo-color-text-inverse);
+    box-shadow: var(--kavo-shadow-md);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-xs);
+    line-height: var(--kavo-font-line-height-normal);
+    animation: kavo-tooltip-in var(--kavo-motion-duration-fast) var(--kavo-motion-easing-enter);
+  }
+
+  .kavo-tooltip-arrow {
+    position: absolute;
+    inset-block-end: -4px;
+    inset-inline-start: calc(50% - 4px);
+    inline-size: 8px;
+    block-size: 8px;
+    background: var(--kavo-color-action-primary);
+    transform: rotate(45deg);
+  }
+
+  .kavo-tooltip-positioner[data-side='bottom'] .kavo-tooltip-arrow {
+    inset-block-start: -4px;
+    inset-block-end: auto;
+  }
+
+  @keyframes kavo-tooltip-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-tooltip-popup {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-tooltip-popup {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+}

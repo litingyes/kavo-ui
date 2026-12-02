@@ -41,6 +41,8 @@ describe('knowledge bundle', () => {
       'meter',
       'number-field',
       'otp-field',
+      'popover',
+      'preview-card',
       'progress',
       'radio-group',
       'scroll-area',
@@ -51,6 +53,7 @@ describe('knowledge bundle', () => {
       'toggle',
       'toggle-group',
       'toolbar',
+      'tooltip',
     ]);
     expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation']);
   });

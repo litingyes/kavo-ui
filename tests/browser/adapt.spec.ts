@@ -44,6 +44,15 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-scrollarea--default');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-popover--open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-tooltip--open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-previewcard--open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-dialog--open');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();

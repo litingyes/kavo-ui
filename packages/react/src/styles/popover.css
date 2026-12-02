@@ -1,0 +1,108 @@
+@layer kavo.components {
+  .kavo-popover-positioner {
+    z-index: var(--kavo-z-popover);
+  }
+
+  .kavo-popover-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    padding: var(--kavo-space-2) var(--kavo-space-3);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-md);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-primary);
+    font: inherit;
+    font-weight: var(--kavo-font-weight-medium);
+    cursor: pointer;
+  }
+
+  .kavo-popover-trigger:hover {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-popover-trigger:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-popover-popup {
+    position: relative;
+    min-inline-size: 12rem;
+    max-inline-size: min(24rem, calc(100vw - 2 * var(--kavo-space-4)));
+    padding: var(--kavo-space-4);
+    border: 1px solid var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-radius-lg);
+    background: var(--kavo-color-surface-overlay);
+    color: var(--kavo-color-text-primary);
+    box-shadow: var(--kavo-shadow-lg);
+    outline: none;
+    font-family: var(--kavo-font-family-sans);
+    animation: kavo-popover-in var(--kavo-motion-duration-fast) var(--kavo-motion-easing-enter);
+  }
+
+  .kavo-popover-popup[data-state='closed'] {
+    animation: kavo-popover-out var(--kavo-motion-duration-fast) var(--kavo-motion-easing-exit)
+      forwards;
+  }
+
+  .kavo-popover-title {
+    margin: 0 0 var(--kavo-space-1);
+    font-size: var(--kavo-font-size-base);
+    font-weight: var(--kavo-font-weight-semibold);
+  }
+
+  .kavo-popover-description {
+    margin: 0;
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-sm);
+    line-height: var(--kavo-font-line-height-normal);
+  }
+
+  .kavo-popover-arrow {
+    position: absolute;
+    inset-block-start: -5px;
+    inset-inline-start: calc(50% - 5px);
+    inline-size: 10px;
+    block-size: 10px;
+    border: 1px solid var(--kavo-color-border-subtle);
+    background: var(--kavo-color-surface-overlay);
+    transform: rotate(45deg);
+  }
+
+  .kavo-popover-close {
+    margin-block-start: var(--kavo-space-3);
+  }
+
+  @keyframes kavo-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes kavo-popover-out {
+    to {
+      opacity: 0;
+      transform: translateY(-2px) scale(0.99);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-popover-popup {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-popover-popup,
+    .kavo-popover-trigger {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -164,3 +164,28 @@ test('otp field accessible tree', async ({ page }) => {
       - textbox "Verification code": "123456"
     `);
 });
+
+test('popover accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-popover--open');
+  await expect(page.getByRole('dialog', { name: 'Filter results' })).toMatchAriaSnapshot(`
+      - dialog "Filter results":
+        - heading "Filter results" [level=2]
+        - paragraph: Choose a status to narrow the list.
+    `);
+});
+
+test('tooltip accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-tooltip--open');
+  await expect(page.getByRole('tooltip')).toMatchAriaSnapshot(`
+      - tooltip "Copy the current URL"
+    `);
+});
+
+test('preview card accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-previewcard--open');
+  await expect(page.getByRole('dialog', { name: 'Ada Lovelace' })).toMatchAriaSnapshot(`
+      - dialog "Ada Lovelace":
+        - heading "Ada Lovelace" [level=3]
+        - paragraph: Mathematician and writer, known for the first published algorithm.
+    `);
+});

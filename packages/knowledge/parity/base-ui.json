@@ -772,27 +772,35 @@
       "id": "popover",
       "name": "Popover",
       "category": "overlay",
-      "status": "planned",
+      "status": "covered",
       "wave": 4,
-      "kavo": [],
+      "kavo": ["popover"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
+        "Popup": "Popup",
         "Arrow": "Arrow",
         "Title": "Title",
         "Description": "Description",
         "Close": "Close",
-        "Viewport": "Viewport",
+        "Viewport": null,
         "Handle": null
       },
       "excludedParts": [
         {
+          "part": "Backdrop",
+          "reason": "Popover is anchored and non-modal; there is no scrim to render."
+        },
+        {
+          "part": "Viewport",
+          "reason": "Kavo Positioner owns viewport collision and offset; a separate Viewport part is not exposed."
+        },
+        {
           "part": "Handle",
-          "reason": "Replaced by actionsRef and triggerId."
+          "reason": "Open state is controlled with open/onOpenChange; no detached handle object."
         }
       ],
       "scenarios": [
@@ -813,24 +821,32 @@
       "id": "preview-card",
       "name": "Preview Card",
       "category": "overlay",
-      "status": "planned",
+      "status": "covered",
       "wave": 4,
-      "kavo": [],
+      "kavo": ["preview-card"],
       "parts": {
         "Root": "Root",
         "Trigger": "Trigger",
         "Portal": "Portal",
-        "Backdrop": "Backdrop",
+        "Backdrop": null,
         "Positioner": "Positioner",
-        "Popup": "Content",
+        "Popup": "Popup",
         "Arrow": "Arrow",
-        "Viewport": "Viewport",
+        "Viewport": null,
         "Handle": null
       },
       "excludedParts": [
         {
+          "part": "Backdrop",
+          "reason": "Preview cards are hover surfaces without a modal scrim."
+        },
+        {
+          "part": "Viewport",
+          "reason": "The shared Positioner owns collision handling; no separate Viewport part."
+        },
+        {
           "part": "Handle",
-          "reason": "Replaced by actionsRef and triggerId."
+          "reason": "Open state is controlled with open/onOpenChange; no detached handle object."
         }
       ],
       "scenarios": [
@@ -1227,24 +1243,32 @@
       "id": "tooltip",
       "name": "Tooltip",
       "category": "overlay",
-      "status": "planned",
+      "status": "covered",
       "wave": 4,
-      "kavo": [],
+      "kavo": ["tooltip"],
       "parts": {
-        "Provider": "Provider",
+        "Provider": null,
         "Root": "Root",
         "Trigger": "Trigger",
         "Portal": "Portal",
         "Positioner": "Positioner",
-        "Popup": "Content",
+        "Popup": "Popup",
         "Arrow": "Arrow",
-        "Viewport": "Viewport",
+        "Viewport": null,
         "Handle": null
       },
       "excludedParts": [
         {
+          "part": "Provider",
+          "reason": "Tooltip.Root owns delay and open state; there is no separate provider layer."
+        },
+        {
+          "part": "Viewport",
+          "reason": "The shared Positioner owns collision handling; no separate Viewport part."
+        },
+        {
           "part": "Handle",
-          "reason": "Replaced by actionsRef and triggerId."
+          "reason": "Open state is controlled with open/onOpenChange; no detached handle object."
         }
       ],
       "scenarios": [

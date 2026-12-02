@@ -16,3 +16,6 @@ export {
 } from './use-roving-focus';
 export { useScrollLock } from './use-scroll-lock';
 export { useStableId } from './use-stable-id';
+export * from './use-position';
+export * from './use-popup';
+export * from './use-hover';

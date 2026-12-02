@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "popover",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Popover",
+    "category": "overlay",
+    "summary": "A non-page-level floating surface opened from a trigger, positioned against it.",
+    "tags": ["floating", "popover", "dialog", "positioner"]
+  },
+  "intent": {
+    "useWhen": [
+      "Contextual filters and settings",
+      "A small form or menu of controls",
+      "Details that should not interrupt the page"
+    ],
+    "avoidWhen": [
+      "Blocking confirmations — use AlertDialog",
+      "Brief descriptive text — use Tooltip",
+      "A menu of actions — use Menu"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Popover",
+    "primitive": "@kavo-ui/primitives/popover",
+    "source": "packages/react/src/components/popover/popover.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state and dismiss configuration."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Button with aria-haspopup=dialog and expanded state."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Renders the floating tree at the document edge."
+    },
+    {
+      "name": "Positioner",
+      "required": true,
+      "description": "Computes and applies fixed coordinates."
+    },
+    {
+      "name": "Popup",
+      "required": true,
+      "description": "Role=dialog surface with focus management."
+    },
+    {
+      "name": "Arrow",
+      "required": false,
+      "description": "Decorative arrow."
+    },
+    {
+      "name": "Title",
+      "required": false,
+      "description": "Accessible name for the popup."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Accessible description."
+    },
+    {
+      "name": "Close",
+      "required": false,
+      "description": "Explicit close action."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "popover.trigger",
+      "description": "The trigger exposes aria-haspopup=dialog, aria-expanded and aria-controls.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["popover.trigger"]
+    },
+    {
+      "id": "popover.popup",
+      "description": "The popup is a dialog named by its title or aria-label and described by its description.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["popover.popup"]
+    },
+    {
+      "id": "popover.positioner",
+      "description": "The positioner exposes side, align and positioned data from the floating kernel.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["popover.positioner"]
+    },
+    {
+      "id": "popover.dismiss",
+      "description": "Escape, outside press and Close dismiss and restore focus.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["popover.dismiss"]
+    },
+    {
+      "id": "popover.controlled",
+      "description": "open/onOpenChange support controlled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["popover.controlled"]
+    },
+    {
+      "id": "popover.styles",
+      "description": "Styled parts expose kavo-popover classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["popover.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["open", "closed", "focus-visible", "dismissing"],
+    "data": ["top", "bottom", "left", "right", "start", "center", "end"]
+  },
+  "accessibility": {
+    "pattern": "dialog",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Escape",
+        "action": "Close the popover and restore focus to the trigger."
+      },
+      {
+        "key": "Tab",
+        "action": "Move focus within the popup while open."
+      }
+    ],
+    "notes": [
+      "Always name the popup with Popover.Title or aria-label.",
+      "Use Tooltip for short descriptive text.",
+      "Use AlertDialog when the decision is blocking."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface-overlay", "color.border-subtle", "color.focus-ring", "z.popover"],
+    "dataAttributes": ["data-state", "data-side", "data-align", "data-positioned"]
+  },
+  "relationships": {
+    "related": ["tooltip", "alert-dialog"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/popover/popover.stories.tsx",
+    "stories": ["Default", "WithArrow", "Open"],
+    "testFiles": [
+      "packages/primitives/src/popover/contract.test.ts",
+      "packages/react/src/unstyled/popover/popover.test.tsx",
+      "packages/react/src/components/popover/popover.test.tsx"
+    ],
+    "tests": [
+      "popover.trigger",
+      "popover.popup",
+      "popover.positioner",
+      "popover.dismiss",
+      "popover.controlled",
+      "popover.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

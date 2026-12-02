@@ -14,6 +14,8 @@
 @import './meter.css';
 @import './number-field.css';
 @import './otp-field.css';
+@import './popover.css';
+@import './preview-card.css';
 @import './progress.css';
 @import './radio.css';
 @import './scroll-area.css';
@@ -23,4 +25,5 @@
 @import './tabs.css';
 @import './toggle.css';
 @import './toolbar.css';
+@import './tooltip.css';
 @import './dialog.css';

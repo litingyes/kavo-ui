@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "preview-card",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Preview Card",
+    "category": "overlay",
+    "summary": "A hover card that previews a linked entity without navigating away.",
+    "tags": ["hover card", "preview", "profile", "floating"]
+  },
+  "intent": {
+    "useWhen": [
+      "Previewing a user or document from a link",
+      "Showing a richer summary before navigation"
+    ],
+    "avoidWhen": [
+      "Interactive forms — use Popover",
+      "Short hints — use Tooltip",
+      "Blocking decisions — use Dialog"
+    ],
+    "alternatives": []
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "PreviewCard",
+    "primitive": "@kavo-ui/primitives/preview-card",
+    "source": "packages/react/src/components/preview-card/preview-card.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Owns open state and hover delays."
+    },
+    {
+      "name": "Trigger",
+      "required": true,
+      "description": "Button with aria-haspopup=dialog and expanded state."
+    },
+    {
+      "name": "Portal",
+      "required": true,
+      "description": "Renders the card at the document edge."
+    },
+    {
+      "name": "Positioner",
+      "required": true,
+      "description": "Computes and applies fixed coordinates."
+    },
+    {
+      "name": "Popup",
+      "required": true,
+      "description": "Role=dialog preview surface."
+    },
+    {
+      "name": "Arrow",
+      "required": false,
+      "description": "Decorative arrow."
+    },
+    {
+      "name": "Title",
+      "required": false,
+      "description": "Accessible name for the preview."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Accessible description."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "preview-card.hover",
+      "description": "Hovering the trigger opens a named dialog preview.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["preview-card.hover"]
+    },
+    {
+      "id": "preview-card.leave",
+      "description": "Leaving the trigger closes the preview after the close delay.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["preview-card.leave"]
+    },
+    {
+      "id": "preview-card.focus",
+      "description": "Focus opens the preview and Escape closes it.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["preview-card.focus"]
+    },
+    {
+      "id": "preview-card.positioner",
+      "description": "The positioner exposes positioned data from the floating kernel.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["preview-card.positioner"]
+    },
+    {
+      "id": "preview-card.controlled",
+      "description": "open/onOpenChange support controlled use.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["preview-card.controlled"]
+    },
+    {
+      "id": "preview-card.styles",
+      "description": "Styled parts expose kavo-preview-card classes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["preview-card.styles"]
+    }
+  ],
+  "states": {
+    "appearance": ["default"],
+    "interaction": ["closed", "open", "hover", "focus", "escape"],
+    "data": ["top", "bottom", "left", "right"]
+  },
+  "accessibility": {
+    "pattern": "dialog",
+    "standards": [
+      {
+        "source": "wai-aria",
+        "title": "WAI-ARIA Authoring Practices",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-02"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-02"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Escape",
+        "action": "Dismiss the preview."
+      },
+      {
+        "key": "Tab",
+        "action": "Move focus to interactive content in the preview."
+      }
+    ],
+    "notes": [
+      "Preview content should be short and non-essential; the link destination must contain the full information.",
+      "Do not trap focus; the preview is supplementary.",
+      "Provide a Title or aria-label."
+    ]
+  },
+  "design": {
+    "tokens": ["color.surface-overlay", "color.border-subtle", "color.link", "z.popover"],
+    "dataAttributes": ["data-state", "data-side", "data-align", "data-positioned"]
+  },
+  "relationships": {
+    "related": ["tooltip", "popover"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/preview-card/preview-card.stories.tsx",
+    "stories": ["Default", "WithArrow", "Open"],
+    "testFiles": [
+      "packages/primitives/src/preview-card/contract.test.ts",
+      "packages/react/src/unstyled/preview-card/preview-card.test.tsx",
+      "packages/react/src/components/preview-card/preview-card.test.tsx"
+    ],
+    "tests": [
+      "preview-card.hover",
+      "preview-card.leave",
+      "preview-card.focus",
+      "preview-card.positioner",
+      "preview-card.controlled",
+      "preview-card.styles"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

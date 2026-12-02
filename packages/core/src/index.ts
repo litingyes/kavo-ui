@@ -51,3 +51,4 @@ export {
 } from './roving-focus/roving-focus';
 export type { DataAttributes } from './types/data-attributes';
 export { someTrue } from './utils/boolean';
+export * from './floating/position';
