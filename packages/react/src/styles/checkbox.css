@@ -1,0 +1,102 @@
+@layer kavo.components {
+  .kavo-checkbox-group {
+    display: grid;
+    gap: var(--kavo-control-gap);
+    min-width: 0;
+  }
+
+  .kavo-checkbox {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--kavo-checkbox-size);
+    height: var(--kavo-checkbox-size);
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-checkbox-radius);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-on-action);
+    vertical-align: middle;
+    transition:
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      border-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-checkbox[data-checked],
+  .kavo-checkbox[data-indeterminate] {
+    border-color: var(--kavo-color-action-primary);
+    background: var(--kavo-color-action-primary);
+  }
+
+  .kavo-checkbox[data-invalid] {
+    border-color: var(--kavo-color-danger);
+  }
+
+  .kavo-checkbox[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .kavo-checkbox[data-readonly] {
+    cursor: default;
+  }
+
+  .kavo-checkbox:has(.kavo-checkbox-input:focus-visible) {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-checkbox-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: inherit;
+    opacity: 0;
+  }
+
+  .kavo-checkbox-indicator {
+    display: none;
+    pointer-events: none;
+  }
+
+  .kavo-checkbox[data-state='checked'] .kavo-checkbox-indicator {
+    display: block;
+    width: 0.6rem;
+    height: 0.35rem;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+
+  .kavo-checkbox[data-state='indeterminate'] .kavo-checkbox-indicator {
+    display: block;
+    width: 0.5rem;
+    height: 2px;
+    background: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-checkbox {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-checkbox {
+      border-color: ButtonText;
+    }
+
+    .kavo-checkbox[data-checked],
+    .kavo-checkbox[data-indeterminate] {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .kavo-checkbox:has(.kavo-checkbox-input:focus-visible) {
+      outline-color: Highlight;
+    }
+  }
+}

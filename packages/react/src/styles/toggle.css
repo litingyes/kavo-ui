@@ -1,0 +1,78 @@
+@layer kavo.components {
+  .kavo-toggle-group {
+    display: inline-flex;
+    gap: var(--kavo-toggle-gap);
+  }
+
+  .kavo-toggle-group[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kavo-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kavo-toggle-gap);
+    height: var(--kavo-toggle-height);
+    padding-inline: var(--kavo-toggle-padding-inline);
+    border: 1px solid transparent;
+    border-radius: var(--kavo-toggle-radius);
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-base);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      border-color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard),
+      color var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-toggle:hover:not(:disabled, [data-disabled]) {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-toggle[data-state='pressed'] {
+    border-color: var(--kavo-color-border-default);
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-toggle:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-toggle:disabled,
+  .kavo-toggle[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-toggle {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-toggle {
+      border-color: ButtonText;
+    }
+
+    .kavo-toggle[data-state='pressed'] {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .kavo-toggle:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
