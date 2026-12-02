@@ -28,6 +28,7 @@ from them. Do not reimplement a component that Kavo already provides.
 6. **Validate.**
    ```bash
    pnpm kavo validate --trace
+   pnpm kavo parity
    ```
    Also run the project's typecheck, tests and Storybook/browser checks.
 7. **Check accessibility behavior.** Do not delete focus styles, do not put `role="button"` on a
@@ -49,7 +50,10 @@ from them. Do not reimplement a component that Kavo already provides.
 - **Do not add `asChild`/polymorphic APIs** in v0.1; compose with explicit parts.
 - **Do not mark a component stable** without manual evidence.
 
-## Component index (v0.1 beta)
+## Component index (catalog in progress)
+
+The catalog is expanding under the Base UI parity program. `pnpm kavo list` and
+`packages/knowledge/dist/knowledge.json` are authoritative; do not assume this table is complete.
 
 | id                       | Use for                                      |
 | ------------------------ | -------------------------------------------- |
@@ -59,6 +63,20 @@ from them. Do not reimplement a component that Kavo already provides.
 | `tabs`                   | related panels, settings sections            |
 | `dialog`                 | focused forms, confirmations, modal content  |
 | `confirmation` (pattern) | destructive/irreversible confirmation        |
+
+## Base UI parity
+
+Kavo covers Base UI's component scenarios (37 components + 4 utilities) without adopting Base UI's
+public API. Check the ledger before claiming a scenario is unavailable:
+
+```bash
+pnpm kavo parity --missing
+pnpm kavo parity --wave 1
+```
+
+- `covered` means the Kavo component, tests and stories exist.
+- `partial` lists concrete gaps; do not reimplement around them silently.
+- `excluded` has a reason; do not add `render`/`asChild` to work around it.
 
 ## Anti-patterns
 

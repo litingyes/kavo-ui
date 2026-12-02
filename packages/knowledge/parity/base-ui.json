@@ -1,0 +1,1363 @@
+{
+  "$schema": "../schema/parity.schema.json",
+  "library": {
+    "name": "Base UI",
+    "package": "@base-ui/react",
+    "docs": "https://base-ui.com/llms.txt",
+    "snapshot": "2026-12-02",
+    "version": "1.9.0"
+  },
+  "components": [
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Item": "Item",
+        "Header": "Header",
+        "Trigger": "Trigger",
+        "Panel": "Panel"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single and multiple expanded panels",
+        "controlled and uncontrolled value",
+        "disabled items and orientation",
+        "keepMounted and hiddenUntilFound",
+        "animated panel height with reduced-motion support",
+        "ArrowUp/ArrowDown/Home/End between headers",
+        "trigger aria-expanded and panel region labelling"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "alert-dialog",
+      "name": "Alert Dialog",
+      "category": "overlay",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Viewport": "Viewport",
+        "Popup": "Content",
+        "Title": "Title",
+        "Description": "Description",
+        "Close": "Close",
+        "Handle": null
+      },
+      "excludedParts": [
+        {
+          "part": "Handle",
+          "reason": "Replaced by actionsRef and triggerId; Kavo has no detached trigger handle object."
+        }
+      ],
+      "scenarios": [
+        "role=alertdialog with accessible name and description",
+        "pointer dismissal disabled by default",
+        "explicit initial focus on the least destructive action",
+        "controlled and uncontrolled open state",
+        "nested and stacked alert dialogs",
+        "detached and multiple triggers",
+        "Escape dismissal configurable per dialog"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": "Composes the Dialog primitives with alertdialog defaults; no separate focus or layer implementation."
+    },
+    {
+      "id": "autocomplete",
+      "name": "Autocomplete",
+      "category": "form",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "InputGroup": "InputGroup",
+        "Input": "Input",
+        "Trigger": "Trigger",
+        "Icon": "Icon",
+        "Clear": "Clear",
+        "Value": "Value",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Status": "Status",
+        "Empty": "Empty",
+        "List": "List",
+        "Row": "Row",
+        "Item": "Item",
+        "Separator": "Separator",
+        "Group": "Group",
+        "GroupLabel": "GroupLabel",
+        "Collection": "Collection"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "free-form text with optional suggestions",
+        "aria-autocomplete modes list, both, inline and none",
+        "internal and external filtering",
+        "async results and result limit",
+        "grouped results and separators",
+        "keyboard navigation with aria-activedescendant",
+        "virtualized list composition via useFilteredItems",
+        "empty and status announcements",
+        "RTL and collision-aware positioning"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "category": "data-display",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Image": "Image",
+        "Fallback": "Fallback"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "image loading, loaded and error states",
+        "fallback delay and initials",
+        "decorative versus informative alt text",
+        "keepMounted image and loading status callback",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "category": "action",
+      "status": "partial",
+      "wave": 2,
+      "kavo": ["button"],
+      "parts": {
+        "Button": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "native button semantics with default type=button",
+        "disabled, loading and aria-busy",
+        "focusableWhenDisabled",
+        "variants, sizes and icon slots",
+        "Enter and Space activation",
+        "explicit submit type for forms"
+      ],
+      "gaps": [
+        "focusableWhenDisabled is not implemented",
+        "aria-busy is emitted by the styled layer instead of the contract"
+      ],
+      "excludedScenarios": [
+        {
+          "scenario": "render prop and nativeButton polymorphism",
+          "reason": "Kavo has no polymorphic API; use explicit parts and native elements."
+        },
+        {
+          "scenario": "rendering links as buttons",
+          "reason": "Navigation uses native links; Button enforces button semantics."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Indicator": "Indicator"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "checked, unchecked and indeterminate states",
+        "controlled and uncontrolled checked state",
+        "checkbox group values and parent checkbox",
+        "native form submission with value and uncheckedValue",
+        "disabled, readOnly and required",
+        "label association and Space activation",
+        "Field invalid and description wiring"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": "Root renders a wrapper with a real native checkbox input; the indicator is decorative. No hidden input mirror."
+    },
+    {
+      "id": "checkbox-group",
+      "name": "Checkbox Group",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "array value and onValueChange",
+        "allValues for a parent select-all checkbox",
+        "parent checkbox checked and indeterminate states",
+        "nested groups",
+        "disabled, readOnly and required",
+        "group label and description",
+        "form submission of selected values"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Panel": "Panel"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "controlled and uncontrolled open state",
+        "disabled trigger",
+        "keepMounted and hiddenUntilFound",
+        "animated height and reduced motion",
+        "aria-expanded and aria-controls",
+        "Enter and Space activation"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "category": "form",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "InputGroup": "InputGroup",
+        "Input": "Input",
+        "Trigger": "Trigger",
+        "Icon": "Icon",
+        "Clear": "Clear",
+        "Value": "Value",
+        "Chips": "Chips",
+        "Chip": "Chip",
+        "ChipRemove": "ChipRemove",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Status": "Status",
+        "Empty": "Empty",
+        "List": "List",
+        "Row": "Row",
+        "Item": "Item",
+        "ItemIndicator": "ItemIndicator",
+        "Separator": "Separator",
+        "Group": "Group",
+        "GroupLabel": "GroupLabel",
+        "Collection": "Collection"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single and multiple selection",
+        "filtering with items, filter and filteredItems",
+        "async search and result limit",
+        "grouped items and separators",
+        "chips for multiple values",
+        "input inside or outside the popup",
+        "aria-activedescendant and typeahead",
+        "form submission and invalid state",
+        "virtualized composition via useFilteredItems",
+        "RTL and collision-aware positioning"
+      ],
+      "gaps": [],
+      "excludedScenarios": [
+        {
+          "scenario": "built-in virtualizer",
+          "reason": "Kavo exposes useFilteredItems and collection registration; consumers choose a virtualizer."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "context-menu",
+      "name": "Context Menu",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Item": "Item",
+        "LinkItem": "LinkItem",
+        "Separator": "Separator",
+        "SubmenuRoot": "Submenu",
+        "SubmenuTrigger": "SubmenuTrigger",
+        "Group": "Group",
+        "GroupLabel": "GroupLabel",
+        "RadioGroup": "RadioGroup",
+        "RadioItem": "RadioItem",
+        "RadioItemIndicator": "RadioItemIndicator",
+        "CheckboxItem": "CheckboxItem",
+        "CheckboxItemIndicator": "CheckboxItemIndicator"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "right-click and long-press opening",
+        "virtual anchor at the pointer",
+        "keyboard ContextMenu and Shift+F10",
+        "submenus and nested menus",
+        "checkbox and radio items with groups",
+        "links and separators",
+        "viewport collision and close on scroll",
+        "RTL"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "category": "overlay",
+      "status": "partial",
+      "wave": 2,
+      "kavo": ["dialog"],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Viewport": "Viewport",
+        "Popup": "Content",
+        "Title": "Title",
+        "Description": "Description",
+        "Close": "Close",
+        "Handle": null
+      },
+      "excludedParts": [
+        {
+          "part": "Handle",
+          "reason": "Replaced by actionsRef and triggerId; Kavo has no detached trigger handle object."
+        }
+      ],
+      "scenarios": [
+        "modal and non-modal dialogs",
+        "focus enters, traps and restores",
+        "Escape and outside press configurable",
+        "scroll lock and inert background",
+        "nested dialogs and layer order",
+        "viewport and inside/outside scroll",
+        "detached and multiple triggers with actionsRef",
+        "onOpenChangeComplete after animations",
+        "alertdialog variant through AlertDialog"
+      ],
+      "gaps": [
+        "Viewport part is missing",
+        "actionsRef and triggerId/defaultTriggerId are missing",
+        "onOpenChangeComplete is missing",
+        "initialFocus and finalFocus props are missing",
+        "Portal keepMounted is missing",
+        "AlertDialog wrapper is missing"
+      ],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "category": "overlay",
+      "status": "planned",
+      "wave": 6,
+      "kavo": [],
+      "parts": {
+        "Provider": "Provider",
+        "IndentBackground": "IndentBackground",
+        "Indent": "Indent",
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "SwipeArea": "SwipeArea",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Viewport": "Viewport",
+        "Popup": "Content",
+        "Content": "Body",
+        "Title": "Title",
+        "Description": "Description",
+        "Close": "Close",
+        "Handle": "Handle",
+        "VirtualKeyboardProvider": null
+      },
+      "excludedParts": [
+        {
+          "part": "VirtualKeyboardProvider",
+          "reason": "Virtual keyboard handling is built into Drawer.Root; no separate provider part."
+        }
+      ],
+      "scenarios": [
+        "swipe to dismiss and swipe to open",
+        "snap points and controlled snap point",
+        "nested drawers and stacking",
+        "indent effect",
+        "non-modal drawer",
+        "virtual keyboard aware focus and scroll",
+        "scroll lock, focus trap and backdrop",
+        "RTL and reduced motion"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "field",
+      "name": "Field",
+      "category": "form",
+      "status": "partial",
+      "wave": 1,
+      "kavo": ["field"],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "Control": "Control",
+        "Description": "Description",
+        "Item": "Item",
+        "Error": "Error",
+        "Validity": "Validity"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "label, description and error association",
+        "native and custom validation",
+        "validationMode onSubmit, onBlur and onChange",
+        "async validation with debounce",
+        "dirty, touched, filled and focused states",
+        "Field.Item for checkbox and radio groups",
+        "Field.Validity state data and match",
+        "form reset and server errors"
+      ],
+      "gaps": [
+        "validate, validationMode and validationDebounceTime are missing",
+        "Field.Item is missing",
+        "Field.Validity is missing",
+        "Field.Control is missing",
+        "dirty/touched/filled/focused data states are missing"
+      ],
+      "excludedScenarios": [
+        {
+          "scenario": "render-prop Field.Validity children",
+          "reason": "Kavo uses data-state plus a match prop instead of render props."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "fieldset",
+      "name": "Fieldset",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Legend": "Legend"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "native fieldset and legend",
+        "disabled propagation to descendants",
+        "multiple fields and groups",
+        "legend styling and association",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "form",
+      "name": "Form",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "native submit and reset",
+        "field validation on submit then on change",
+        "server errors and onClearErrors",
+        "focus the first invalid field",
+        "validationMode inheritance from Form to Field",
+        "onFormSubmit values and submit event",
+        "noValidate and native validation interplay"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "category": "form",
+      "status": "partial",
+      "wave": 2,
+      "kavo": ["input"],
+      "parts": {
+        "Input": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "native input and controlled value",
+        "Field label, description and error association",
+        "invalid, required, readOnly and disabled",
+        "Field.Control alias",
+        "type, inputMode and autoComplete passthrough",
+        "RTL and high contrast"
+      ],
+      "gaps": [
+        "Field.Control alias is missing",
+        "full Field state wiring (dirty/touched/filled/focused) is missing"
+      ],
+      "excludedScenarios": [
+        {
+          "scenario": "render prop and className function",
+          "reason": "Kavo uses explicit native elements and class names."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Viewport": "Viewport",
+        "List": "List",
+        "Item": "Item",
+        "LinkItem": "LinkItem",
+        "Separator": "Separator",
+        "Group": "Group",
+        "GroupLabel": "GroupLabel",
+        "SubmenuRoot": "Submenu",
+        "SubmenuTrigger": "SubmenuTrigger",
+        "RadioGroup": "RadioGroup",
+        "RadioItem": "RadioItem",
+        "RadioItemIndicator": "RadioItemIndicator",
+        "CheckboxItem": "CheckboxItem",
+        "CheckboxItemIndicator": "CheckboxItemIndicator",
+        "Input": "Input",
+        "Clear": "Clear",
+        "Empty": "Empty"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "click and hover opening with delay",
+        "roving focus, typeahead, Home/End and Escape",
+        "submenus and nested menus",
+        "checkbox and radio items with indicators",
+        "groups, labels, separators and links",
+        "filter input, empty state and clear",
+        "modal and non-modal with collision and viewport",
+        "detached and multiple triggers with actionsRef",
+        "animation and RTL"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "menubar",
+      "name": "Menubar",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Menu": "Menu"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "role=menubar with orientation",
+        "roving focus across menus",
+        "open menus with click, hover and arrow keys",
+        "submenu interaction",
+        "disabled menus and triggers",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "meter",
+      "name": "Meter",
+      "category": "feedback",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "Track": "Track",
+        "Indicator": "Indicator",
+        "Value": "Value"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "value, min and max with clamping",
+        "format and getAriaValueText",
+        "label association",
+        "role=meter with aria-valuenow/min/max",
+        "RTL and forced-colors",
+        "no indeterminate state"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "navigation-menu",
+      "name": "Navigation Menu",
+      "category": "navigation",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "List": "List",
+        "Item": "Item",
+        "Trigger": "Trigger",
+        "Icon": "Icon",
+        "Content": "Panel",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Popup",
+        "Arrow": "Arrow",
+        "Viewport": "Viewport",
+        "Link": "Link"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "hover and focus opening with delay and closeDelay",
+        "shared viewport and large menus",
+        "nested submenus and inline submenus",
+        "links with active state",
+        "controlled and uncontrolled value",
+        "keyboard navigation and Escape",
+        "collision and RTL",
+        "animation"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "number-field",
+      "name": "Number Field",
+      "category": "form",
+      "status": "planned",
+      "wave": 3,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "ScrubArea": "ScrubArea",
+        "ScrubAreaCursor": "ScrubAreaCursor",
+        "Group": "Group",
+        "Decrement": "Decrement",
+        "Input": "Input",
+        "Increment": "Increment"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "numeric value and committed value",
+        "min, max, step, smallStep and largeStep with snapOnStep",
+        "allowOutOfRange and native validation",
+        "wheel scrubbing and pointer scrub area",
+        "locale-aware formatting and parsing",
+        "keyboard Arrow, Home, End, PageUp and PageDown",
+        "form submission and invalid state",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "otp-field",
+      "name": "OTP Field",
+      "category": "form",
+      "status": "planned",
+      "wave": 3,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Input": "Input",
+        "Separator": "Separator"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "fixed-length segmented input",
+        "paste distribution and one-time-code autofill",
+        "autoSubmit and complete/invalid callbacks",
+        "normalizeValue and mask",
+        "numeric and alphanumeric validation",
+        "grouped layouts and separators",
+        "focus movement and deletion behavior",
+        "form submission and invalid state"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "category": "overlay",
+      "status": "planned",
+      "wave": 4,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Title": "Title",
+        "Description": "Description",
+        "Close": "Close",
+        "Viewport": "Viewport",
+        "Handle": null
+      },
+      "excludedParts": [
+        {
+          "part": "Handle",
+          "reason": "Replaced by actionsRef and triggerId."
+        }
+      ],
+      "scenarios": [
+        "open and close by click and hover",
+        "modal and non-modal focus behavior",
+        "detached and multiple triggers with actionsRef",
+        "positioning, collision, arrow and viewport",
+        "Escape and outside press configurable",
+        "animation and reduced motion",
+        "RTL"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "preview-card",
+      "name": "Preview Card",
+      "category": "overlay",
+      "status": "planned",
+      "wave": 4,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Viewport": "Viewport",
+        "Handle": null
+      },
+      "excludedParts": [
+        {
+          "part": "Handle",
+          "reason": "Replaced by actionsRef and triggerId."
+        }
+      ],
+      "scenarios": [
+        "hover and focus delay opening",
+        "safe polygon to reach the popup",
+        "visual-only, not focusable or screen-reader navigable",
+        "controlled and uncontrolled open state",
+        "detached and multiple triggers",
+        "positioning, collision and RTL",
+        "reduced motion"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "category": "feedback",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "Track": "Track",
+        "Indicator": "Indicator",
+        "Value": "Value"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "determinate and indeterminate progress",
+        "min, max and clamping",
+        "format and getAriaValueText",
+        "complete, indeterminate and progressing data states",
+        "label association",
+        "RTL and reduced motion"
+      ],
+      "gaps": [],
+      "excludedScenarios": [
+        {
+          "scenario": "render-prop Value children",
+          "reason": "Kavo uses format, getAriaValueText and a static Value child."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "radio-group",
+      "name": "Radio Group",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "RadioGroup": "RadioGroup",
+        "Radio.Root": "Radio.Root",
+        "Radio.Indicator": "Radio.Indicator"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single selection and controlled value",
+        "native radio grouping and arrow keys",
+        "disabled, readOnly and required",
+        "form submission",
+        "group label and description",
+        "Field invalid state",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "scroll-area",
+      "name": "Scroll Area",
+      "category": "layout",
+      "status": "planned",
+      "wave": 3,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Viewport": "Viewport",
+        "Content": "Content",
+        "Scrollbar": "Scrollbar",
+        "Thumb": "Thumb",
+        "Corner": "Corner"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "vertical, horizontal and both scrollbars",
+        "overflow edge and scrolling data attributes",
+        "scrollbar thumb drag and track click",
+        "native wheel, keyboard and touch scrolling",
+        "content and viewport resize",
+        "RTL and gradient fade composition",
+        "320px reflow"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "category": "form",
+      "status": "planned",
+      "wave": 5,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "Trigger": "Trigger",
+        "Value": "Value",
+        "Icon": "Icon",
+        "Portal": "Portal",
+        "Backdrop": "Backdrop",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "List": "List",
+        "Item": "Item",
+        "ItemText": "ItemText",
+        "ItemIndicator": "ItemIndicator",
+        "Group": "Group",
+        "GroupLabel": "GroupLabel",
+        "Separator": "Separator",
+        "ScrollUpArrow": "ScrollUpArrow",
+        "ScrollDownArrow": "ScrollDownArrow"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single and multiple selection",
+        "controlled and uncontrolled with object values",
+        "items, itemToStringLabel and itemToStringValue",
+        "groups, labels and separators",
+        "placeholder and formatted value",
+        "modal and non-modal behavior with scroll lock",
+        "typeahead and keyboard navigation",
+        "scroll up and down arrows",
+        "alignItemWithTrigger, collision and RTL",
+        "form submission and invalid state",
+        "animation"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "category": "layout",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "horizontal and vertical separators",
+        "decorative versus semantic separators",
+        "native hr for horizontal orientation",
+        "aria-orientation for vertical orientation",
+        "forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "category": "form",
+      "status": "planned",
+      "wave": 3,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Label": "Label",
+        "Value": "Value",
+        "Control": "Control",
+        "Track": "Track",
+        "Indicator": "Indicator",
+        "Thumb": "Thumb"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single and range values",
+        "min, max, step and largeStep",
+        "minStepsBetweenValues and thumb collision",
+        "vertical orientation and RTL",
+        "pointer drag and keyboard interaction",
+        "aria-label per thumb and aria-valuetext",
+        "form submission",
+        "marks composition",
+        "disabled state"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "category": "form",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Thumb": "Thumb"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "checked and unchecked controlled state",
+        "native checkbox semantics with role=switch",
+        "disabled, readOnly and required",
+        "form submission with value and uncheckedValue",
+        "label association and Space activation",
+        "Field invalid and description wiring",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": "Root renders a wrapper with a native checkbox input carrying role=switch; the track and thumb are decorative."
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "category": "navigation",
+      "status": "partial",
+      "wave": 2,
+      "kavo": ["tabs"],
+      "parts": {
+        "Root": "Root",
+        "List": "List",
+        "Tab": "Trigger",
+        "Panel": "Content",
+        "Indicator": "Indicator"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "roles and ARIA relationships",
+        "automatic and manual activation",
+        "orientation and RTL",
+        "disabled tabs skipped",
+        "indicator geometry and activation direction",
+        "keepMounted panels",
+        "controlled and uncontrolled selection",
+        "panel focusability"
+      ],
+      "gaps": [
+        "Tabs.Indicator is missing",
+        "keepMounted alias for forceMount is missing",
+        "data-activation-direction is missing"
+      ],
+      "excludedScenarios": [
+        {
+          "scenario": "renderBeforeHydration indicator script",
+          "reason": "Kavo does not inject pre-hydration scripts."
+        },
+        {
+          "scenario": "tabs rendered as links",
+          "reason": "Page navigation uses links or NavigationMenu."
+        }
+      ],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "category": "feedback",
+      "status": "planned",
+      "wave": 6,
+      "kavo": [],
+      "parts": {
+        "Provider": "Provider",
+        "Portal": "Portal",
+        "Viewport": "Viewport",
+        "Root": "Root",
+        "Content": "Content",
+        "Title": "Title",
+        "Description": "Description",
+        "Action": "Action",
+        "Close": "Close",
+        "Positioner": "Positioner",
+        "Arrow": "Arrow"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "manager add, close, update and promise",
+        "timeout, limit and priority",
+        "deduplicated toasts",
+        "action and close buttons",
+        "anchored toasts with positioner",
+        "swipe to dismiss",
+        "stacking and varying heights",
+        "pause on hover and focus",
+        "aria-live announcements and focus behavior",
+        "RTL and reduced motion"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "category": "selection",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "pressed and unpressed controlled state",
+        "disabled state",
+        "Enter and Space activation",
+        "icon-only accessible name",
+        "forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "toggle-group",
+      "name": "Toggle Group",
+      "category": "selection",
+      "status": "planned",
+      "wave": 1,
+      "kavo": [],
+      "parts": {
+        "Root": "Root"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "single and multiple selection",
+        "roving focus and loopFocus",
+        "orientation and Home/End",
+        "disabled group and items",
+        "group label",
+        "RTL"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "category": "action",
+      "status": "planned",
+      "wave": 2,
+      "kavo": [],
+      "parts": {
+        "Root": "Root",
+        "Button": "Button",
+        "Link": "Link",
+        "Separator": "Separator",
+        "Group": "Group",
+        "Input": "Input"
+      },
+      "excludedParts": [],
+      "scenarios": [
+        "role=toolbar and orientation",
+        "roving focus and loopFocus",
+        "groups and separators",
+        "input arrow-key behavior",
+        "disabled and focusableWhenDisabled",
+        "RTL and forced-colors"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "category": "overlay",
+      "status": "planned",
+      "wave": 4,
+      "kavo": [],
+      "parts": {
+        "Provider": "Provider",
+        "Root": "Root",
+        "Trigger": "Trigger",
+        "Portal": "Portal",
+        "Positioner": "Positioner",
+        "Popup": "Content",
+        "Arrow": "Arrow",
+        "Viewport": "Viewport",
+        "Handle": null
+      },
+      "excludedParts": [
+        {
+          "part": "Handle",
+          "reason": "Replaced by actionsRef and triggerId."
+        }
+      ],
+      "scenarios": [
+        "hover and focus opening with delay and closeDelay",
+        "Escape and blur close",
+        "aria-describedby on the trigger",
+        "non-interactive content with no focusable elements",
+        "controlled and uncontrolled open state",
+        "detached and multiple triggers",
+        "cursor tracking and collision",
+        "animation and reduced motion",
+        "RTL"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": ""
+    }
+  ],
+  "utilities": [
+    {
+      "id": "direction-provider",
+      "name": "Direction Provider",
+      "category": "layout",
+      "status": "covered",
+      "wave": 0,
+      "kavo": [],
+      "parts": {},
+      "excludedParts": [],
+      "scenarios": [
+        "provide RTL/LTR behavior to descendant components",
+        "inherit from a parent provider and allow nested override",
+        "useDirection hook for portaled components",
+        "does not change HTML or CSS direction"
+      ],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "",
+      "notes": "",
+      "implementation": "@kavo-ui/react"
+    },
+    {
+      "id": "csp-provider",
+      "name": "CSP Provider",
+      "category": "layout",
+      "status": "excluded",
+      "wave": null,
+      "kavo": [],
+      "parts": {},
+      "excludedParts": [],
+      "scenarios": ["nonce for inline style and script tags"],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "Kavo components do not inject inline <style> or <script> tags, so there is no nonce surface to configure.",
+      "notes": "",
+      "implementation": ""
+    },
+    {
+      "id": "merge-props",
+      "name": "mergeProps",
+      "category": "layout",
+      "status": "excluded",
+      "wave": null,
+      "kavo": [],
+      "parts": {},
+      "excludedParts": [],
+      "scenarios": ["merge event handlers, className and style"],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "Event handler merging is internal (composeEventHandlers); Kavo does not expose an upstream-style props utility.",
+      "notes": "",
+      "implementation": ""
+    },
+    {
+      "id": "use-render",
+      "name": "useRender",
+      "category": "layout",
+      "status": "excluded",
+      "wave": null,
+      "kavo": [],
+      "parts": {},
+      "excludedParts": [],
+      "scenarios": ["render prop for custom elements"],
+      "gaps": [],
+      "excludedScenarios": [],
+      "reason": "Kavo has no render prop or polymorphic API by design; parts render explicit native elements.",
+      "notes": "",
+      "implementation": ""
+    }
+  ],
+  "extensions": [],
+  "exclusions": [
+    {
+      "scope": "all components",
+      "reason": "Scenario parity only: Kavo keeps its own compound-part API and does not expose Base UI render props or asChild."
+    },
+    {
+      "scope": "all components",
+      "reason": "No @base-ui/react or Floating UI runtime dependency; kernel behavior is implemented in @kavo-ui/core."
+    }
+  ]
+}

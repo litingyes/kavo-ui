@@ -8,7 +8,8 @@ Kavo is an agent-native UI system. It has four layers:
 
 1. `@kavo-ui/core` + `@kavo-ui/primitives` — framework-neutral DOM kernel and accessibility contracts.
 2. `@kavo-ui/tokens` + `@kavo-ui/react` — design tokens, themes, and React components (styled entry plus `/unstyled` bindings).
-3. `@kavo-ui/knowledge` — schemas, manifests, guides, generated API data.
+3. `@kavo-ui/knowledge` — schemas, manifests, guides, generated API data, and the Base UI parity
+   ledger.
 4. `@kavo-ui/cli` + `skills/kavo-ui` — agent-facing retrieval and validation.
 
 ## Commands
@@ -36,6 +37,8 @@ pnpm build-storybook
 pnpm build-storybook:test
 pnpm storybook
 pnpm kavo <command>
+pnpm kavo parity
+pnpm kavo parity --missing
 ```
 
 ## Tooling
@@ -66,6 +69,7 @@ pnpm kavo <command>
 - **Every behavior has a test.** Add the behavior id to the manifest and a matching test id.
 - **Accessibility is a gate, not a checkbox.** axe is necessary but not sufficient; keyboard, focus, ARIA snapshot, and manual evidence matter.
 - **Update the manifest with the code.** If a prop, state, data attribute, or behavior changes, update `component.json`, `guide.mdx`, stories, and tests in the same change.
+- **Update the parity ledger with the component.** Move the relevant entry in `packages/knowledge/parity/base-ui.json` from `planned` to `partial`/`covered`, record gaps and deliberate exclusions, and run `pnpm kavo parity`.
 - **Do not hand-edit generated files.** `packages/knowledge/schema/*.schema.json`, `packages/tokens/dist/*`, and `packages/knowledge/dist/*` are generated. Change the source schema or token JSON instead.
 - **Do not use `asChild` or polymorphic APIs in v0.1.** Compose with explicit parts.
 - **Do not mark a component `stable` without manual VoiceOver evidence.**
@@ -92,7 +96,8 @@ pnpm kavo <command>
 4. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.
 5. Add the component to `packages/react/src/unstyled/index.ts` and `packages/react/src/index.ts`, and reference it from `packages/knowledge/components/<id>/component.json`.
 6. Add browser coverage under `tests/browser/`.
-7. Run `pnpm kavo validate --trace`.
+7. Update the matching entry in `packages/knowledge/parity/base-ui.json` (status, parts, scenarios, gaps).
+8. Run `pnpm kavo validate --trace` and `pnpm kavo parity`.
 
 ## Commit style
 

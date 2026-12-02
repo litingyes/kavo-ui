@@ -1,6 +1,7 @@
 import { defineCommand, runMain } from 'citty';
 import { inspectCommand } from './commands/inspect';
 import { listCommand } from './commands/list';
+import { parityCommand } from './commands/parity';
 import { searchCommand } from './commands/search';
 import { validateCommand } from './commands/validate';
 
@@ -15,6 +16,7 @@ const main = defineCommand({
     search: searchCommand,
     inspect: inspectCommand,
     validate: validateCommand,
+    parity: parityCommand,
   },
 });
 

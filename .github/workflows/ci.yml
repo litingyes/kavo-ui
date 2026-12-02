@@ -60,3 +60,6 @@ jobs:
 
       - name: Knowledge validation
         run: pnpm kavo validate --trace
+
+      - name: Base UI parity validation
+        run: pnpm kavo parity

@@ -8,7 +8,7 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 - 页面由 Agent 可靠组合。
 - 组件知识不是文档附属品，而是可检索、可验证的核心产品能力。
 
-本轮（v0.1 pilot）只交付 Button、Field、Input、Tabs、Dialog 与 confirmation pattern，目标不是组件数量，而是验证整套 Runtime + Knowledge + Verification 架构。
+v0.1 pilot 交付 Button、Field、Input、Tabs、Dialog 与 confirmation pattern，验证了整套 Runtime + Knowledge + Verification 架构。当前主线是 Base UI Parity Program（Wave 0–6）：按 `packages/knowledge/parity/base-ui.json` 覆盖 Base UI 的 37 个组件与 4 个工具。
 
 ## 2. 分层模型
 
@@ -17,8 +17,8 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 | Kernel          | `@kavo-ui/core`                     | 框架无关 DOM：focus / layer / portal / presence / roving focus / id / events |
 | Contracts       | `@kavo-ui/primitives`               | 无障碍契约：角色、ARIA 关系、键盘语义、稳定 `data-*`；不产出元素             |
 | Design System   | `@kavo-ui/tokens`、`@kavo-ui/react` | DTCG token、React 绑定（`/unstyled`）、Ink & Cobalt 主题、样式、变体         |
-| Knowledge       | `@kavo-ui/knowledge`                | Zod/JSON Schema、manifest、guide、API 提取、验证                             |
-| Agent Interface | `@kavo-ui/cli`、`skills/kavo-ui`    | 检索、安装/检查、Agent 工作流                                                |
+| Knowledge       | `@kavo-ui/knowledge`                | Zod/JSON Schema、manifest、guide、API 提取、Base UI parity 台账与验证        |
+| Agent Interface | `@kavo-ui/cli`、`skills/kavo-ui`    | 检索、安装/检查、parity 报告、Agent 工作流                                   |
 
 `@kavo-ui/cli` 和 Storybook 都消费同一份 `knowledge.json`；未来的 MCP、Registry 也应如此。
 
@@ -57,7 +57,8 @@ tests ───────> storybook (runtime)
 DTCG tokens ──build──> CSS 变量 / tokens.json / TS 类型 / tailwind.css
 UI + Primitives 源码 ──react-docgen-typescript──> 生成的 API 数据
 manifest + guide + examples + API 数据 ──knowledge build──> knowledge.json
-knowledge.json ──> CLI / Storybook / 未来 MCP / 未来 Registry
+Base UI 场景台账 + Kavo manifest ──validate──> parity.json
+knowledge.json / parity.json ──> CLI / Storybook / 未来 MCP / 未来 Registry
 stories + tests + 人工证据 ──verification──> kavo validate ──> 质量门槛
 ```
 
@@ -72,6 +73,7 @@ stories + tests + 人工证据 ──verification──> kavo validate ──> �
 | 议题      | 决策                                                                         |
 | --------- | ---------------------------------------------------------------------------- |
 | Primitive | 自研 Interaction Runtime + 自研组件；Base UI/React Aria 仅作参考             |
+| Parity    | 场景对齐而非 API 克隆；37 组件 + 4 工具台账；不引入 Base UI 运行时依赖       |
 | 框架中立  | Kernel 与契约层零框架依赖；React 绑定在 `@kavo-ui/react`，Vue 复用同一契约   |
 | 多框架    | 架构已就绪，Vue 绑定待真实用户；见 `framework-strategy.zh.md`                |
 | 样式      | 原生 CSS + CSS Variables + Cascade Layers；组件不依赖 Tailwind               |

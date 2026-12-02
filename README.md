@@ -4,7 +4,9 @@
 
 Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
 
-> 当前状态：**v0.1 pilot（beta，未发布）**。本轮包含 Button、Field、Input、Tabs、Dialog 与 confirmation pattern。
+> 当前状态：**v0.1 pilot 已完成**。正在执行 **Base UI Parity Program**：按 Wave 0–6 覆盖 Base UI 的
+> 37 个组件与 4 个工具，组件从 Button、Field、Input、Tabs、Dialog 起逐步扩展。覆盖台账见
+> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)。
 
 ## 四层模型
 
@@ -39,26 +41,30 @@ pnpm kavo list
 pnpm kavo inspect dialog
 pnpm kavo search "confirmation"
 pnpm kavo validate --trace
+pnpm kavo parity
+pnpm kavo parity --missing
 ```
 
-## 验证状态
+## 验证状态（Wave 0）
 
-| 项               | 结果                                                                |
-| ---------------- | ------------------------------------------------------------------- |
-| TypeScript       | `tsc --noEmit` 通过                                                 |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                     |
-| Vitest           | 198 tests / 35 files                                                |
-| Playwright       | 230 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
-| axe              | 31 个组件级扫描（light/dark）零 violation                           |
-| ARIA snapshot    | Dialog、Tabs、Field                                                 |
-| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing                |
-| Token            | 172 tokens，含 light/dark 对比度测试                                |
+| 项               | 结果                                                                           |
+| ---------------- | ------------------------------------------------------------------------------ |
+| TypeScript       | `tsc --noEmit` 通过                                                            |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                |
+| Vitest           | 217 tests / 39 files                                                           |
+| Playwright       | 260 tests：230 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit） |
+| axe              | 31 个组件级扫描（light/dark）零 violation                                      |
+| ARIA snapshot    | Dialog、Tabs、Field                                                            |
+| Knowledge trace  | 5 components + 1 pattern；46 个 must 行为，0 missing                           |
+| Token            | 172 tokens，含 light/dark 对比度测试                                           |
+| Base UI parity   | 37 个组件 + 4 个工具已建账；`pnpm kavo parity`                                 |
 
-人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。
+人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta**，不标 stable。Parity 组件按台账逐波推进，
+每个组件在波次门禁前保持 experimental。
 
 ## 设计原则
 
-- **原生优先**：Button/Input/Field 使用原生 HTML；只有 Tabs/Dialog 使用 ARIA 组合。
+- **原生优先**：表单控件使用原生 HTML；复合/浮层组件使用 ARIA 组合，不把可交互元素降级为 `div`。
 - **契约先于实现**：`aria-*`、`data-*` 与键盘语义只写在 `packages/primitives`，框架层不得重复实现。
 - **Token 是唯一事实来源**：组件不硬编码颜色；Tailwind 只是可选适配层。
 - **知识可验证**：每个 `must` 无障碍行为都有 testId，`kavo validate --trace` 可证明。
@@ -68,6 +74,7 @@ pnpm kavo validate --trace
 ## 文档
 
 - 设计记录：`docs/superpowers/specs/2026-11-30-kavo-ui-initialization-design.zh.md`
+- Base UI parity：`docs/parity/base-ui.zh.md`、`docs/superpowers/plans/2026-12-02-base-ui-parity.zh.md`
 - 架构：`docs/architecture/`
 - 设计语言：`docs/design/foundations.zh.md`
 - 质量门槛：`docs/quality/gates.zh.md`

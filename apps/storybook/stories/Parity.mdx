@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ParityTable } from './parity-table';
+
+<Meta title="Parity" />
+
+# Base UI parity
+
+Kavo tracks every component and utility in Base UI's documentation index. The ledger is data, not
+prose: it records the upstream parts, the Kavo part that replaces each one, the scenarios that must
+work, known gaps and deliberate exclusions.
+
+The goal is **scenario parity**, not API cloning. Kavo keeps compound parts, native-first controls
+and `data-*` style hooks. Base UI's `render` prop, detached-trigger handle object, CSP provider and
+`mergeProps`/`useRender` utilities are deliberately out of scope; each exclusion has a reason in the
+ledger.
+
+## Workflow
+
+```bash
+pnpm kavo parity            # coverage table
+pnpm kavo parity --missing  # planned and partial entries
+pnpm kavo parity --wave 1   # one delivery wave
+pnpm kavo parity --strict   # fail while any component is planned or partial
+```
+
+A component may only move to `covered` after its manifest is `beta`, its `must` behaviours trace to
+tests, and axe, keyboard, ARIA snapshot and browser checks pass. Deliberate gaps are listed as
+`excludedScenarios` with a reason; they are never silently dropped.
+
+<ParityTable />

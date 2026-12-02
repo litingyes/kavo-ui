@@ -14,8 +14,10 @@
       "import": "./src/index.ts"
     },
     "./knowledge.json": "./dist/knowledge.json",
+    "./parity.json": "./parity/base-ui.json",
     "./schema/component.schema.json": "./schema/component.schema.json",
-    "./schema/pattern.schema.json": "./schema/pattern.schema.json"
+    "./schema/pattern.schema.json": "./schema/pattern.schema.json",
+    "./schema/parity.schema.json": "./schema/parity.schema.json"
   },
   "scripts": {
     "schemas": "tsx scripts/export-schemas.ts",

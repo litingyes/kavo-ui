@@ -23,7 +23,8 @@ Positioning:
 
 1. **Runtime** — `@kavo-ui/core` (framework-neutral DOM kernel), `@kavo-ui/primitives` (framework-neutral
    accessibility contracts), and `@kavo-ui/react` (React bindings plus the Ink & Cobalt visual system).
-2. **Knowledge** — `@kavo-ui/knowledge`: manifests, guides, generated API data, patterns and evidence.
+2. **Knowledge** — `@kavo-ui/knowledge`: manifests, guides, generated API data, patterns, evidence,
+   and the Base UI parity ledger (`parity/base-ui.json`).
 3. **Agent interface** — `@kavo-ui/cli`, `skills/kavo-ui/SKILL.md`, `AGENTS.md`; MCP and a registry are
    future consumers.
 4. **Quality** — Storybook, Vitest, Playwright, axe, ARIA snapshots and manual assistive-technology
@@ -36,13 +37,17 @@ Positioning:
 - Knowledge that is generated and validated, not a second copy of the docs.
 - An agent workflow that defaults to reuse and ends with verification.
 - A quality bar that does not confuse "axe passed" with "accessible".
+- Coverage of Base UI's component scenarios in gated waves, without adopting Base UI's public API.
 
-## Non-goals for the v0.1 pilot
+## Non-goals for the parity program
 
-- Breadth. The pilot covers Button, Field, Input, Tabs and Dialog; Select, Combobox, DataTable,
-  DatePicker and the rest are roadmap.
+- API cloning. Kavo covers Base UI's scenarios but keeps compound parts, native-first controls and
+  `data-*` contracts; there is no `asChild`, `render` prop or polymorphic API.
+- A runtime dependency on Base UI, Floating UI or React Aria. They are reference implementations.
 - A neutral, theme-everything component catalog. Kavo has a strong visual point of view.
-- MCP, registry publishing, npm publishing and a separate docs site in this release.
+- Breadth without evidence. Every component lands with a manifest, contract, tests, stories and
+  browser coverage; "the component exists" is not coverage.
+- MCP, registry publishing, npm publishing and a separate docs site during the parity waves.
 
 Multi-framework support is **not** a v0.1 deliverable, but the architecture is now prepared for it: the
 accessibility contract lives in a framework-neutral layer, so a Vue binding does not require rewriting
@@ -60,4 +65,6 @@ behavior. There is no Vue package and no committed Vue consumer yet — see
 
 ## Status
 
-v0.1 pilot, beta. No component is stable. Not published to npm.
+v0.1 pilot is complete. The Base UI parity program is in progress: Wave 0 establishes the coverage
+ledger and the first shared providers; components land wave by wave. No component is stable. Not
+published to npm.

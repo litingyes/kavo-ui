@@ -2,6 +2,9 @@
 
 本矩阵回答一个具体问题：**某个无障碍要求，凭什么说它满足了？**
 
+> 本文件记录 v0.1 基线的 5 组件证据。Base UI parity 波次会持续追加组件、测试与 ARIA snapshot；
+> 当前总量见 README。没有新增人工证据的组件继续保持 beta。
+
 当前证据：
 
 - **198** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。

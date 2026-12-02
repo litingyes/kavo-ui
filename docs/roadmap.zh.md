@@ -1,10 +1,29 @@
 # Kavo Roadmap
 
+## 当前主线 — Base UI Parity Program
+
+目标：在组件场景上覆盖 Base UI 的 **37 个组件 + 4 个工具**，同时保持 Kavo 的契约层、原生优先与
+无 `asChild`/`render` prop 的 API。完整台账见 `packages/knowledge/parity/base-ui.json`，设计记录见
+[`docs/parity/base-ui.zh.md`](./parity/base-ui.zh.md)。
+
+| Wave | 内容                                                                                                      | 状态   |
+| ---- | --------------------------------------------------------------------------------------------------------- | ------ |
+| 0    | Parity 台账/schema/CLI/Storybook/文档 + DirectionProvider                                                 | 进行中 |
+| 1    | Field/Form/Fieldset + Checkbox/CheckboxGroup/Switch/RadioGroup/Toggle/ToggleGroup                         | 待开始 |
+| 2    | Collapsible/Accordion/Separator/Avatar/Progress/Meter/Toolbar/AlertDialog + Button/Input/Tabs/Dialog 对齐 | 待开始 |
+| 3    | NumberField/OTPField/Slider/ScrollArea                                                                    | 待开始 |
+| 4    | positioner/popup/hover kernel + Popover/Tooltip/PreviewCard                                               | 待开始 |
+| 5    | collection kernel + Menu/ContextMenu/Menubar/Select/Combobox/Autocomplete/NavigationMenu                  | 待开始 |
+| 6    | Toast/Drawer + 终局审计                                                                                   | 待开始 |
+
+验收：`pnpm kavo parity --strict` 为 0 planned / 0 partial；`pnpm kavo validate --trace` 全绿；所有新组件
+beta。每波结束更新台账与本文档。
+
 ## v0.1 — 已完成（Pilot Slice）
 
 已交付：
 
-- pnpm monorepo、TypeScript、ESLint、Prettier、Vitest、Playwright、CI。
+- pnpm monorepo、TypeScript、Vitest、Playwright、CI。
 - DTCG token 三层 + Ink & Cobalt light/dark。
 - Interaction Runtime：state/events/refs/id/focus/layer/portal/presence/roving focus。
 - Button、Field、Input、Tabs、Dialog primitives + styled UI。
@@ -13,37 +32,24 @@
 - CLI：list/search/inspect/validate --trace。
 - Storybook 组件工作台、英文组件指南、中文战略文档。
 - 质量门槛：beta；stable 需要人工 VoiceOver 证据。
-- 验证：138 Vitest、227 Playwright（四项目）、31 个 axe 扫描、3 个 ARIA snapshot、46 个 must 行为 0 missing。
+- 验证：198 Vitest、230 Playwright（四项目）、31 个 axe 扫描、3 个 ARIA snapshot、46 个 must 行为 0 missing。
 
-**明确不包含**：Select、Combobox、DatePicker、DataTable、Checkbox、Switch、RadioGroup、Accordion、Popover、Tooltip、DropdownMenu、MCP、Registry、npm 发布、独立 docs 站点、视觉回归 CI。
+## 后续 Pattern（Parity Program 之后）
 
-## v0.2 — 第二批组件与 Pattern
-
-组件：
-
-- Checkbox、Switch、RadioGroup、Accordion、ToggleGroup。
-- Popover、Tooltip、DropdownMenu。
-- Select、Combobox；这是对 Collection / Typeahead / positioning 的真正压力测试。
-
-Pattern：
+Parity 组件是 Pattern 的前置条件。组件波次完成后按真实需求补：
 
 - Settings Form。
-- CRUD / User Management（依赖 DataTable、Checkbox、Dropdown）。
+- CRUD / User Management（依赖 DataTable、Checkbox、Menu）。
 - 多步表单 / Onboarding。
+- Confirmation pattern 升级为 AlertDialog 的正式 recipe。
 
-基础设施：
-
-- registration-based Collection（如果 Select/Menu 证明需要）。
-- Floating UI positioning adapter（仅内部，不暴露上游 API）。
-- 更完整的 `kavo lint`：检查 raw button/input、硬编码颜色、缺失 label、Dialog 无 Title。
-- Registry 兼容层：Patterns/Blocks 通过 shadcn 兼容 registry 安装。
-
-## v0.3 — Agent Interface
+## Agent Interface（Parity 中后期并行）
 
 - MCP Server：`search`、`get_component`、`get_pattern`、`get_recipe`、`get_project_context`、`validate`。
 - Skills 打包与安装流程。
 - CLI `init`（项目初始化）与项目级 `validate`。
-- `knowledge.json` 的版本/兼容性策略。
+- `knowledge.json` / `parity.json` 的版本与兼容性策略。
+- Registry 兼容层：Patterns/Blocks 通过 shadcn 兼容 registry 安装。
 
 ## v0.4 — Production Validation
 

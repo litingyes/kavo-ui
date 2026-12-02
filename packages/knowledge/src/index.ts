@@ -17,6 +17,18 @@ export {
 } from './load';
 export { extractApi } from './api';
 export {
+  PARITY_SOURCE,
+  hasParityErrors,
+  loadParity,
+  parseParity,
+  readParity,
+  summarizeParity,
+  validateParity,
+  type ParityCounts,
+  type ParityIssue,
+  type ParitySummary,
+} from './parity';
+export {
   validateBundle,
   validateEntry,
   hasErrors,
