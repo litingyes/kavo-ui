@@ -32,6 +32,8 @@ pnpm test
 pnpm test:a11y
 pnpm test:browser
 pnpm test:browser:ci
+VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts
+pnpm visual:capture
 pnpm build
 pnpm build-storybook
 pnpm build-storybook:test
@@ -65,6 +67,19 @@ pnpm kavo parity --missing
 - **Do not reimplement an existing component.** Use `@kavo-ui/react` (styled), `@kavo-ui/react/unstyled` (unstyled React), or `@kavo-ui/primitives` (framework-neutral contracts).
 - **Accessibility lives in the contract.** Roles, ARIA relations, keyboard semantics and state data attributes belong in `packages/primitives/src/<id>/contract.ts`. A framework package may only add rendering, refs, lifecycle and styling. Never hand-write an `aria-*` or `data-kavo-*` attribute in a framework component.
 - **Use tokens.** No raw colors, radii, shadows, or durations in component CSS when a token exists.
+  `pnpm test` fails on raw values; use a documented waiver in `style-waivers.ts` instead of bypassing
+  the check.
+- **Style hooks come from contracts.** Component CSS selects `kavo-*` classes emitted by the styled
+  layer or `data-kavo-*` attributes from `packages/primitives/src/<id>/contract.ts`. Never style a
+  class that no source file emits; the static style contract fails on orphans and unstyled hooks.
+- **Stories demonstrate every part.** `pnpm kavo validate` fails when an anatomy part never appears
+  in the story file. Optional parts count too; waive deliberately with `verification.partWaivers`.
+- **Visual acceptance is a gate.** beta requires `verification.visual: true` (automated contract);
+  stable requires a passing `verification.visualReview`. Visual review is a model screenshot review:
+  `pnpm visual:capture`, then judge `packages/knowledge/evidence/visual/<id>/*.png` against the VD
+  checklist. The standard is `docs/quality/delivery-standard.zh.md`.
+- **Keep visual baselines local.** Pixel snapshots are Chromium-only and gitignored; CI compares
+  computed styles through `tests/browser/style.spec.ts`.
 - **Use native HTML first.** No `div role="button"`; no ARIA that duplicates native semantics.
 - **Every behavior has a test.** Add the behavior id to the manifest and a matching test id.
 - **Accessibility is a gate, not a checkbox.** axe is necessary but not sufficient; keyboard, focus, ARIA snapshot, and manual evidence matter.
@@ -95,9 +110,11 @@ pnpm kavo parity --missing
 3. Add the unstyled React binding under `packages/react/src/unstyled/<id>/`, using the contract's prop getters.
 4. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.
 5. Add the component to `packages/react/src/unstyled/index.ts` and `packages/react/src/index.ts`, and reference it from `packages/knowledge/components/<id>/component.json`.
-6. Add browser coverage under `tests/browser/`.
+6. Add browser coverage under `tests/browser/` and a `styleCases` entry in
+   `tests/browser/style-contract.ts` (the visual contract fails when a manifest has no entry).
 7. Update the matching entry in `packages/knowledge/parity/base-ui.json` (status, parts, scenarios, gaps).
-8. Run `pnpm kavo validate --trace` and `pnpm kavo parity`.
+8. Set `verification.visual: true`, add a visual review record when one exists, then run
+   `pnpm kavo validate --trace` and `pnpm kavo parity`.
 
 ## Commit style
 

@@ -79,3 +79,19 @@
 | Dialog | open、accessible-name、focus-enters、focus-trap、focus-restore、escape-to-close、outside-press、scroll-lock、nested-layers |
 
 `kavo validate --trace` 会证明这些 id 出现在测试文件中。
+
+## 视觉验收
+
+视觉要求的完整清单见 `delivery-standard.zh.md` 的 VD-1–VD-12；自动化证据在
+`packages/react/src/styles/style-contract.test.ts` 与 `tests/browser/style.spec.ts`。
+
+| 组件   | 视觉要点                                               | 证据                        |
+| ------ | ------------------------------------------------------ | --------------------------- |
+| Button | 高度 28/36/40、圆角 8、primary 近黑填充、焦点环 ≥2px   | computed style + focus ring |
+| Field  | label 13px/500、description 13px、error 使用 danger 色 | computed style              |
+| Input  | 高度 36、字号 14、invalid 边框 danger                  | computed style + axe        |
+| Tabs   | 指示器 2px、选中态清晰、RTL 方向正确                   | focus ring + adapt          |
+| Dialog | 圆角 16、surface-overlay 表面、scrim、阴影             | theme surface               |
+
+组件级状态与待办见 `visual-audit.zh.md`；人工验收记录写入
+`packages/knowledge/evidence/<id>.visual.json`。

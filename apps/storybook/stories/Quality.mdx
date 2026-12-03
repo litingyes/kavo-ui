@@ -9,13 +9,41 @@ manual gates tied to the component manifest.
 
 ## Levels
 
-| Level        | Requirements                                                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------ |
-| Experimental | schema valid, source and guide exist                                                                         |
-| Beta         | story file and exports exist, at least one test file, axe enabled, every `must` behavior has traced test ids |
-| Stable       | beta + visual evidence + a passing manual VoiceOver/Safari review + every behavior traced                    |
+| Level        | Requirements                                                                                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Experimental | schema valid, source and guide exist, every story renders without console errors                                                                            |
+| Beta         | story file and exports exist, at least one test file, axe enabled, `verification.visual: true`, every anatomy part in a story, every `must` behavior traced |
+| Stable       | beta + a passing model screenshot review + a passing manual VoiceOver/Safari review + every behavior traced                                                 |
 
-The v0.1 pilot components are **beta**. No component is marked stable in this release.
+Every component is **beta** or **experimental**. No component is marked stable in this release.
+
+## Visual acceptance
+
+Styling is a gate, not taste. The rules (VD-1–VD-12) and the review checklist live in
+`docs/quality/delivery-standard.zh.md`. Five gates enforce them:
+
+1. **Style contract** (`pnpm test`) — every `kavo-*` class in CSS is emitted by source and vice
+   versa; `data-kavo-*` hooks come from a contract; colors, durations, shape and control geometry
+   use tokens; every style file is imported once.
+2. **Browser visual contract** (`pnpm test:browser`) — 37 components × light/dark computed-style
+   assertions, native checkbox/radio/switch inputs are visually hidden, keyboard focus rings,
+   theme-aware overlay surfaces, and a console-error sweep of every story.
+3. **Story coverage** (`pnpm kavo validate`) — every anatomy part, including optional ones, is
+   demonstrated by a story. Missing parts fail validation.
+4. **Model screenshot review** — `pnpm visual:capture` writes one light and one dark PNG per
+   component to `packages/knowledge/evidence/visual/`. A model reviews them against the VD
+   checklist and records `verification.visualReview`; humans only arbitrate disagreements.
+5. **Local pixel baselines** — `VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts`
+   renders the full matrix on Chromium for diffing; baselines stay out of git.
+
+A component is never "styled enough" because it looks right on one screen. The three failures this
+contract was built from are instructive:
+
+- CSS hid `.kavo-checkbox-input`, but the contract only emitted `data-kavo-checkbox-input`, so
+  native controls painted over the indicator and the focus ring never matched.
+- `Toast.Action`, `Combobox.Trigger/Clear/List` had no styles because no gate compared hooks to CSS.
+- Visual baselines covered four stories, were gitignored and ran only locally, so nothing caught
+  the drift.
 
 ## Accessibility is more than axe
 
@@ -37,9 +65,11 @@ return, or a confusing screen-reader announcement can survive an automated scan.
 
 - Behavior ids live in the manifest and in test names.
 - `pnpm kavo validate --trace` proves the link.
-- Manual reviews are stored as `{ date, environment, reviewer, result, notes }` entries in the
-  manifest's `verification.a11y.manual`.
-- Stable requires at least one passing manual review.
+- Manual accessibility reviews are stored as `{ date, environment, reviewer, result, notes }`
+  entries in the manifest's `verification.a11y.manual`.
+- Model visual reviews are stored in `verification.visualReview` with `themes` and the captured
+  screenshot paths; the canonical file is `packages/knowledge/evidence/<id>.visual.json`.
+- Stable requires at least one passing review of each kind.
 
 ## Known limitations
 
@@ -47,3 +77,5 @@ return, or a confusing screen-reader announcement can survive an automated scan.
 - Playwright WebKit is not Safari; manual Safari checks are required.
 - Automated tests cannot model screen-reader pronunciation, verbosity or navigation preferences.
 - Mobile emulation is not a real iOS/Android device.
+- There is no Figma source of truth; visual review judges the screenshots against `DESIGN.md`.
+- Pixel baselines are local and platform-specific; CI compares computed styles, not pixels.

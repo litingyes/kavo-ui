@@ -33,6 +33,8 @@ pnpm check              # Oxlint + Oxfmt + landmines
 pnpm test               # Vitest
 pnpm build-storybook:test
 pnpm test:browser       # Playwright（CI 用静态 Storybook）
+VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts   # 本地像素基线
+pnpm visual:capture     # 生成模型走查截图（light/dark）
 # 或一条命令：pnpm test:browser:ci
 ```
 
@@ -53,15 +55,19 @@ pnpm kavo parity --missing
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript       | `tsc --noEmit` 通过                                                                                                                                            |
 | Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                                |
-| Vitest           | 545 tests / 133 files                                                                                                                                          |
-| Playwright       | 1208 tests：1177 passed / 31 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                               |
+| Vitest           | 560 tests / 135 files                                                                                                                                          |
+| Playwright       | 1936 tests：1601 passed / 335 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                              |
 | axe              | 144 个组件级扫描（light/dark）零 violation                                                                                                                     |
 | ARIA snapshot    | 26 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer |
 | Knowledge trace  | 37 components + 1 pattern；252 个行为（192 个 must），0 missing                                                                                                |
 | Token            | 207 tokens，含 light/dark 对比度测试                                                                                                                           |
+| 视觉契约         | 37 组件 × light/dark computed-style；原生控件隐藏、焦点环、主题表面、story console sweep                                                                       |
+| 模型视觉走查     | 37/37 pass；74 张 light/dark 截图（`packages/knowledge/evidence/visual/`）；reviewer `model:deepseek-v4.1-flash`                                               |
 | Base UI parity   | 37 covered / 0 partial / 0 planned；`pnpm kavo parity --strict`                                                                                                |
 
-人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta/experimental**，不标 stable。`covered` 表示
+每个 beta 组件都通过自动视觉契约（`verification.visual: true`）与模型截图走查
+（`verification.visualReview` 37/37 pass），但人工 VoiceOver/Safari 证据尚未记录，因此组件保持
+**beta/experimental**，不标 stable。`covered` 表示
 台账范围内 parts/scenarios 已覆盖；Menu 顶层 hover、多选/chips、async、toast priority/limit、
 drawer swipe/snap 等排除项逐条记录在台账，不静默略过。
 
@@ -81,6 +87,8 @@ drawer swipe/snap 等排除项逐条记录在台账，不静默略过。
 - 架构：`docs/architecture/`
 - 设计语言：`docs/design/foundations.zh.md`
 - 质量门槛：`docs/quality/gates.zh.md`
+- 交付标准与视觉验收：`docs/quality/delivery-standard.zh.md`
+- 视觉审计：`docs/quality/visual-audit.zh.md`
 - Roadmap：`docs/roadmap.zh.md`
 - Agent 指南：`AGENTS.md`、`skills/kavo-ui/SKILL.md`
 - 产品与设计：`PRODUCT.md`、`DESIGN.md`

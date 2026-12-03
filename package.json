@@ -32,6 +32,7 @@
     "test:a11y": "pnpm build-storybook:test && PLAYWRIGHT_STATIC=1 playwright test tests/browser/a11y.spec.ts tests/browser/aria.spec.ts",
     "test:browser": "pnpm tokens:build && playwright test",
     "test:browser:ci": "pnpm build-storybook:test && PLAYWRIGHT_STATIC=1 playwright test",
+    "visual:capture": "CAPTURE=1 playwright test tests/browser/capture.spec.ts --project=chromium",
     "build": "pnpm tokens:build && pnpm -r --filter \"./packages/*\" build",
     "clean": "rm -rf packages/*/dist apps/storybook/storybook-static",
     "prepare": "vp config --no-agent"

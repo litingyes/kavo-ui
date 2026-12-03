@@ -7,8 +7,8 @@
 
 当前证据：
 
-- **545** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **1177** 个 Playwright 测试通过（31 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1208。
+- **560** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI / 样式契约）。
+- **1601** 个 Playwright 测试通过（335 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1936。
 - **144** 个组件级 axe 扫描（light/dark）零 violation。
 - **26** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer。
 - `kavo validate --trace`：37 个组件 + 1 个 pattern、252 个行为（192 个 `must`）、0 missing。
@@ -99,5 +99,5 @@
   `packages/react/unstyled/<id>/*.test.tsx` 共同提供证据；框架层只负责渲染。
 - axe 通过不等于完整合规；“人工”列是 stable 的必要条件。
 - Playwright 的 WebKit 使用 Option+Tab 模拟 Safari 的 Full Keyboard Access；移动端跳过桌面 Tab 断言。
-- 视觉回归仅在本地 `VISUAL=1` 运行，不作为 CI 门禁。
+- 视觉验收分两层：computed-style 契约进 CI（`tests/browser/style.spec.ts`）；模型走查基于 `pnpm visual:capture` 截图并写入 `verification.visualReview`；像素基线仅在本地 `VISUAL=1` 运行。
 - 人工走查步骤见 `manual-checklist.zh.md`；结果写入 `packages/knowledge/evidence/`。

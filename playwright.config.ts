@@ -19,6 +19,8 @@ const firefoxEnv = {
 
 export default defineConfig({
   testDir: './tests/browser',
+  // Pixel baselines stay local and out of git; the directory is gitignored.
+  snapshotPathTemplate: 'tests/browser/__screenshots__/{testFilePath}/{arg}{ext}',
   fullyParallel: true,
   forbidOnly: isCI,
   // Landmines policy: a test that passes on rerun is a flake to fix, not retry.
