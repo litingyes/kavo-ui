@@ -29,6 +29,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
+    font-size: var(--kavo-font-size-base);
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
@@ -45,7 +46,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 2.25rem;
+    inline-size: var(--kavo-control-height-md);
     border: 0;
     background: transparent;
     color: var(--kavo-color-text-secondary);
@@ -68,6 +69,9 @@
     display: inline-flex;
     align-items: center;
     gap: var(--kavo-space-1);
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
     inline-size: fit-content;
     cursor: ew-resize;
     user-select: none;

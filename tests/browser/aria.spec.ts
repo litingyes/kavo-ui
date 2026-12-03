@@ -120,6 +120,7 @@ test('toolbar accessible tree', async ({ page }) => {
         - group "Formatting":
           - button "Bold" [pressed]
           - button "Italic"
+          - link "Docs"
         - separator
         - textbox "Search":
           - /placeholder: Search
@@ -251,6 +252,7 @@ test('toast accessible tree', async ({ page }) => {
   await expect(page.getByRole('status')).toMatchAriaSnapshot(`
       - status:
         - text: Saved Your changes were saved.
+        - button "Undo"
         - button "Dismiss notification": Dismiss
     `);
 });

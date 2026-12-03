@@ -30,6 +30,7 @@ test.describe('Popover', () => {
     await expect(trigger).toBeFocused();
 
     await trigger.click();
+    await expect(page.getByRole('dialog')).toBeVisible();
     await page.mouse.click(10, 600);
     await expect(page.getByRole('dialog')).toBeHidden();
   });

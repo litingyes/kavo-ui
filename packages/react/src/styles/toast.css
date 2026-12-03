@@ -56,6 +56,33 @@
     background: var(--kavo-color-surface-sunken);
   }
 
+  .kavo-toast-action {
+    justify-self: end;
+    padding: var(--kavo-space-1) var(--kavo-space-2);
+    border: 1px solid var(--kavo-color-border-control);
+    border-radius: var(--kavo-radius-sm);
+    background: var(--kavo-color-surface);
+    color: var(--kavo-color-text-primary);
+    font: inherit;
+    font-size: var(--kavo-font-size-xs);
+    font-weight: var(--kavo-font-weight-medium);
+    cursor: pointer;
+  }
+
+  .kavo-toast-action:hover:not(:disabled) {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-toast-action:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-toast-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
   @keyframes kavo-toast-in {
     from {
       opacity: 0;

@@ -38,12 +38,12 @@
     cursor: default;
   }
 
-  .kavo-radio:has(.kavo-radio-input:focus-visible) {
+  .kavo-radio:has([data-kavo-radio-input]:focus-visible) {
     outline: 2px solid var(--kavo-color-focus-ring);
     outline-offset: 2px;
   }
 
-  .kavo-radio-input {
+  [data-kavo-radio-input] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -85,7 +85,7 @@
       background: Highlight;
     }
 
-    .kavo-radio:has(.kavo-radio-input:focus-visible) {
+    .kavo-radio:has([data-kavo-radio-input]:focus-visible) {
       outline-color: Highlight;
     }
   }

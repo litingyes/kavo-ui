@@ -16,7 +16,18 @@ export const Default: Story = {
   render: () => (
     <Combobox.Root>
       <Combobox.Label>Assignee</Combobox.Label>
-      <Combobox.Input placeholder="Search people" />
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 'var(--kavo-space-2)',
+        }}
+      >
+        <Combobox.Input placeholder="Search people" />
+        <Combobox.Trigger aria-label="Show suggestions">▾</Combobox.Trigger>
+        <Combobox.Clear aria-label="Clear selection">Clear</Combobox.Clear>
+      </div>
       <Combobox.Portal>
         <Combobox.Positioner>
           <Combobox.Popup>
@@ -25,6 +36,7 @@ export const Default: Story = {
               <Combobox.Item value="grace">Grace Hopper</Combobox.Item>
               <Combobox.Item value="alan">Alan Turing</Combobox.Item>
             </Combobox.List>
+            <Combobox.Empty>No matches</Combobox.Empty>
           </Combobox.Popup>
         </Combobox.Positioner>
       </Combobox.Portal>
@@ -63,7 +75,18 @@ export const Open: Story = {
   render: () => (
     <Combobox.Root defaultOpen>
       <Combobox.Label>Assignee</Combobox.Label>
-      <Combobox.Input />
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 'var(--kavo-space-2)',
+        }}
+      >
+        <Combobox.Input />
+        <Combobox.Trigger aria-label="Show suggestions">▾</Combobox.Trigger>
+        <Combobox.Clear aria-label="Clear selection">Clear</Combobox.Clear>
+      </div>
       <Combobox.Portal>
         <Combobox.Positioner>
           <Combobox.Popup>
@@ -71,6 +94,7 @@ export const Open: Story = {
               <Combobox.Item value="ada">Ada Lovelace</Combobox.Item>
               <Combobox.Item value="grace">Grace Hopper</Combobox.Item>
             </Combobox.List>
+            <Combobox.Empty>No matches</Combobox.Empty>
           </Combobox.Popup>
         </Combobox.Positioner>
       </Combobox.Portal>

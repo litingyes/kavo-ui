@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 function Example({ defaultOpen = false }: { defaultOpen?: boolean }) {
   return (
     <AlertDialog.Root defaultOpen={defaultOpen}>
-      <AlertDialog.Trigger>Delete project</AlertDialog.Trigger>
+      <AlertDialog.Trigger variant="destructive">Delete project</AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Backdrop />
         <AlertDialog.Content>
@@ -31,21 +31,8 @@ function Example({ defaultOpen = false }: { defaultOpen?: boolean }) {
               paddingBlockStart: 'var(--kavo-space-2)',
             }}
           >
-            <AlertDialog.Close>Cancel</AlertDialog.Close>
-            <button
-              type="button"
-              style={{
-                padding: 'var(--kavo-space-2) var(--kavo-space-3)',
-                border: 0,
-                borderRadius: 'var(--kavo-radius-md)',
-                background: 'var(--kavo-color-danger)',
-                color: 'var(--kavo-color-text-on-danger)',
-                font: 'inherit',
-                cursor: 'pointer',
-              }}
-            >
-              Delete
-            </button>
+            <AlertDialog.Close variant="secondary">Cancel</AlertDialog.Close>
+            <AlertDialog.Close variant="destructive">Delete</AlertDialog.Close>
           </div>
         </AlertDialog.Content>
       </AlertDialog.Portal>

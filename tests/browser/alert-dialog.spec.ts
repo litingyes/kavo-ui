@@ -25,6 +25,7 @@ test.describe('AlertDialog', () => {
     await expect(dialog).toBeHidden();
 
     await page.getByRole('button', { name: 'Delete project' }).click();
+    await expect(dialog).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });

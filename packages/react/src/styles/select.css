@@ -9,13 +9,15 @@
     justify-content: space-between;
     gap: var(--kavo-space-2);
     min-inline-size: 10rem;
-    padding-block: var(--kavo-space-2);
+    block-size: var(--kavo-control-height-md);
+    padding-block: 0;
     padding-inline: var(--kavo-space-3);
     border: 1px solid var(--kavo-color-border-control);
     border-radius: var(--kavo-radius-md);
     background: var(--kavo-color-surface);
     color: var(--kavo-color-text-primary);
     font: inherit;
+    font-size: var(--kavo-font-size-base);
     text-align: start;
     cursor: pointer;
   }
@@ -44,7 +46,7 @@
   }
 
   .kavo-select-popup {
-    min-inline-size: var(--kavo-select-popup-min-width);
+    min-inline-size: 10rem;
     max-block-size: min(18rem, 60vh);
     padding: var(--kavo-space-1);
     overflow: auto;
@@ -86,11 +88,11 @@
     display: inline-flex;
     inline-size: 0.75rem;
     block-size: 0.75rem;
+    margin-inline-start: auto;
   }
 
   .kavo-select-item-indicator[data-state='selected'] {
     background: var(--kavo-color-action-primary);
-    mask: conic-gradient(from 135deg at 50% 50%, #000 0 25%, transparent 0 100%) 0 0 / 100% 100%;
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
   }
 

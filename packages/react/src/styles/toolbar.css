@@ -27,7 +27,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--kavo-space-1);
-    block-size: 2.25rem;
+    block-size: var(--kavo-control-height-md);
     padding-inline: var(--kavo-space-2);
     border: 0;
     border-radius: var(--kavo-radius-sm);
@@ -77,7 +77,7 @@
   }
 
   .kavo-toolbar-input {
-    block-size: 2.25rem;
+    block-size: var(--kavo-control-height-md);
     flex: 1 1 6rem;
     min-inline-size: 6rem;
     padding-inline: var(--kavo-space-2);

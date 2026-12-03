@@ -19,6 +19,7 @@ import {
 } from '../../unstyled';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
+import { DialogClose, type DialogCloseProps } from '../dialog';
 
 export type DrawerRootProps = PrimitiveDrawerRootProps;
 export const DrawerRoot = PrimitiveDrawerRoot;
@@ -129,6 +130,24 @@ export const DrawerHandle = React.forwardRef<HTMLDivElement, DrawerHandleProps>(
 
 DrawerHandle.displayName = 'Drawer.Handle';
 
+export type DrawerCloseProps = DialogCloseProps;
+
+export const DrawerClose = React.forwardRef<HTMLButtonElement, DrawerCloseProps>(
+  function DrawerClose({ className, variant = 'ghost', size = 'md', ...props }, ref) {
+    return (
+      <DialogClose
+        ref={ref}
+        className={cx('kavo-drawer-close', className)}
+        variant={variant}
+        size={size}
+        {...props}
+      />
+    );
+  },
+);
+
+DrawerClose.displayName = 'Drawer.Close';
+
 export const Drawer = {
   Root: DrawerRoot,
   Trigger: DrawerTrigger,
@@ -138,6 +157,6 @@ export const Drawer = {
   Content: DrawerContent,
   Title: DrawerTitle,
   Description: DrawerDescription,
-  Close: PrimitiveDrawer.Close,
+  Close: DrawerClose,
   Handle: DrawerHandle,
 };

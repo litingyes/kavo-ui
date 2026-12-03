@@ -20,10 +20,13 @@ export const Default: Story = {
       <Menu.Portal>
         <Menu.Positioner>
           <Menu.Popup>
-            <Menu.Item>Rename</Menu.Item>
-            <Menu.Item>Duplicate</Menu.Item>
+            <Menu.Group>
+              <Menu.GroupLabel>Edit</Menu.GroupLabel>
+              <Menu.Item>Rename</Menu.Item>
+              <Menu.Item>Duplicate</Menu.Item>
+            </Menu.Group>
             <Menu.Separator />
-            <Menu.Item>Archive</Menu.Item>
+            <Menu.LinkItem href="#archive">Archive</Menu.LinkItem>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>

@@ -81,10 +81,14 @@ export const Validation: Story = {
         typeof value === 'string' && value.includes('@') ? undefined : 'Enter a valid email.'
       }
     >
-      <Field.Label>Email</Field.Label>
-      <Field.Control type="email" placeholder="alex@example.com" />
-      <Field.Description>We will never share your email.</Field.Description>
-      <Field.Error />
+      <Field.Item>
+        <Field.Label>Email</Field.Label>
+        <Field.Control type="email" placeholder="alex@example.com" />
+        <Field.Description>We will never share your email.</Field.Description>
+      </Field.Item>
+      <Field.Validity>
+        <Field.Error />
+      </Field.Validity>
     </Field.Root>
   ),
 };

@@ -31,6 +31,21 @@
     background: var(--kavo-color-surface-sunken);
   }
 
+  .kavo-collapsible-trigger::after {
+    content: '';
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--kavo-motion-duration-fast) var(--kavo-motion-easing-standard);
+  }
+
+  .kavo-collapsible-trigger[data-state='open']::after {
+    transform: rotate(-135deg);
+  }
+
   .kavo-collapsible-trigger:focus-visible {
     outline: 2px solid var(--kavo-color-focus-ring);
     outline-offset: 2px;
@@ -59,6 +74,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .kavo-collapsible-trigger::after {
+      transition: none;
+    }
+
     .kavo-collapsible-trigger,
     .kavo-collapsible-panel {
       transition: none;

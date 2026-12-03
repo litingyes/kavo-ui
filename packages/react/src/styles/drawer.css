@@ -28,6 +28,11 @@
     animation: none;
   }
 
+  .kavo-drawer-content > .kavo-drawer-close {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+
   .kavo-drawer-content[data-side='left'] {
     inset-inline-start: 0;
     inset-inline-end: auto;

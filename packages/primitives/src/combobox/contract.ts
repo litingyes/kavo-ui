@@ -8,14 +8,14 @@ export interface ComboboxState {
 
 export interface ComboboxIds {
   inputId: string;
-  popupId: string;
+  listId: string;
   labelId: string;
 }
 
 export function getComboboxIds(baseId: string): ComboboxIds {
   return {
     inputId: `${baseId}-input`,
-    popupId: `${baseId}-popup`,
+    listId: `${baseId}-list`,
     labelId: `${baseId}-label`,
   };
 }
@@ -55,7 +55,7 @@ export function getComboboxInputProps(
     autoComplete: 'off',
     'aria-autocomplete': 'list',
     'aria-expanded': state.open ? 'true' : 'false',
-    'aria-controls': ids.popupId,
+    'aria-controls': ids.listId,
     'aria-activedescendant': options.activeId,
     'aria-labelledby': options.labelledBy,
     'aria-describedby': options.describedBy,
@@ -86,20 +86,11 @@ export function getComboboxPositionerProps(options: ComboboxPositionerOptions = 
   };
 }
 
-export function getComboboxPopupProps(
-  state: ComboboxState,
-  ids: ComboboxIds,
-): {
-  role: 'listbox';
-  id: string;
-  tabIndex: number;
+export function getComboboxPopupProps(state: ComboboxState): {
   'data-kavo-combobox-popup': '';
   'data-state': 'open' | 'closed';
 } {
   return {
-    role: 'listbox',
-    id: ids.popupId,
-    tabIndex: -1,
     'data-kavo-combobox-popup': '',
     'data-state': state.open ? 'open' : 'closed',
   };
@@ -158,8 +149,18 @@ export function getComboboxLabelProps(id: string): { id: string; 'data-kavo-comb
   return { id, 'data-kavo-combobox-label': '' };
 }
 
-export function getComboboxListProps(): { 'data-kavo-combobox-list': '' } {
-  return { 'data-kavo-combobox-list': '' };
+export function getComboboxListProps(ids: ComboboxIds): {
+  role: 'listbox';
+  id: string;
+  tabIndex: number;
+  'data-kavo-combobox-list': '';
+} {
+  return {
+    role: 'listbox',
+    id: ids.listId,
+    tabIndex: -1,
+    'data-kavo-combobox-list': '',
+  };
 }
 
 export function getComboboxEmptyProps(): {

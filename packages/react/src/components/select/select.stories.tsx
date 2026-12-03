@@ -22,9 +22,18 @@ export const Default: Story = {
       <Select.Portal>
         <Select.Positioner>
           <Select.Popup>
-            <Select.Item value="one">Free</Select.Item>
-            <Select.Item value="two">Pro</Select.Item>
-            <Select.Item value="three">Team</Select.Item>
+            <Select.Item value="one">
+              Free
+              <Select.ItemIndicator value="one" />
+            </Select.Item>
+            <Select.Item value="two">
+              Pro
+              <Select.ItemIndicator value="two" />
+            </Select.Item>
+            <Select.Item value="three">
+              Team
+              <Select.ItemIndicator value="three" />
+            </Select.Item>
           </Select.Popup>
         </Select.Positioner>
       </Select.Portal>
@@ -93,8 +102,14 @@ export const Open: Story = {
       <Select.Portal>
         <Select.Positioner>
           <Select.Popup>
-            <Select.Item value="one">Free</Select.Item>
-            <Select.Item value="two">Pro</Select.Item>
+            <Select.Item value="one">
+              Free
+              <Select.ItemIndicator value="one" />
+            </Select.Item>
+            <Select.Item value="two">
+              Pro
+              <Select.ItemIndicator value="two" />
+            </Select.Item>
           </Select.Popup>
         </Select.Positioner>
       </Select.Portal>

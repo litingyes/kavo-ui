@@ -124,6 +124,7 @@ export const Open: Story = {
       <Toast.Root duration={0}>
         <Toast.Title>Saved</Toast.Title>
         <Toast.Description>Your changes were saved.</Toast.Description>
+        <Toast.Action>Undo</Toast.Action>
         <Toast.Close>Dismiss</Toast.Close>
       </Toast.Root>
     </Toast.Provider>

@@ -9,7 +9,7 @@ describe('combobox contract', () => {
     expect(props.role).toBe('combobox');
     expect(props['aria-autocomplete']).toBe('list');
     expect(props['aria-expanded']).toBe('true');
-    expect(props['aria-controls']).toBe(ids.popupId);
+    expect(props['aria-controls']).toBe(ids.listId);
     expect(props['aria-labelledby']).toBe('label');
   });
 

@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
 import { Avatar } from './avatar';
-
-const avatarSrc =
-  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9ZlS8AAAAASUVORK5CYII=';
+import { avatarImageSrc } from './avatar.fixture';
 
 const meta = {
   title: 'Components/Avatar',
@@ -18,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <Avatar.Root>
-      <Avatar.Image alt="Ada Lovelace" src={avatarSrc} />
+      <Avatar.Image alt="Ada Lovelace" src={avatarImageSrc} />
       <Avatar.Fallback>AL</Avatar.Fallback>
     </Avatar.Root>
   ),

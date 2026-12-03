@@ -330,7 +330,7 @@ export interface ComboboxPopupProps extends React.HTMLAttributes<HTMLDivElement>
 
 export const ComboboxPopup = React.forwardRef<HTMLDivElement, ComboboxPopupProps>(
   function ComboboxPopup(props, ref) {
-    const { state, ids, setOpen, inputRef, popupRef } = useComboboxContext('Combobox.Popup');
+    const { state, setOpen, inputRef, popupRef } = useComboboxContext('Combobox.Popup');
     const mergedRef = useComposedRefs(ref, popupRef);
     usePopup({
       open: state.open,
@@ -339,7 +339,7 @@ export const ComboboxPopup = React.forwardRef<HTMLDivElement, ComboboxPopupProps
       contentRef: popupRef,
     });
     if (!state.open) return null;
-    return <div ref={mergedRef} {...getComboboxPopupProps(state, ids)} {...props} />;
+    return <div ref={mergedRef} {...getComboboxPopupProps(state)} {...props} />;
   },
 );
 
@@ -349,7 +349,8 @@ export interface ComboboxListProps extends React.HTMLAttributes<HTMLDivElement>,
 
 export const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxListProps>(
   function ComboboxList(props, ref) {
-    return <div ref={ref} {...getComboboxListProps()} {...props} />;
+    const { ids } = useComboboxContext('Combobox.List');
+    return <div ref={ref} {...getComboboxListProps(ids)} {...props} />;
   },
 );
 

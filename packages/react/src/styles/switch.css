@@ -33,12 +33,12 @@
     cursor: default;
   }
 
-  .kavo-switch:has(.kavo-switch-input:focus-visible) {
+  .kavo-switch:has([data-kavo-switch-input]:focus-visible) {
     outline: 2px solid var(--kavo-color-focus-ring);
     outline-offset: 2px;
   }
 
-  .kavo-switch-input {
+  [data-kavo-switch-input] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -82,7 +82,7 @@
       background: Highlight;
     }
 
-    .kavo-switch:has(.kavo-switch-input:focus-visible) {
+    .kavo-switch:has([data-kavo-switch-input]:focus-visible) {
       outline-color: Highlight;
     }
 

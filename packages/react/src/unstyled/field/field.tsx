@@ -147,8 +147,12 @@ export const FieldRoot = React.forwardRef<HTMLDivElement, FieldRootProps>(functi
 
     const handleInput = (): void => {
       const value = readControlValue(root, name);
-      setFilledState(isFilledValue(value));
-      setDirtyState(serializeValue(value) !== initialValueRef.current);
+      // Defer derived field state to a transition: a synchronous re-render inside
+      // this native listener resets controlled inputs before React's onChange runs.
+      React.startTransition(() => {
+        setFilledState(isFilledValue(value));
+        setDirtyState(serializeValue(value) !== initialValueRef.current);
+      });
       if (name && form) form.clearErrors(name);
       if (resolvedMode === 'onChange') scheduleValidation();
     };

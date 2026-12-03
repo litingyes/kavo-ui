@@ -22,7 +22,8 @@ describe('UI Combobox', () => {
     );
     await userEvent.type(screen.getByRole('combobox', { name: 'Assignee' }), 'a');
     expect(screen.getByRole('combobox')).toHaveClass('kavo-combobox-input');
-    expect(screen.getByRole('listbox')).toHaveClass('kavo-combobox-popup');
+    expect(screen.getByRole('listbox')).toHaveClass('kavo-combobox-list');
+    expect(document.querySelector('.kavo-combobox-popup')).not.toBeNull();
     expect(screen.getByRole('option')).toHaveClass('kavo-combobox-item');
     expect(screen.getByTestId('positioner')).toHaveClass('kavo-combobox-positioner');
   });

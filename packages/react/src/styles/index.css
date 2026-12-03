@@ -1,6 +1,7 @@
 @layer kavo.reset, kavo.tokens, kavo.components, kavo.utilities;
 
 @import './reset.css';
+@import './dialog.css';
 @import './accordion.css';
 @import './alert-dialog.css';
 @import './avatar.css';
@@ -34,4 +35,3 @@
 @import './tooltip.css';
 @import './combobox.css';
 @import './context-menu.css';
-@import './dialog.css';

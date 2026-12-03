@@ -41,12 +41,12 @@
     cursor: default;
   }
 
-  .kavo-checkbox:has(.kavo-checkbox-input:focus-visible) {
+  .kavo-checkbox:has([data-kavo-checkbox-input]:focus-visible) {
     outline: 2px solid var(--kavo-color-focus-ring);
     outline-offset: 2px;
   }
 
-  .kavo-checkbox-input {
+  [data-kavo-checkbox-input] {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -95,7 +95,7 @@
       color: HighlightText;
     }
 
-    .kavo-checkbox:has(.kavo-checkbox-input:focus-visible) {
+    .kavo-checkbox:has([data-kavo-checkbox-input]:focus-visible) {
       outline-color: Highlight;
     }
   }

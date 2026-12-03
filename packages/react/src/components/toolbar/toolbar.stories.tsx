@@ -23,6 +23,7 @@ export const Default: Story = {
       <Toolbar.Group aria-label="Formatting">
         <Toolbar.Button pressed>Bold</Toolbar.Button>
         <Toolbar.Button>Italic</Toolbar.Button>
+        <Toolbar.Link href="#formatting">Docs</Toolbar.Link>
       </Toolbar.Group>
       <Toolbar.Separator />
       <Toolbar.Input aria-label="Search" placeholder="Search" />
