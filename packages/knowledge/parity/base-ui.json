@@ -469,8 +469,8 @@
         "Item": "Item",
         "LinkItem": "LinkItem",
         "Separator": "Separator",
-        "SubmenuRoot": null,
-        "SubmenuTrigger": null,
+        "SubmenuRoot": "SubmenuRoot",
+        "SubmenuTrigger": "SubmenuTrigger",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
         "RadioGroup": "RadioGroup",
@@ -487,14 +487,6 @@
         {
           "part": "Arrow",
           "reason": "No arrow part."
-        },
-        {
-          "part": "SubmenuRoot",
-          "reason": "Submenus are excluded from v0.1."
-        },
-        {
-          "part": "SubmenuTrigger",
-          "reason": "Submenus are excluded from v0.1."
         },
         {
           "part": "RadioItemIndicator",
@@ -526,10 +518,6 @@
           "reason": "The popup is placed at the pointer without virtual-anchor collision handling."
         },
         {
-          "scenario": "submenus and nested menus",
-          "reason": "Submenus are out of scope for v0.1."
-        },
-        {
           "scenario": "checkbox and radio items with groups",
           "reason": "Checkbox/radio items work; indicator parts are CSS-only."
         },
@@ -539,7 +527,7 @@
         },
         {
           "scenario": "RTL",
-          "reason": "Pointer placement is logical; no RTL-specific audit yet."
+          "reason": "Submenu RTL is covered; root pointer placement has no separate RTL audit."
         }
       ],
       "reason": "",
@@ -818,8 +806,8 @@
         "Separator": "Separator",
         "Group": "Group",
         "GroupLabel": "GroupLabel",
-        "SubmenuRoot": null,
-        "SubmenuTrigger": null,
+        "SubmenuRoot": "SubmenuRoot",
+        "SubmenuTrigger": "SubmenuTrigger",
         "RadioGroup": "RadioGroup",
         "RadioItem": "RadioItem",
         "RadioItemIndicator": null,
@@ -845,14 +833,6 @@
         {
           "part": "List",
           "reason": "The popup is the menu; no List wrapper."
-        },
-        {
-          "part": "SubmenuRoot",
-          "reason": "Submenus are excluded from v0.1."
-        },
-        {
-          "part": "SubmenuTrigger",
-          "reason": "Submenus are excluded from v0.1."
         },
         {
           "part": "RadioItemIndicator",
@@ -890,11 +870,7 @@
       "excludedScenarios": [
         {
           "scenario": "click and hover opening with delay",
-          "reason": "Only click opening is implemented; hover delay is not."
-        },
-        {
-          "scenario": "submenus and nested menus",
-          "reason": "Submenus are out of scope for v0.1; keep menus flat."
+          "reason": "Top-level triggers open on click only; submenu triggers open on hover after a delay."
         },
         {
           "scenario": "checkbox and radio items with indicators",
@@ -918,7 +894,7 @@
         },
         {
           "scenario": "RTL",
-          "reason": "Logical properties cover basic RTL; no menu-specific RTL audit yet."
+          "reason": "Submenu RTL is covered; top-level menus have no separate RTL audit yet."
         }
       ],
       "reason": "",
@@ -948,11 +924,7 @@
       "excludedScenarios": [
         {
           "scenario": "open menus with click, hover and arrow keys",
-          "reason": "Click and arrow roving are implemented; hover-open and ArrowDown-to-open are not."
-        },
-        {
-          "scenario": "submenu interaction",
-          "reason": "Submenus are out of scope for v0.1."
+          "reason": "Click, ArrowDown and arrow roving are implemented; top-level hover-open is not."
         },
         {
           "scenario": "disabled menus and triggers",
@@ -960,7 +932,7 @@
         },
         {
           "scenario": "RTL and forced-colors",
-          "reason": "Forced colors are covered; RTL roving is logical but not separately audited."
+          "reason": "Forced colors and submenu RTL are covered; top-level roving has no separate RTL audit."
         }
       ],
       "reason": "",

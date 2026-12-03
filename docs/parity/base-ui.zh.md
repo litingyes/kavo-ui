@@ -85,7 +85,7 @@ VoiceOver 证据，本计划不涉及。
 37 个组件全部 `covered`，但 `covered` 的准确含义是：**范围内** parts/scenarios 已覆盖。以下能力
 经评审后明确排除在 v0.1 范围之外，逐条记录在台账的 `excludedParts` / `excludedScenarios`：
 
-- Menu / ContextMenu：submenu、backdrop、arrow、viewport、typeahead、detached trigger。
+- Menu / ContextMenu：顶层 hover 打开、backdrop、arrow、viewport、detached trigger。
 - Select：多选/对象值、typeahead、modal scroll lock、scroll arrows、alignItemWithTrigger。
 - Combobox / Autocomplete：多选/chips、async、result limit、virtualized list、非 list 的
   `aria-autocomplete` 模式。
@@ -94,6 +94,13 @@ VoiceOver 证据，本计划不涉及。
 - Drawer：swipe、snap points、nested/indent、non-modal、virtual keyboard。
 
 这些排除项不是缺口遗留，而是 v0.1 的产品边界；需要时应先改台账与范围，再实现，不能静默绕过。
+
+### 2026-12-03 增量：Menu 子菜单
+
+`Menu`、`ContextMenu`、`Menubar` 已支持 `SubmenuRoot` / `SubmenuTrigger`：ARIA 关系、
+ArrowRight/ArrowLeft、Escape 单层关闭、`closeParentOnEsc`、hover 打开与关闭、兄弟子菜单互斥、
+外部点击关闭整树、焦点恢复、RTL 与三级嵌套均有 unit / browser / axe / ARIA 证据。台账中这三个
+条目的 submenu parts 与 scenarios 已从排除项移出；顶层 hover 打开仍不在 v0.1 范围内。
 
 ## 5. API 原则
 
@@ -117,7 +124,7 @@ VoiceOver 证据，本计划不涉及。
 | CSP Provider                            | 不注入 inline style/script    | 无                                                  |
 | `mergeProps` / `useRender`              | 内部事件组合 / 无 render prop | `composeEventHandlers`；显式 part                   |
 | Render-prop children                    | 无 render prop                | `format` / `getAriaValueText` / `match` / data 属性 |
-| Menu/Select/Navigation 子菜单           | v0.1 范围外                   | 台账 `excludedScenarios`；保持菜单扁平              |
+| Navigation 嵌套子菜单 / Menu 顶层 hover | v0.1 范围外                   | 台账 `excludedScenarios`；Menu 子菜单已覆盖         |
 | Combobox/Select 多选与 chips            | v0.1 范围外                   | CheckboxGroup + 自定义组合                          |
 | Toast 队列优先级/去重/更新              | v0.1 范围外                   | 当前 add/close + duration                           |
 | Drawer swipe/snap/indent/non-modal      | v0.1 范围外                   | Dialog 模态侧滑面板                                 |

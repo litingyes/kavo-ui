@@ -27,6 +27,12 @@ import {
   type ContextMenuTriggerProps as PrimitiveContextMenuTriggerProps,
 } from '../../unstyled';
 import * as React from 'react';
+import {
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
+  type MenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps,
+} from '../menu';
 import { cx } from '../../utils/cx';
 
 export type ContextMenuRootProps = PrimitiveContextMenuRootProps;
@@ -99,6 +105,10 @@ export type ContextMenuGroupLabelProps = PrimitiveContextMenuGroupLabelProps;
 export const ContextMenuGroupLabel = PrimitiveContextMenuGroupLabel;
 export type ContextMenuSeparatorProps = PrimitiveContextMenuSeparatorProps;
 export const ContextMenuSeparator = PrimitiveContextMenuSeparator;
+export type ContextMenuSubmenuRootProps = MenuSubmenuRootProps;
+export const ContextMenuSubmenuRoot = MenuSubmenuRoot;
+export type ContextMenuSubmenuTriggerProps = MenuSubmenuTriggerProps;
+export const ContextMenuSubmenuTrigger = MenuSubmenuTrigger;
 
 export const ContextMenu = {
   Root: ContextMenuRoot,
@@ -114,4 +124,6 @@ export const ContextMenu = {
   Group: ContextMenuGroup,
   GroupLabel: ContextMenuGroupLabel,
   Separator: ContextMenuSeparator,
+  SubmenuRoot: ContextMenuSubmenuRoot,
+  SubmenuTrigger: ContextMenuSubmenuTrigger,
 };

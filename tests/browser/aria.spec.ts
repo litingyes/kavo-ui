@@ -208,6 +208,23 @@ test('menu accessible tree', async ({ page }) => {
     `);
 });
 
+test('menu submenu accessible tree', async ({ page }) => {
+  await gotoStory(page, 'components-menu--submenu-open');
+  const menus = page.getByRole('menu');
+  await expect(menus).toHaveCount(2);
+  await expect(menus.first()).toMatchAriaSnapshot(`
+      - menu:
+        - menuitem "Rename"
+        - menuitem "Share" [expanded]
+        - menuitem "Archive"
+    `);
+  await expect(menus.nth(1)).toMatchAriaSnapshot(`
+      - menu:
+        - menuitem "Copy link"
+        - menuitem "Email"
+    `);
+});
+
 test('combobox accessible tree', async ({ page }) => {
   await gotoStory(page, 'components-combobox--open');
   await expect(page.getByRole('listbox')).toMatchAriaSnapshot(`

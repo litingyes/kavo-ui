@@ -49,21 +49,21 @@ pnpm kavo parity --missing
 
 ## 验证状态（Wave 0–6）
 
-| 项               | 结果                                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| TypeScript       | `tsc --noEmit` 通过                                                                                                                              |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                  |
-| Vitest           | 519 tests / 131 files                                                                                                                            |
-| Playwright       | 1156 tests：1126 passed / 30 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                 |
-| axe              | 141 个组件级扫描（light/dark）零 violation                                                                                                       |
-| ARIA snapshot    | 25 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu、Combobox、NavigationMenu、Toast、Drawer |
-| Knowledge trace  | 37 components + 1 pattern；242 个行为（183 个 must），0 missing                                                                                  |
-| Token            | 207 tokens，含 light/dark 对比度测试                                                                                                             |
-| Base UI parity   | 37 covered / 0 partial / 0 planned；`pnpm kavo parity --strict`                                                                                  |
+| 项               | 结果                                                                                                                                                           |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript       | `tsc --noEmit` 通过                                                                                                                                            |
+| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                                |
+| Vitest           | 537 tests / 132 files                                                                                                                                          |
+| Playwright       | 1196 tests：1165 passed / 31 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                               |
+| axe              | 144 个组件级扫描（light/dark）零 violation                                                                                                                     |
+| ARIA snapshot    | 26 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer |
+| Knowledge trace  | 37 components + 1 pattern；248 个行为（188 个 must），0 missing                                                                                                |
+| Token            | 207 tokens，含 light/dark 对比度测试                                                                                                                           |
+| Base UI parity   | 37 covered / 0 partial / 0 planned；`pnpm kavo parity --strict`                                                                                                |
 
 人工 VoiceOver/Safari 证据尚未记录，因此组件保持 **beta/experimental**，不标 stable。`covered` 表示
-台账范围内 parts/scenarios 已覆盖；子菜单、多选/chips、async、toast 优先级/去重、drawer swipe/snap
-等排除项逐条记录在台账，不静默略过。
+台账范围内 parts/scenarios 已覆盖；Menu 顶层 hover、多选/chips、async、toast 优先级/去重、
+drawer swipe/snap 等排除项逐条记录在台账，不静默略过。
 
 ## 设计原则
 

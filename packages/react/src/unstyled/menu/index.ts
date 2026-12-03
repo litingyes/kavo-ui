@@ -28,9 +28,20 @@ export {
   type MenuTriggerProps,
 } from './menu';
 export {
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
+  type MenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps,
+} from './submenu';
+export {
   MenuContext,
   MenuRadioGroupContext,
+  MenuSubmenuGroupContext,
+  MenuSubmenuInteractionContext,
   useMenuContext,
   type MenuContextValue,
   type MenuRadioGroupContextValue,
+  type MenuRootHandle,
+  type MenuSubmenuGroupValue,
+  type MenuSubmenuInteractionValue,
 } from './context';

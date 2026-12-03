@@ -63,6 +63,29 @@
     opacity: 0.5;
   }
 
+  .kavo-menu-submenu-trigger {
+    justify-content: space-between;
+  }
+
+  .kavo-menu-submenu-trigger::after {
+    content: '';
+    flex: 0 0 auto;
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    margin-inline-start: var(--kavo-space-4);
+    border-block-start: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  :dir(rtl) .kavo-menu-submenu-trigger::after {
+    transform: rotate(-45deg);
+  }
+
+  .kavo-menu-submenu-trigger[data-state='open'] {
+    background: var(--kavo-color-surface-sunken);
+  }
+
   .kavo-menu-checkbox-item[aria-checked='true']::before,
   .kavo-menu-radio-item[aria-checked='true']::before {
     content: '';

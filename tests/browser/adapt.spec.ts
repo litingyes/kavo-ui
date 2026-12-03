@@ -59,6 +59,9 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-menu--open');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-menu--submenu-open');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-combobox--open');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 

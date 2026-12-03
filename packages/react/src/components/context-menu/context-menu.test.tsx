@@ -21,4 +21,26 @@ describe('UI ContextMenu', () => {
     expect(screen.getByTestId('positioner')).toHaveClass('kavo-context-menu-positioner');
     expect(screen.getByRole('button', { name: 'Area' })).toHaveClass('kavo-context-menu-trigger');
   });
+
+  it('context-menu.styles: styles submenu triggers with the menu item class', () => {
+    render(
+      <ContextMenu.Root>
+        <ContextMenu.Trigger>Area</ContextMenu.Trigger>
+        <ContextMenu.Portal>
+          <ContextMenu.Positioner>
+            <ContextMenu.Popup>
+              <ContextMenu.SubmenuRoot>
+                <ContextMenu.SubmenuTrigger>Share</ContextMenu.SubmenuTrigger>
+              </ContextMenu.SubmenuRoot>
+            </ContextMenu.Popup>
+          </ContextMenu.Positioner>
+        </ContextMenu.Portal>
+      </ContextMenu.Root>,
+    );
+    fireEvent.contextMenu(screen.getByText('Area'), { clientX: 10, clientY: 10 });
+    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveClass(
+      'kavo-menu-item',
+      'kavo-menu-submenu-trigger',
+    );
+  });
 });

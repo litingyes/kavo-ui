@@ -12,6 +12,8 @@ export {
   MenuRadioItem,
   MenuRoot,
   MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
   MenuTrigger,
   type MenuCheckboxItemProps,
   type MenuGroupLabelProps,
@@ -25,5 +27,7 @@ export {
   type MenuRadioItemProps,
   type MenuRootProps,
   type MenuSeparatorProps,
+  type MenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps,
   type MenuTriggerProps,
 } from './menu';

@@ -16,6 +16,8 @@ import {
   MenuRadioItem,
   MenuRoot,
   MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
 } from '../menu';
 import * as React from 'react';
 import { cx } from '../../utils/cx';
@@ -46,4 +48,6 @@ export const Menubar = {
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
   Separator: MenuSeparator,
+  SubmenuRoot: MenuSubmenuRoot,
+  SubmenuTrigger: MenuSubmenuTrigger,
 };

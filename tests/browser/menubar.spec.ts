@@ -2,6 +2,24 @@ import { expect, test } from '@playwright/test';
 import { gotoStory } from './utils';
 
 test.describe('Menubar', () => {
+  test('submenu opens from a menubar menu and closes the tree', async ({ page }) => {
+    await gotoStory(page, 'components-menubar--submenu');
+    await page.getByRole('menuitem', { name: 'File' }).click();
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await share.click();
+    const copyLink = page.getByRole('menuitem', { name: 'Copy link' });
+    await expect(copyLink).toBeVisible();
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(copyLink).toBeHidden();
+    await expect(share).toBeFocused();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(copyLink).toBeVisible();
+    await copyLink.click();
+    await expect(page.getByRole('menu')).toBeHidden();
+  });
+
   test('roves between top-level menus and opens one', async ({ page }) => {
     await gotoStory(page, 'components-menubar--default');
     const menubar = page.getByRole('menubar');

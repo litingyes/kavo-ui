@@ -11,6 +11,8 @@ import {
   MenuRadioItem as PrimitiveMenuRadioItem,
   MenuRoot as PrimitiveMenuRoot,
   MenuSeparator as PrimitiveMenuSeparator,
+  MenuSubmenuRoot as PrimitiveMenuSubmenuRoot,
+  MenuSubmenuTrigger as PrimitiveMenuSubmenuTrigger,
   MenuTrigger as PrimitiveMenuTrigger,
   type MenuCheckboxItemProps as PrimitiveMenuCheckboxItemProps,
   type MenuGroupLabelProps as PrimitiveMenuGroupLabelProps,
@@ -24,6 +26,8 @@ import {
   type MenuRadioItemProps as PrimitiveMenuRadioItemProps,
   type MenuRootProps as PrimitiveMenuRootProps,
   type MenuSeparatorProps as PrimitiveMenuSeparatorProps,
+  type MenuSubmenuRootProps as PrimitiveMenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps as PrimitiveMenuSubmenuTriggerProps,
   type MenuTriggerProps as PrimitiveMenuTriggerProps,
 } from '../../unstyled';
 import * as React from 'react';
@@ -188,6 +192,25 @@ export const MenuSeparator = React.forwardRef<HTMLDivElement, MenuSeparatorProps
 
 MenuSeparator.displayName = 'Menu.Separator';
 
+export type MenuSubmenuRootProps = PrimitiveMenuSubmenuRootProps;
+export const MenuSubmenuRoot = PrimitiveMenuSubmenuRoot;
+
+export type MenuSubmenuTriggerProps = PrimitiveMenuSubmenuTriggerProps;
+
+export const MenuSubmenuTrigger = React.forwardRef<HTMLDivElement, MenuSubmenuTriggerProps>(
+  function MenuSubmenuTrigger({ className, ...props }, ref) {
+    return (
+      <PrimitiveMenuSubmenuTrigger
+        ref={ref}
+        className={cx('kavo-menu-item', 'kavo-menu-submenu-trigger', className)}
+        {...props}
+      />
+    );
+  },
+);
+
+MenuSubmenuTrigger.displayName = 'Menu.SubmenuTrigger';
+
 export const Menu = {
   Root: MenuRoot,
   Trigger: MenuTrigger,
@@ -202,4 +225,6 @@ export const Menu = {
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
   Separator: MenuSeparator,
+  SubmenuRoot: MenuSubmenuRoot,
+  SubmenuTrigger: MenuSubmenuTrigger,
 };

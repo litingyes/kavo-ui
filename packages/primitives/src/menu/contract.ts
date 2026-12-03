@@ -48,6 +48,41 @@ export function getMenuTriggerProps(
   };
 }
 
+export interface MenuSubmenuTriggerPartProps {
+  role: 'menuitem';
+  tabIndex: number;
+  'aria-haspopup': 'menu';
+  'aria-expanded': 'true' | 'false';
+  'aria-controls'?: string;
+  'aria-disabled'?: 'true';
+  'data-kavo-menu-submenu-trigger': '';
+  'data-state': 'open' | 'closed';
+  'data-disabled'?: '';
+}
+
+/**
+ * A menuitem that owns a nested menu. It keeps the parent menu open, exposes
+ * the submenu relationship through aria-controls, and mirrors the submenu
+ * state with data-state for styling.
+ */
+export function getMenuSubmenuTriggerProps(
+  state: MenuState,
+  submenuIds: MenuIds,
+  submenuOpen: boolean,
+): MenuSubmenuTriggerPartProps {
+  return {
+    role: 'menuitem',
+    tabIndex: -1,
+    'aria-haspopup': 'menu',
+    'aria-expanded': submenuOpen ? 'true' : 'false',
+    'aria-controls': submenuOpen ? submenuIds.popupId : undefined,
+    'aria-disabled': state.disabled ? 'true' : undefined,
+    'data-kavo-menu-submenu-trigger': '',
+    'data-state': submenuOpen ? 'open' : 'closed',
+    'data-disabled': state.disabled ? '' : undefined,
+  };
+}
+
 export interface MenuPositionerOptions {
   side?: FloatingSide;
   align?: FloatingAlign;
@@ -174,35 +209,67 @@ export function getMenuSeparatorProps(): {
   };
 }
 
+export interface MenuKeyDownOptions {
+  /** Open the submenu owned by an item. The trigger element is the event target's menuitem. */
+  onOpenSubmenu?: (trigger: HTMLElement) => void;
+  /** Close the current submenu and return focus to its trigger. */
+  onCloseSubmenu?: () => void;
+}
+
+/**
+ * Roving focus for one menu level. Escape dismissal is owned by the layer
+ * manager so nested menus close one level at a time. Items are scoped to the
+ * nearest `role=menu` so inline nested popups never leak into the parent list.
+ */
 export function getMenuKeyDownHandler({
-  onClose,
-}: {
-  onClose: () => void;
-}): (event: { key: string; preventDefault: () => void; target: EventTarget | null }) => void {
+  onOpenSubmenu,
+  onCloseSubmenu,
+}: MenuKeyDownOptions = {}): (event: {
+  key: string;
+  preventDefault: () => void;
+  target: EventTarget | null;
+}) => void {
   return (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      onClose();
-      return;
-    }
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
-    const popup = target.closest('[role="menu"]');
+    const popup = target.closest<HTMLElement>('[role="menu"]');
     if (!popup) return;
+
+    if (event.key === 'ArrowRight') {
+      const trigger = target.closest<HTMLElement>('[role="menuitem"][aria-haspopup="menu"]');
+      if (!trigger || trigger.getAttribute('aria-disabled') === 'true' || !onOpenSubmenu) return;
+      event.preventDefault();
+      onOpenSubmenu(trigger);
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      if (!onCloseSubmenu) return;
+      event.preventDefault();
+      onCloseSubmenu();
+      return;
+    }
+
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
     const items = Array.from(
       popup.querySelectorAll<HTMLElement>(
         '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]',
       ),
-    ).filter((item) => item.getAttribute('aria-disabled') !== 'true');
+    ).filter(
+      (item) =>
+        item.closest('[role="menu"]') === popup && item.getAttribute('aria-disabled') !== 'true',
+    );
     if (items.length === 0) return;
     event.preventDefault();
-    const current = items.indexOf(target.closest<HTMLElement>('[role^="menuitem"]') ?? target);
+    const focusedItem = target.closest<HTMLElement>('[role^="menuitem"]');
+    const current = focusedItem ? items.indexOf(focusedItem) : -1;
     let next = 0;
     if (event.key === 'End') next = items.length - 1;
-    else if (event.key === 'ArrowDown') next = Math.min(items.length - 1, current + 1);
-    else if (event.key === 'ArrowUp') next = Math.max(0, current - 1);
-    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'ArrowDown') {
+      next = current < 0 ? 0 : Math.min(items.length - 1, current + 1);
+    } else if (event.key === 'ArrowUp') {
+      next = current < 0 ? items.length - 1 : Math.max(0, current - 1);
+    } else if (event.key === 'Home') next = 0;
     items[next]?.focus();
   };
 }

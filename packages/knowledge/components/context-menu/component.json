@@ -15,7 +15,10 @@
       "Right-click actions on a canvas or list",
       "Contextual commands for a focused region"
     ],
-    "avoidWhen": ["A menu from a visible button — use Menu", "Global commands — use Menubar"],
+    "avoidWhen": [
+      "A menu from a visible button \u2014 use Menu",
+      "Global commands \u2014 use Menubar"
+    ],
     "alternatives": []
   },
   "implementation": {
@@ -54,6 +57,16 @@
       "name": "Item",
       "required": true,
       "description": "Role=menuitem."
+    },
+    {
+      "name": "SubmenuRoot",
+      "required": false,
+      "description": "Nested menu root; keeps the parent menu open."
+    },
+    {
+      "name": "SubmenuTrigger",
+      "required": false,
+      "description": "Role=menuitem that opens a nested menu."
     }
   ],
   "behavior": [
@@ -77,6 +90,13 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["context-menu.styles"]
+    },
+    {
+      "id": "context-menu.submenu",
+      "description": "A nested menu opens from its trigger and selecting an item closes the whole tree.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["context-menu.submenu"]
     }
   ],
   "states": {
@@ -120,12 +140,20 @@
       {
         "key": "Escape",
         "action": "Close the menu."
+      },
+      {
+        "key": "ArrowRight",
+        "action": "Open the focused submenu."
+      },
+      {
+        "key": "ArrowLeft",
+        "action": "Close the current submenu."
       }
     ],
     "notes": [
       "The trigger is a focusable region; keyboard users need Shift+F10.",
-      "Position the menu at the pointer.",
-      "Submenu and backdrop parts are not implemented."
+      "Position the root menu at the pointer; submenus anchor to their trigger.",
+      "Backdrop is not implemented."
     ]
   },
   "design": {
@@ -138,17 +166,22 @@
   },
   "documentation": {
     "guide": "./guide.mdx",
-    "examples": ["./examples/basic.tsx"]
+    "examples": ["./examples/basic.tsx", "./examples/submenu.tsx"]
   },
   "verification": {
     "storyFile": "packages/react/src/components/context-menu/context-menu.stories.tsx",
-    "stories": ["Default"],
+    "stories": ["Default", "Submenu"],
     "testFiles": [
       "packages/primitives/src/context-menu/contract.test.ts",
       "packages/react/src/unstyled/context-menu/context-menu.test.tsx",
       "packages/react/src/components/context-menu/context-menu.test.tsx"
     ],
-    "tests": ["context-menu.trigger", "context-menu.keyboard", "context-menu.styles"],
+    "tests": [
+      "context-menu.trigger",
+      "context-menu.keyboard",
+      "context-menu.styles",
+      "context-menu.submenu"
+    ],
     "a11y": {
       "axe": false,
       "manual": []

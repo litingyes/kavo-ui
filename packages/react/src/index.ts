@@ -317,6 +317,8 @@ export {
   MenuRadioItem,
   MenuRoot,
   MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
   MenuTrigger,
   type MenuCheckboxItemProps,
   type MenuGroupLabelProps,
@@ -330,6 +332,8 @@ export {
   type MenuRadioItemProps,
   type MenuRootProps,
   type MenuSeparatorProps,
+  type MenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps,
   type MenuTriggerProps,
 } from './components/menu';
 export {
@@ -346,6 +350,8 @@ export {
   ContextMenuRadioItem,
   ContextMenuRoot,
   ContextMenuSeparator,
+  ContextMenuSubmenuRoot,
+  ContextMenuSubmenuTrigger,
   ContextMenuTrigger,
   type ContextMenuCheckboxItemProps,
   type ContextMenuGroupLabelProps,
@@ -359,6 +365,8 @@ export {
   type ContextMenuRadioItemProps,
   type ContextMenuRootProps,
   type ContextMenuSeparatorProps,
+  type ContextMenuSubmenuRootProps,
+  type ContextMenuSubmenuTriggerProps,
   type ContextMenuTriggerProps,
 } from './components/context-menu';
 export { Menubar, MenubarRoot, type MenubarRootProps } from './components/menubar';

@@ -3,5 +3,27 @@
 A menu opened at the pointer by right-click or Shift+F10.
 
 - The trigger is a native button region.
-- Position is driven by the pointer.
+- The root menu is positioned at the pointer.
 - Use Menu when a visible trigger should open the menu.
+
+## Submenus
+
+`ContextMenu.SubmenuRoot` and `ContextMenu.SubmenuTrigger` mirror the Menu parts.
+A submenu anchors to its trigger (inline-end by default) instead of the pointer.
+
+```tsx
+<ContextMenu.SubmenuRoot>
+  <ContextMenu.SubmenuTrigger>Share</ContextMenu.SubmenuTrigger>
+  <ContextMenu.Portal>
+    <ContextMenu.Positioner>
+      <ContextMenu.Popup>
+        <ContextMenu.Item>Copy link</ContextMenu.Item>
+        <ContextMenu.Item>Email</ContextMenu.Item>
+      </ContextMenu.Popup>
+    </ContextMenu.Positioner>
+  </ContextMenu.Portal>
+</ContextMenu.SubmenuRoot>
+```
+
+Keyboard and dismiss behavior matches Menu: ArrowRight/ArrowLeft move between
+levels, Escape closes one level, and selecting an item closes the tree.

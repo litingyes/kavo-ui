@@ -23,4 +23,32 @@ describe('UI Menu', () => {
     expect(screen.getByTestId('positioner')).toHaveClass('kavo-menu-positioner');
     expect(screen.getByRole('button', { name: 'Actions' })).toHaveClass('kavo-menu-trigger');
   });
+
+  it('menu.styles: applies submenu trigger classes', () => {
+    render(
+      <Menu.Root defaultOpen>
+        <Menu.Trigger>Actions</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.SubmenuRoot>
+                <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+                <Menu.Portal>
+                  <Menu.Positioner>
+                    <Menu.Popup>
+                      <Menu.Item>Copy link</Menu.Item>
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.SubmenuRoot>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>,
+    );
+    expect(screen.getByRole('menuitem', { name: 'Share' })).toHaveClass(
+      'kavo-menu-item',
+      'kavo-menu-submenu-trigger',
+    );
+  });
 });

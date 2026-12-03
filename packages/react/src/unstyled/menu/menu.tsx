@@ -22,17 +22,33 @@ import {
   useControllableState,
   useFocusScope,
   useIsomorphicLayoutEffect,
-  usePopup,
+  useLayer,
   usePosition,
   useStableId,
 } from '../../runtime';
+import { useDirection } from '../direction-provider';
 import {
   MenuContext,
   MenuRadioGroupContext,
+  MenuSubmenuGroupContext,
+  MenuSubmenuInteractionContext,
   useMenuContext,
   type MenuContextValue,
   type MenuRadioGroupContextValue,
+  type MenuRootHandle,
+  type MenuSubmenuGroupValue,
 } from './context';
+import { MenuSubmenuRoot, MenuSubmenuTrigger } from './submenu';
+
+function focusAfterClose(
+  target: React.RefObject<HTMLElement | null>,
+  container: React.RefObject<HTMLElement | null>,
+): void {
+  queueMicrotask(() => {
+    if (container.current?.isConnected) return;
+    target.current?.focus({ preventScroll: true });
+  });
+}
 
 export interface MenuRootProps {
   open?: boolean;
@@ -59,12 +75,35 @@ export function MenuRoot({
   });
   const triggerRef = React.useRef<HTMLElement>(null);
   const popupRef = React.useRef<HTMLDivElement>(null);
+  const suppressFocusRestoreRef = React.useRef(false);
   const baseId = useStableId();
   const ids = React.useMemo(() => getMenuIds(baseId), [baseId]);
   const state = React.useMemo<MenuState>(() => ({ open, disabled }), [open, disabled]);
+  const closeMenu = React.useCallback(() => {
+    setOpen(false);
+    focusAfterClose(triggerRef, popupRef);
+  }, [setOpen]);
+  const closeRoot = React.useCallback(() => setOpen(false), [setOpen]);
+  const root = React.useMemo<MenuRootHandle>(
+    () => ({ popupRef, triggerRef, close: closeRoot }),
+    [closeRoot],
+  );
   const context = React.useMemo<MenuContextValue>(
-    () => ({ state, ids, setOpen, triggerRef, popupRef, closeOnSelect }),
-    [state, ids, setOpen, closeOnSelect],
+    () => ({
+      state,
+      ids,
+      setOpen,
+      closeMenu,
+      triggerRef,
+      popupRef,
+      closeOnSelect,
+      closeParentOnEsc: false,
+      isSubmenu: false,
+      parent: null,
+      root,
+      suppressFocusRestoreRef,
+    }),
+    [state, ids, setOpen, closeMenu, closeOnSelect, root],
   );
   return <MenuContext.Provider value={context}>{children}</MenuContext.Provider>;
 }
@@ -121,25 +160,23 @@ export interface MenuPositionerProps extends React.HTMLAttributes<HTMLDivElement
 
 export const MenuPositioner = React.forwardRef<HTMLDivElement, MenuPositionerProps>(
   function MenuPositioner(
-    {
-      placement = 'bottom-start',
-      sideOffset = 6,
-      alignOffset = 0,
-      collisionPadding = 8,
-      style,
-      ...props
-    },
+    { placement, sideOffset, alignOffset = 0, collisionPadding = 8, style, ...props },
     ref,
   ) {
-    const { state, triggerRef } = useMenuContext('Menu.Positioner');
+    const { state, triggerRef, isSubmenu } = useMenuContext('Menu.Positioner');
+    const direction = useDirection();
+    const resolvedPlacement =
+      placement ??
+      (isSubmenu ? (direction === 'rtl' ? 'left-start' : 'right-start') : 'bottom-start');
+    const resolvedSideOffset = sideOffset ?? (isSubmenu ? 0 : 6);
     const positionerRef = React.useRef<HTMLDivElement>(null);
     const mergedRef = useComposedRefs(ref, positionerRef);
     const position = usePosition({
       open: state.open,
       anchorRef: triggerRef,
       positionerRef,
-      placement,
-      sideOffset,
+      placement: resolvedPlacement,
+      sideOffset: resolvedSideOffset,
       alignOffset,
       collisionPadding,
     });
@@ -154,8 +191,9 @@ export const MenuPositioner = React.forwardRef<HTMLDivElement, MenuPositionerPro
         style={{
           ...style,
           position: 'fixed',
-          insetInlineStart: 0,
-          insetBlockStart: 0,
+          // Transform coordinates are viewport-physical; logical offsets flip in RTL.
+          left: 0,
+          top: 0,
           transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
           opacity: position.positioned ? 1 : 0,
         }}
@@ -177,30 +215,94 @@ function getMenuTypeaheadItems(container: HTMLElement | null): {
     container.querySelectorAll<HTMLElement>(
       '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]',
     ),
-  ).map((element) => ({
-    element,
-    text: element.textContent?.trim() ?? '',
-    disabled: element.getAttribute('aria-disabled') === 'true',
-  }));
+  )
+    .filter((element) => element.closest('[role="menu"]') === container)
+    .map((element) => ({
+      element,
+      text: element.textContent?.trim() ?? '',
+      disabled: element.getAttribute('aria-disabled') === 'true',
+    }));
+}
+
+function useMenuSubmenuGroup(): MenuSubmenuGroupValue {
+  return React.useMemo<MenuSubmenuGroupValue>(() => {
+    const entries = new Map<string, () => void>();
+    return {
+      register(id, close) {
+        entries.set(id, close);
+        return () => {
+          entries.delete(id);
+        };
+      },
+      notifyOpen(id) {
+        for (const [key, close] of entries) {
+          if (key !== id) close();
+        }
+      },
+    };
+  }, []);
 }
 
 export interface MenuPopupProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
 
 export const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(function MenuPopup(
-  { onKeyDown, ...props },
+  { onKeyDown, onPointerEnter, onPointerLeave, ...props },
   ref,
 ) {
-  const { state, ids, setOpen, triggerRef, popupRef } = useMenuContext('Menu.Popup');
+  const {
+    state,
+    ids,
+    setOpen,
+    triggerRef,
+    popupRef,
+    closeParentOnEsc,
+    isSubmenu,
+    root,
+    suppressFocusRestoreRef,
+  } = useMenuContext('Menu.Popup');
   const mergedRef = useComposedRefs(ref, popupRef);
-  usePopup({
-    open: state.open,
-    onOpenChange: setOpen,
-    anchorRef: triggerRef,
-    contentRef: popupRef,
+  const hover = React.useContext(MenuSubmenuInteractionContext);
+  const group = useMenuSubmenuGroup();
+
+  useLayer({
+    active: state.open,
+    nodeRef: popupRef,
+    triggerRef,
+    closeOnEscape: true,
+    closeOnOutsidePress: true,
+    onDismiss: (reason) => {
+      if (reason === 'escape') {
+        if (isSubmenu && closeParentOnEsc) {
+          root.close();
+          focusAfterClose(root.triggerRef, root.popupRef);
+          return;
+        }
+        setOpen(false);
+        focusAfterClose(triggerRef, popupRef);
+        return;
+      }
+      setOpen(false);
+    },
+    onPointerDownOutside: (event) => {
+      if (!isSubmenu) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (root.popupRef.current?.contains(target)) return;
+      if (root.triggerRef.current?.contains(target)) return;
+      root.close();
+    },
   });
-  useFocusScope({ active: state.open, nodeRef: popupRef, restoreFocusRef: triggerRef });
+  useFocusScope({
+    active: state.open,
+    nodeRef: popupRef,
+    restoreFocusRef: triggerRef,
+    restoreFocus: !suppressFocusRestoreRef.current,
+  });
   const typeahead = React.useMemo(() => createTypeahead(), []);
   React.useEffect(() => () => typeahead.clear(), [typeahead]);
+  React.useEffect(() => {
+    if (state.open) suppressFocusRestoreRef.current = false;
+  }, [state.open, suppressFocusRestoreRef]);
   useIsomorphicLayoutEffect(() => {
     if (!state.open) return;
     popupRef.current
@@ -209,27 +311,45 @@ export const MenuPopup = React.forwardRef<HTMLDivElement, MenuPopupProps>(functi
       )
       ?.focus();
   }, [state.open]);
-  const keyDown = getMenuKeyDownHandler({ onClose: () => setOpen(false) });
+  const keyDown = getMenuKeyDownHandler({
+    onOpenSubmenu: (trigger) => trigger.click(),
+    onCloseSubmenu: isSubmenu
+      ? () => {
+          setOpen(false);
+          focusAfterClose(triggerRef, popupRef);
+        }
+      : undefined,
+  });
   if (!state.open) return null;
   return (
-    <div
-      ref={mergedRef}
-      {...getMenuPopupProps(state, ids)}
-      onKeyDown={composeEventHandlers(onKeyDown, (event) => {
-        const match = typeahead.handleKey(event, getMenuTypeaheadItems(popupRef.current));
-        if (match) {
-          event.preventDefault();
-          match.focus();
-          return;
-        }
-        keyDown({
-          key: event.key,
-          preventDefault: () => event.preventDefault(),
-          target: event.target,
-        });
-      })}
-      {...props}
-    />
+    <MenuSubmenuGroupContext.Provider value={group}>
+      <div
+        ref={mergedRef}
+        {...getMenuPopupProps(state, ids)}
+        onKeyDown={composeEventHandlers(onKeyDown, (event) => {
+          if (!(event.target instanceof HTMLElement)) return;
+          if (event.target.closest('[role="menu"]') !== popupRef.current) return;
+          const match = typeahead.handleKey(event, getMenuTypeaheadItems(popupRef.current));
+          if (match) {
+            event.preventDefault();
+            match.focus();
+            return;
+          }
+          keyDown({
+            key: event.key,
+            preventDefault: () => event.preventDefault(),
+            target: event.target,
+          });
+        })}
+        onPointerEnter={composeEventHandlers(onPointerEnter, () => {
+          hover?.cancelHoverClose();
+        })}
+        onPointerLeave={composeEventHandlers(onPointerLeave, () => {
+          hover?.scheduleHoverClose();
+        })}
+        {...props}
+      />
+    </MenuSubmenuGroupContext.Provider>
   );
 });
 
@@ -244,7 +364,7 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function
   { disabled = false, onSelect, onClick, ...props },
   ref,
 ) {
-  const { state, setOpen, closeOnSelect } = useMenuContext('Menu.Item');
+  const { state, closeOnSelect, closeMenu } = useMenuContext('Menu.Item');
   const resolvedDisabled = someTrue(state.disabled, disabled);
   return (
     <div
@@ -254,7 +374,7 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function
         onClick?.(event);
         if (event.defaultPrevented || resolvedDisabled) return;
         onSelect?.(event);
-        if (closeOnSelect) setOpen(false);
+        if (closeOnSelect) closeMenu();
       }}
       {...props}
     />
@@ -270,7 +390,7 @@ export interface MenuLinkItemProps
 
 export const MenuLinkItem = React.forwardRef<HTMLAnchorElement, MenuLinkItemProps>(
   function MenuLinkItem({ disabled = false, onClick, ...props }, ref) {
-    const { state, setOpen, closeOnSelect } = useMenuContext('Menu.LinkItem');
+    const { state, closeOnSelect, closeMenu } = useMenuContext('Menu.LinkItem');
     const resolvedDisabled = someTrue(state.disabled, disabled);
     return (
       <a
@@ -286,7 +406,7 @@ export const MenuLinkItem = React.forwardRef<HTMLAnchorElement, MenuLinkItemProp
             event.preventDefault();
             return;
           }
-          if (closeOnSelect) setOpen(false);
+          if (closeOnSelect) closeMenu();
         }}
         {...props}
       />
@@ -379,7 +499,7 @@ export interface MenuRadioItemProps extends React.HTMLAttributes<HTMLDivElement>
 
 export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(
   function MenuRadioItem({ value, disabled = false, onClick, ...props }, ref) {
-    const { state, setOpen } = useMenuContext('Menu.RadioItem');
+    const { state, closeOnSelect, closeMenu } = useMenuContext('Menu.RadioItem');
     const group = React.useContext(MenuRadioGroupContext);
     const resolvedDisabled = someTrue(state.disabled, disabled);
     const checked = group?.value === value;
@@ -391,7 +511,7 @@ export const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps
           onClick?.(event);
           if (event.defaultPrevented || resolvedDisabled) return;
           group?.setValue(value);
-          setOpen(false);
+          if (closeOnSelect) closeMenu();
         }}
         {...props}
       />
@@ -446,4 +566,6 @@ export const Menu = {
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
   Separator: MenuSeparator,
+  SubmenuRoot: MenuSubmenuRoot,
+  SubmenuTrigger: MenuSubmenuTrigger,
 };

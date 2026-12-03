@@ -17,6 +17,8 @@ import {
   MenuRadioItem,
   MenuRoot,
   MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
   MenuTrigger,
   type MenuTriggerProps,
 } from '../menu';
@@ -80,4 +82,6 @@ export const Menubar = {
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
   Separator: MenuSeparator,
+  SubmenuRoot: MenuSubmenuRoot,
+  SubmenuTrigger: MenuSubmenuTrigger,
 };

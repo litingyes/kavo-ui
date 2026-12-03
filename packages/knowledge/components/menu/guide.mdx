@@ -1,7 +1,35 @@
 # Menu
 
-A dropdown command menu with checkbox and radio items.
+A dropdown command menu with roving focus, checkbox/radio items and nested submenus.
 
 - Menu items activate and close; checkbox items toggle in place.
-- Submenus are not implemented yet; keep menus flat.
 - Use NavigationMenu for site navigation.
+
+## Submenus
+
+Wrap nested content in `Menu.SubmenuRoot` and put a `Menu.SubmenuTrigger` in the
+parent popup. Each submenu renders its own `Menu.Portal`, `Menu.Positioner` and
+`Menu.Popup`.
+
+```tsx
+<Menu.SubmenuRoot>
+  <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item>Copy link</Menu.Item>
+        <Menu.Item>Email</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.SubmenuRoot>
+```
+
+- ArrowRight opens the focused submenu; ArrowLeft closes it and returns focus to
+  the trigger.
+- Escape closes one level. Set `closeParentOnEsc` on the submenu root to close the
+  whole tree.
+- Selecting an item closes the whole tree; checkbox items keep it open.
+- `openOnHover` is on by default. Tune `delay` and `closeDelay` on the trigger.
+- Each menu popup uses the shared layer stack, so outside press closes the
+  deepest menu first and a click outside the tree closes the root.

@@ -10,10 +10,13 @@ import {
   MenuLinkItem,
   MenuPopup,
   MenuPortal,
+  MenuPositioner,
   MenuRadioGroup,
   MenuRadioItem,
   MenuRoot,
   MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
   useMenuContext,
   type MenuCheckboxItemProps,
   type MenuGroupLabelProps,
@@ -22,10 +25,13 @@ import {
   type MenuLinkItemProps,
   type MenuPopupProps,
   type MenuPortalProps,
+  type MenuPositionerProps,
   type MenuRadioGroupProps,
   type MenuRadioItemProps,
   type MenuRootProps,
   type MenuSeparatorProps,
+  type MenuSubmenuRootProps,
+  type MenuSubmenuTriggerProps,
 } from '../menu';
 import { ContextMenuPointContext, useContextMenuPoint } from './context';
 
@@ -86,12 +92,28 @@ ContextMenuTrigger.displayName = 'ContextMenu.Trigger';
 export type ContextMenuPortalProps = MenuPortalProps;
 export const ContextMenuPortal = MenuPortal;
 
-export interface ContextMenuPositionerProps
-  extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
+export type ContextMenuPositionerProps = MenuPositionerProps;
 
 export const ContextMenuPositioner = React.forwardRef<HTMLDivElement, ContextMenuPositionerProps>(
-  function ContextMenuPositioner({ style, ...props }, ref) {
+  function ContextMenuPositioner(
+    { style, placement, sideOffset, alignOffset, collisionPadding, ...props },
+    ref,
+  ) {
+    const { isSubmenu } = useMenuContext('ContextMenu.Positioner');
     const { point } = useContextMenuPoint('ContextMenu.Positioner');
+    if (isSubmenu) {
+      return (
+        <MenuPositioner
+          ref={ref}
+          style={style}
+          placement={placement}
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+          collisionPadding={collisionPadding}
+          {...props}
+        />
+      );
+    }
     if (!point) return null;
     return (
       <div
@@ -100,8 +122,9 @@ export const ContextMenuPositioner = React.forwardRef<HTMLDivElement, ContextMen
         style={{
           ...style,
           position: 'fixed',
-          insetInlineStart: 0,
-          insetBlockStart: 0,
+          // Transform coordinates are viewport-physical; logical offsets flip in RTL.
+          left: 0,
+          top: 0,
           transform: `translate3d(${point.x}px, ${point.y}px, 0)`,
         }}
         {...props}
@@ -130,6 +153,10 @@ export type ContextMenuGroupLabelProps = MenuGroupLabelProps;
 export const ContextMenuGroupLabel = MenuGroupLabel;
 export type ContextMenuSeparatorProps = MenuSeparatorProps;
 export const ContextMenuSeparator = MenuSeparator;
+export type ContextMenuSubmenuRootProps = MenuSubmenuRootProps;
+export const ContextMenuSubmenuRoot = MenuSubmenuRoot;
+export type ContextMenuSubmenuTriggerProps = MenuSubmenuTriggerProps;
+export const ContextMenuSubmenuTrigger = MenuSubmenuTrigger;
 
 export const ContextMenu = {
   Root: ContextMenuRoot,
@@ -145,4 +172,6 @@ export const ContextMenu = {
   Group: ContextMenuGroup,
   GroupLabel: ContextMenuGroupLabel,
   Separator: ContextMenuSeparator,
+  SubmenuRoot: ContextMenuSubmenuRoot,
+  SubmenuTrigger: ContextMenuSubmenuTrigger,
 };

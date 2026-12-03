@@ -12,6 +12,8 @@ export {
   ContextMenuRadioItem,
   ContextMenuRoot,
   ContextMenuSeparator,
+  ContextMenuSubmenuRoot,
+  ContextMenuSubmenuTrigger,
   ContextMenuTrigger,
   type ContextMenuCheckboxItemProps,
   type ContextMenuGroupLabelProps,
@@ -25,5 +27,7 @@ export {
   type ContextMenuRadioItemProps,
   type ContextMenuRootProps,
   type ContextMenuSeparatorProps,
+  type ContextMenuSubmenuRootProps,
+  type ContextMenuSubmenuTriggerProps,
   type ContextMenuTriggerProps,
 } from './context-menu';

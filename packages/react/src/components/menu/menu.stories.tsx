@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
+import { DirectionProvider } from '../../unstyled';
 import { Menu } from './menu';
 
 const meta = {
@@ -61,6 +62,120 @@ export const Radio: Story = {
         </Menu.Positioner>
       </Menu.Portal>
     </Menu.Root>
+  ),
+};
+
+function SubmenuContent(): React.ReactElement {
+  return (
+    <>
+      <Menu.SubmenuRoot>
+        <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>Copy link</Menu.Item>
+              <Menu.Item>Email</Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.SubmenuRoot>
+      <Menu.SubmenuRoot>
+        <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>Inbox</Menu.Item>
+              <Menu.Item>Archive</Menu.Item>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.SubmenuRoot>
+    </>
+  );
+}
+
+export const Submenu: Story = {
+  render: () => (
+    <Menu.Root>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.Item>Rename</Menu.Item>
+            <Menu.Item>Duplicate</Menu.Item>
+            <SubmenuContent />
+            <Menu.Separator />
+            <Menu.Item>Archive</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  ),
+};
+
+export const SubmenuOpen: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.Item>Rename</Menu.Item>
+            <Menu.SubmenuRoot defaultOpen>
+              <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+              <Menu.Portal>
+                <Menu.Positioner>
+                  <Menu.Popup>
+                    <Menu.Item>Copy link</Menu.Item>
+                    <Menu.Item>Email</Menu.Item>
+                  </Menu.Popup>
+                </Menu.Positioner>
+              </Menu.Portal>
+            </Menu.SubmenuRoot>
+            <Menu.Item>Archive</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  ),
+};
+
+function RtlStoryFrame({ children }: { children: React.ReactNode }): React.ReactElement {
+  React.useEffect(() => {
+    const previous = document.documentElement.dir;
+    document.documentElement.dir = 'rtl';
+    return () => {
+      document.documentElement.dir = previous;
+    };
+  }, []);
+  return <DirectionProvider direction="rtl">{children}</DirectionProvider>;
+}
+
+export const SubmenuRtl: Story = {
+  render: () => (
+    <RtlStoryFrame>
+      <Menu.Root defaultOpen>
+        <Menu.Trigger>إجراءات</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>إعادة تسمية</Menu.Item>
+              <Menu.SubmenuRoot defaultOpen>
+                <Menu.SubmenuTrigger>مشاركة</Menu.SubmenuTrigger>
+                <Menu.Portal>
+                  <Menu.Positioner>
+                    <Menu.Popup>
+                      <Menu.Item>نسخ الرابط</Menu.Item>
+                      <Menu.Item>البريد الإلكتروني</Menu.Item>
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.SubmenuRoot>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    </RtlStoryFrame>
   ),
 };
 
