@@ -5,3 +5,8 @@ A text input with a filtered listbox. The input keeps focus and points at the ac
 - Provide a label or aria-label.
 - Arrow keys move the active option; Enter selects.
 - Filtering is based on option text.
+
+## Anatomy notes
+
+- Render `Combobox.Empty` next to `Combobox.List`, inside `Combobox.Popup`: a listbox may only
+  contain options and groups, so the status message must stay outside it.
