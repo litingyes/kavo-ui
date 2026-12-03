@@ -554,10 +554,14 @@ export {
   type ToastContextValue,
   type ToastDescriptionProps,
   type ToastOptions,
+  type ToastPromiseContent,
+  type ToastPromiseOptions,
+  type ToastPromiseResult,
   type ToastProviderProps,
   type ToastRecord,
   type ToastRootProps,
   type ToastTitleProps,
+  type ToastUpdate,
   type ToastViewportProps,
 } from './toast';
 export {

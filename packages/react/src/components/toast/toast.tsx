@@ -17,7 +17,16 @@ import {
 import * as React from 'react';
 import { cx } from '../../utils/cx';
 
-export { useToast } from '../../unstyled';
+export {
+  useToast,
+  type ToastContextValue,
+  type ToastOptions,
+  type ToastPromiseContent,
+  type ToastPromiseOptions,
+  type ToastPromiseResult,
+  type ToastRecord,
+  type ToastUpdate,
+} from '../../unstyled';
 
 export type ToastProviderProps = PrimitiveToastProviderProps;
 export const ToastProvider = PrimitiveToastProvider;

@@ -14,7 +14,7 @@
 | 3    | NumberField/OTPField/Slider/ScrollArea                                                                                 | 已完成 |
 | 4    | positioner/popup/hover kernel + Popover/Tooltip/PreviewCard                                                            | 已完成 |
 | 5    | Menu/ContextMenu/Menubar/Select/Combobox/Autocomplete/NavigationMenu（单值/过滤/子菜单基线；多选、异步等见台账排除项） | 已完成 |
-| 6    | Toast/Drawer（基础队列/侧滑面板；swipe/snap/dedupe 等见台账排除项）+ 终局审计                                          | 已完成 |
+| 6    | Toast/Drawer（队列 update/promise/dedupe/pause、侧滑面板；swipe/snap 等见台账排除项）+ 终局审计                        | 已完成 |
 
 验收：`pnpm kavo parity --strict` 为 0 planned / 0 partial；`pnpm kavo validate --trace` 全绿；所有组件
 保持 beta/experimental。`covered` 表示**范围内** parts/scenarios 已覆盖；被有意排除的 parts/scenarios

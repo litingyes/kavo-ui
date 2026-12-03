@@ -1,5 +1,6 @@
 export interface ToastState {
   open: boolean;
+  paused?: boolean;
 }
 
 export interface ToastPartProps {
@@ -8,6 +9,7 @@ export interface ToastPartProps {
   'aria-atomic': 'true';
   'data-kavo-toast': '';
   'data-state': 'open' | 'closed';
+  'data-paused'?: '';
 }
 
 export function getToastProps(state: ToastState): ToastPartProps {
@@ -17,6 +19,7 @@ export function getToastProps(state: ToastState): ToastPartProps {
     'aria-atomic': 'true',
     'data-kavo-toast': '',
     'data-state': state.open ? 'open' : 'closed',
+    'data-paused': state.paused ? '' : undefined,
   };
 }
 

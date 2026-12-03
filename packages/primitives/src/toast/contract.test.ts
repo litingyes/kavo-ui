@@ -8,6 +8,8 @@ describe('toast contract', () => {
     expect(props['aria-live']).toBe('polite');
     expect(props['aria-atomic']).toBe('true');
     expect(props['data-state']).toBe('open');
+    expect(props['data-paused']).toBeUndefined();
+    expect(getToastProps({ open: true, paused: true })['data-paused']).toBe('');
   });
 
   it('toast.viewport: marks the viewport', () => {

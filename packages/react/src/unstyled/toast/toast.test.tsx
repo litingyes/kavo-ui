@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Toast } from './toast';
@@ -56,6 +56,64 @@ describe('Toast', () => {
     );
     act(() => screen.getByRole('button', { name: 'Save' }).click());
     expect(screen.getByRole('status')).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('toast.pause: pauses on hover and resumes with the remaining time', () => {
+    vi.useFakeTimers();
+    render(
+      <Toast.Root duration={1000}>
+        <Toast.Title>Saved</Toast.Title>
+        <Toast.Close>Dismiss</Toast.Close>
+      </Toast.Root>,
+    );
+    const toast = screen.getByRole('status');
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    fireEvent.pointerOver(toast);
+    expect(toast).toHaveAttribute('data-paused');
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    fireEvent.pointerOut(toast, { relatedTarget: document.body });
+    expect(toast).not.toHaveAttribute('data-paused');
+    act(() => {
+      vi.advanceTimersByTime(599);
+    });
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('toast.pause: pauses while focus is inside the toast', () => {
+    vi.useFakeTimers();
+    render(
+      <Toast.Root duration={1000}>
+        <Toast.Title>Saved</Toast.Title>
+        <Toast.Close>Dismiss</Toast.Close>
+      </Toast.Root>,
+    );
+    const toast = screen.getByRole('status');
+    const close = screen.getByRole('button', { name: 'Dismiss notification' });
+    act(() => {
+      close.focus();
+    });
+    expect(toast).toHaveAttribute('data-paused');
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    act(() => {
+      close.blur();
+    });
+    expect(toast).not.toHaveAttribute('data-paused');
     act(() => {
       vi.advanceTimersByTime(1000);
     });

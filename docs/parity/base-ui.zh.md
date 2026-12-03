@@ -90,7 +90,7 @@ VoiceOver 证据，本计划不涉及。
 - Combobox / Autocomplete：多选/chips、async、result limit、virtualized list、非 list 的
   `aria-autocomplete` 模式。
 - NavigationMenu：共享 viewport、嵌套/inline 子菜单、collision-aware placement。
-- Toast：update/promise、priority/limit/dedupe、anchored toast、swipe、pause on hover/focus。
+- Toast：priority/limit、anchored toast、swipe、stacking/varying heights。
 - Drawer：swipe、snap points、nested/indent、non-modal、virtual keyboard。
 
 这些排除项不是缺口遗留，而是 v0.1 的产品边界；需要时应先改台账与范围，再实现，不能静默绕过。
@@ -101,6 +101,13 @@ VoiceOver 证据，本计划不涉及。
 ArrowRight/ArrowLeft、Escape 单层关闭、`closeParentOnEsc`、hover 打开与关闭、兄弟子菜单互斥、
 外部点击关闭整树、焦点恢复、RTL 与三级嵌套均有 unit / browser / axe / ARIA 证据。台账中这三个
 条目的 submenu parts 与 scenarios 已从排除项移出；顶层 hover 打开仍不在 v0.1 范围内。
+
+### 2026-12-03 增量：Toast manager
+
+Toast 已支持 `update(id, patch)`、`promise(promise, { loading, success, error })`、按 `id` upsert 去重，
+以及 hover/focus 暂停自动关闭（保留剩余时间）。`duration: 0` 保持持久；promise 的 loading 阶段持久，
+settle 后按 success/error 的 duration 或 5000ms 关闭。台账中的 manager update/promise、dedupe、
+pause 排除项已移出；queue limit/priority、anchored、swipe、stacking 仍排除。
 
 ## 5. API 原则
 
@@ -126,7 +133,7 @@ ArrowRight/ArrowLeft、Escape 单层关闭、`closeParentOnEsc`、hover 打开�
 | Render-prop children                    | 无 render prop                | `format` / `getAriaValueText` / `match` / data 属性 |
 | Navigation 嵌套子菜单 / Menu 顶层 hover | v0.1 范围外                   | 台账 `excludedScenarios`；Menu 子菜单已覆盖         |
 | Combobox/Select 多选与 chips            | v0.1 范围外                   | CheckboxGroup + 自定义组合                          |
-| Toast 队列优先级/去重/更新              | v0.1 范围外                   | 当前 add/close + duration                           |
+| Toast 队列 priority/limit               | v0.1 范围外                   | 当前 add/update/promise/close + duration            |
 | Drawer swipe/snap/indent/non-modal      | v0.1 范围外                   | Dialog 模态侧滑面板                                 |
 | Tabs pre-hydration script               | 不注入脚本                    | 挂载后测量 indicator                                |
 | Tabs as links                           | 页面导航用链接                | 原生链接 / NavigationMenu                           |

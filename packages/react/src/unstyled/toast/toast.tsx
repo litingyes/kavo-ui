@@ -1,4 +1,5 @@
 import type { DataAttributes } from '@kavo-ui/core';
+import { composeEventHandlers } from '@kavo-ui/core';
 import {
   getToastActionProps,
   getToastCloseProps,
@@ -8,40 +9,10 @@ import {
   getToastViewportProps,
 } from '@kavo-ui/primitives';
 import * as React from 'react';
-import {
-  ToastContext,
-  ToastRootContext,
-  useToastContext,
-  type ToastOptions,
-  type ToastRecord,
-} from './context';
+import { ToastRootContext, useToastContext } from './context';
+import { ToastProvider } from './manager';
 
-let toastId = 0;
-
-export interface ToastProviderProps {
-  children?: React.ReactNode;
-}
-
-export function ToastProvider({ children }: ToastProviderProps): React.ReactElement {
-  const [toasts, setToasts] = React.useState<ToastRecord[]>([]);
-
-  const dismiss = React.useCallback((id: string) => {
-    setToasts((current) => current.filter((toast) => toast.id !== id));
-  }, []);
-
-  const toast = React.useCallback((options: ToastOptions) => {
-    const id = `toast-${++toastId}`;
-    setToasts((current) => [...current, { ...options, id }]);
-    return id;
-  }, []);
-
-  const context = React.useMemo(() => ({ toasts, toast, dismiss }), [toasts, toast, dismiss]);
-  return <ToastContext.Provider value={context}>{children}</ToastContext.Provider>;
-}
-
-export function useToast(): ReturnType<typeof useToastContext> {
-  return useToastContext('useToast');
-}
+export { ToastProvider, useToast, type ToastProviderProps } from './manager';
 
 export interface ToastViewportProps extends React.HTMLAttributes<HTMLDivElement>, DataAttributes {}
 
@@ -54,6 +25,7 @@ export const ToastViewport = React.forwardRef<HTMLDivElement, ToastViewportProps
           <ToastRoot
             key={toast.id}
             duration={toast.duration}
+            updateKey={toast.updateKey}
             onOpenChange={(open) => {
               if (!open) dismiss(toast.id);
             }}
@@ -75,32 +47,92 @@ export interface ToastRootProps extends React.HTMLAttributes<HTMLDivElement>, Da
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   duration?: number;
+  /** Increments when the toast is upserted or updated; restarts the timer. */
+  updateKey?: number;
+  /** Pause the auto-dismiss timer while the pointer is over the toast. */
+  pauseOnHover?: boolean;
+  /** Pause the auto-dismiss timer while focus is inside the toast. */
+  pauseOnFocus?: boolean;
 }
 
 export const ToastRoot = React.forwardRef<HTMLDivElement, ToastRootProps>(function ToastRoot(
-  { open: controlledOpen, defaultOpen = true, onOpenChange, duration = 5000, ...props },
+  {
+    open: controlledOpen,
+    defaultOpen = true,
+    onOpenChange,
+    duration = 5000,
+    updateKey = 0,
+    pauseOnHover = true,
+    pauseOnFocus = true,
+    onPointerEnter,
+    onPointerLeave,
+    onFocus,
+    onBlur,
+    ...props
+  },
   ref,
 ) {
   const [open, setOpenState] = React.useState(controlledOpen ?? defaultOpen);
+  const [paused, setPaused] = React.useState(false);
+
+  const onOpenChangeRef = React.useRef(onOpenChange);
+  React.useEffect(() => {
+    onOpenChangeRef.current = onOpenChange;
+  }, [onOpenChange]);
   const setOpen = React.useCallback(
     (next: boolean) => {
       if (controlledOpen === undefined) setOpenState(next);
-      onOpenChange?.(next);
+      onOpenChangeRef.current?.(next);
     },
-    [controlledOpen, onOpenChange],
+    [controlledOpen],
   );
 
+  const remainingRef = React.useRef(duration);
+  const startedAtRef = React.useRef<number | null>(null);
+
   React.useEffect(() => {
-    if (!open || duration <= 0) return;
-    const timer = window.setTimeout(() => setOpen(false), duration);
-    return () => window.clearTimeout(timer);
-  }, [open, duration, setOpen]);
+    remainingRef.current = duration;
+  }, [duration, updateKey]);
+
+  React.useEffect(() => {
+    if (!open || paused || duration <= 0) return;
+    startedAtRef.current = Date.now();
+    const timer = window.setTimeout(() => setOpen(false), Math.max(0, remainingRef.current));
+    return () => {
+      window.clearTimeout(timer);
+      if (startedAtRef.current === null) return;
+      remainingRef.current = Math.max(
+        0,
+        remainingRef.current - (Date.now() - startedAtRef.current),
+      );
+      startedAtRef.current = null;
+    };
+  }, [open, paused, duration, updateKey, setOpen]);
 
   const context = React.useMemo(() => ({ setOpen }), [setOpen]);
   if (!open) return null;
   return (
     <ToastRootContext.Provider value={context}>
-      <div ref={ref} {...getToastProps({ open })} {...props} />
+      <div
+        ref={ref}
+        {...getToastProps({ open, paused })}
+        onPointerEnter={composeEventHandlers(onPointerEnter, () => {
+          if (pauseOnHover) setPaused(true);
+        })}
+        onPointerLeave={composeEventHandlers(onPointerLeave, () => {
+          if (pauseOnHover) setPaused(false);
+        })}
+        onFocus={composeEventHandlers(onFocus, () => {
+          if (pauseOnFocus) setPaused(true);
+        })}
+        onBlur={composeEventHandlers(onBlur, (event) => {
+          if (!pauseOnFocus) return;
+          const next = event.relatedTarget;
+          if (next instanceof Node && event.currentTarget.contains(next)) return;
+          setPaused(false);
+        })}
+        {...props}
+      />
     </ToastRootContext.Provider>
   );
 });

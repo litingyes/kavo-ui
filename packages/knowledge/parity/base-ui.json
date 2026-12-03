@@ -1591,16 +1591,8 @@
       "gaps": [],
       "excludedScenarios": [
         {
-          "scenario": "manager add, close, update and promise",
-          "reason": "Add and close work; update/promise manager methods are not implemented."
-        },
-        {
           "scenario": "timeout, limit and priority",
-          "reason": "duration works; queue limit and priority are not implemented."
-        },
-        {
-          "scenario": "deduplicated toasts",
-          "reason": "Deduplication is not implemented."
+          "reason": "duration/timeout works; queue limit and priority are not implemented."
         },
         {
           "scenario": "anchored toasts with positioner",
@@ -1613,10 +1605,6 @@
         {
           "scenario": "stacking and varying heights",
           "reason": "The viewport stacks naturally; explicit height management is excluded."
-        },
-        {
-          "scenario": "pause on hover and focus",
-          "reason": "Timers do not pause on hover/focus."
         },
         {
           "scenario": "RTL",

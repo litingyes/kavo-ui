@@ -22,5 +22,9 @@ export {
   useToastContext,
   type ToastContextValue,
   type ToastOptions,
+  type ToastPromiseContent,
+  type ToastPromiseOptions,
+  type ToastPromiseResult,
   type ToastRecord,
+  type ToastUpdate,
 } from './context';

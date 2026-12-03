@@ -4,4 +4,41 @@ A transient status notification. `Toast.Provider` owns the queue and `Toast.View
 
 - Use for confirmations and non-blocking feedback.
 - Do not put essential decisions only in a toast.
-- Duration controls auto-dismiss.
+- `duration` controls auto-dismiss; `0` keeps the toast until it is closed.
+- Hover or focus pauses the timer and resumes with the remaining time.
+  `pauseOnHover={false}` and `pauseOnFocus={false}` opt out per root.
+
+## Updating and deduplicating
+
+Every toast has an `id`. Adding the same `id` again updates it in place and
+restarts its timer, so repeated saves do not stack duplicates.
+
+```tsx
+const { toast, update } = useToast();
+
+const id = toast({ id: 'save', title: 'Saving…', duration: 0 });
+update(id, { title: 'Saved', duration: 5000 });
+```
+
+`update` also accepts a function that receives the current record:
+
+```tsx
+update(id, (current) => ({ description: `${current.description} (retried)` }));
+```
+
+## Promise toasts
+
+`promise` keeps one toast across loading, success and error. String shortcuts
+set the title; the object form gives full control. The original promise is
+returned, so callers can still await or catch it.
+
+```tsx
+void promise(save(), {
+  loading: 'Saving…',
+  success: (result) => `Saved ${result.name}`,
+  error: (error) => `Save failed: ${(error as Error).message}`,
+});
+```
+
+Loading toasts are persistent until the promise settles. The settled toast uses
+the success/error `duration`, then the promise `duration`, then 5000ms.

@@ -92,7 +92,7 @@ pnpm kavo parity --wave 5
 
 - `covered` means the Kavo component, tests and stories exist and all **in-scope** parts/scenarios
   are covered. Read `excludedParts` / `excludedScenarios` before promising a feature: top-level
-  menu hover, multi-select/chips, async search, toast priority/dedupe and drawer swipe/snap are
+  menu hover, multi-select/chips, async search, toast priority/limit and drawer swipe/snap are
   deliberately out of v0.1 scope.
 - `partial` lists concrete gaps; do not reimplement around them silently.
 - `excluded` has a reason; do not add `render`/`asChild` to work around it.

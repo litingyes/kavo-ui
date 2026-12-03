@@ -7,11 +7,11 @@
 
 当前证据：
 
-- **537** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
-- **1165** 个 Playwright 测试通过（31 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1196。
+- **545** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI）。
+- **1177** 个 Playwright 测试通过（31 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1208。
 - **144** 个组件级 axe 扫描（light/dark）零 violation。
 - **26** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer。
-- `kavo validate --trace`：37 个组件 + 1 个 pattern、248 个行为（188 个 `must`）、0 missing。
+- `kavo validate --trace`：37 个组件 + 1 个 pattern、252 个行为（192 个 `must`）、0 missing。
 
 人工 VoiceOver/Safari 证据尚未记录，因此所有组件保持 **beta/experimental**，不标 stable。
 
@@ -24,7 +24,7 @@
 | Combobox       | combobox + aria-activedescendant             | `combobox.*`                          | `combobox.spec.ts`、axe、ARIA snapshot                 | 待补 |
 | Autocomplete   | 过滤建议                                     | `autocomplete.*`                      | `autocomplete.spec.ts`、axe                            | 待补 |
 | NavigationMenu | nav + region + hover                         | `navigation-menu.*`                   | `navigation-menu.spec.ts`、axe、ARIA snapshot          | 待补 |
-| Toast          | status + aria-live + 自动关闭                | `toast.*`                             | `toast.spec.ts`、axe、ARIA snapshot                    | 待补 |
+| Toast          | status + aria-live + 自动关闭 + pause        | `toast.*`                             | `toast.spec.ts`、axe、ARIA snapshot、pause hover/focus | 待补 |
 | Drawer         | dialog + side + 焦点管理                     | `drawer.*`                            | `drawer.spec.ts`、axe、ARIA snapshot                   | 待补 |
 | Button         | 原生 button + 默认 type                      | `button.native-element`               | `button.spec.ts` primary                               | 待补 |
 | Button         | 可访问名称                                   | `button.accessible-name`              | `button.spec.ts` role/name                             | 待补 |

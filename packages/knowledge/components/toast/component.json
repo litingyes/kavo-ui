@@ -12,7 +12,7 @@
   },
   "intent": {
     "useWhen": ["Confirming a background save", "Undoable actions", "Non-blocking errors"],
-    "avoidWhen": ["A blocking decision — use AlertDialog", "Persistent inline messages"],
+    "avoidWhen": ["A blocking decision \u2014 use AlertDialog", "Persistent inline messages"],
     "alternatives": []
   },
   "implementation": {
@@ -93,12 +93,40 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["toast.styles"]
+    },
+    {
+      "id": "toast.update",
+      "description": "update(id, patch) updates a toast in place and restarts its auto-dismiss timer.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.update"]
+    },
+    {
+      "id": "toast.promise",
+      "description": "promise(...) drives one toast from loading to success or error.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.promise"]
+    },
+    {
+      "id": "toast.dedupe",
+      "description": "Adding an existing id upserts instead of creating a duplicate.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["toast.dedupe"]
+    },
+    {
+      "id": "toast.pause",
+      "description": "Hover and focus pause auto-dismiss and resume with the remaining time.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["toast.pause"]
     }
   ],
   "states": {
     "appearance": ["default"],
     "interaction": ["open", "closing", "dismissed"],
-    "data": ["timed", "persistent"]
+    "data": ["timed", "persistent", "paused", "updated"]
   },
   "accessibility": {
     "pattern": "status",
@@ -136,12 +164,13 @@
     ],
     "notes": [
       "Toasts are atomic status regions; do not put essential information only in a toast.",
-      "Use AlertDialog when a decision is required."
+      "Use AlertDialog when a decision is required.",
+      "Hover or focus pauses the auto-dismiss timer; duration 0 keeps the toast until it is closed."
     ]
   },
   "design": {
     "tokens": ["color.surface-overlay", "color.border-subtle", "z.toast"],
-    "dataAttributes": ["data-state"]
+    "dataAttributes": ["data-state", "data-paused"]
   },
   "relationships": {
     "related": ["alert-dialog"],
@@ -149,17 +178,28 @@
   },
   "documentation": {
     "guide": "./guide.mdx",
-    "examples": ["./examples/basic.tsx"]
+    "examples": ["./examples/basic.tsx", "./examples/manager.tsx"]
   },
   "verification": {
     "storyFile": "packages/react/src/components/toast/toast.stories.tsx",
-    "stories": ["Default", "Open"],
+    "stories": ["Default", "Open", "Manager", "Pause"],
     "testFiles": [
       "packages/primitives/src/toast/contract.test.ts",
       "packages/react/src/unstyled/toast/toast.test.tsx",
-      "packages/react/src/components/toast/toast.test.tsx"
+      "packages/react/src/components/toast/toast.test.tsx",
+      "packages/react/src/unstyled/toast/manager.test.tsx"
     ],
-    "tests": ["toast.provider", "toast.close", "toast.duration", "toast.action", "toast.styles"],
+    "tests": [
+      "toast.provider",
+      "toast.close",
+      "toast.duration",
+      "toast.action",
+      "toast.styles",
+      "toast.update",
+      "toast.promise",
+      "toast.dedupe",
+      "toast.pause"
+    ],
     "a11y": {
       "axe": false,
       "manual": []
