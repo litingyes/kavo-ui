@@ -163,6 +163,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/checkbox-group/light.png",
+          "packages/knowledge/evidence/visual/checkbox-group/dark.png"
+        ],
+        "notes": "\u9009\u4e2d/\u672a\u9009/\u7236\u7ea7 indeterminate \u4e09\u6001\u53ef\u8fa8\u3002",
+        "issues": []
+      }
+    ]
   }
 }

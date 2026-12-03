@@ -1,0 +1,15 @@
+{
+  "component": "select",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/select/light.png",
+    "packages/knowledge/evidence/visual/select/dark.png"
+  ],
+  "notes": "\u9009\u4e2d\u9879\u5bf9\u52fe\u53ef\u89c1\uff1b\u5f39\u5c42\u6700\u5c0f\u5bbd\u5ea6\u4e0e trigger \u4e00\u81f4\uff08\u672c\u6b21\u4fee\u590d\uff09\u3002",
+  "issues": []
+}

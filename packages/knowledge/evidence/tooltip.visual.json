@@ -1,0 +1,15 @@
+{
+  "component": "tooltip",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/tooltip/light.png",
+    "packages/knowledge/evidence/visual/tooltip/dark.png"
+  ],
+  "notes": "light/dark \u53cd\u8272\u63d0\u793a\u6846\uff1b\u7bad\u5934\u4e0e\u4f4d\u7f6e\u6b63\u5e38\u3002",
+  "issues": []
+}

@@ -17,8 +17,8 @@
       "Lists of people"
     ],
     "avoidWhen": [
-      "A large hero image — use an image component",
-      "Status alone — pair the avatar with text"
+      "A large hero image \u2014 use an image component",
+      "Status alone \u2014 pair the avatar with text"
     ],
     "alternatives": []
   },
@@ -157,6 +157,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/avatar/light.png",
+          "packages/knowledge/evidence/visual/avatar/dark.png"
+        ],
+        "notes": "\u786e\u5b9a\u6027 SVG \u5934\u50cf\uff0c\u65e0\u7834\u56fe\uff1b\u5706\u5f62\u88c1\u5207\u6b63\u5e38\u3002",
+        "issues": []
+      }
+    ]
   }
 }

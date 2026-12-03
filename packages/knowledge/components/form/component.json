@@ -145,6 +145,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/form/light.png",
+          "packages/knowledge/evidence/visual/form/dark.png"
+        ],
+        "notes": "\u5b57\u6bb5\u4e0e\u4e3b\u64cd\u4f5c\u5c42\u7ea7\u6e05\u6670\u3002",
+        "issues": []
+      }
+    ]
   }
 }

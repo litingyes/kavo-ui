@@ -1,0 +1,15 @@
+{
+  "component": "field",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/field/light.png",
+    "packages/knowledge/evidence/visual/field/dark.png"
+  ],
+  "notes": "label 13px/500\u3001description 13px\uff1b\u5e2e\u52a9\u4e0e\u9519\u8bef\u95f4\u8ddd\u6b63\u5e38\u3002",
+  "issues": []
+}

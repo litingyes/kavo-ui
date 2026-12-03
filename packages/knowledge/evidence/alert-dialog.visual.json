@@ -1,0 +1,15 @@
+{
+  "component": "alert-dialog",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/alert-dialog/light.png",
+    "packages/knowledge/evidence/visual/alert-dialog/dark.png"
+  ],
+  "notes": "\u6807\u9898 18/600\u3001\u63cf\u8ff0 13px\uff1bCancel \u521d\u59cb\u7126\u70b9\u4e0e destructive \u64cd\u4f5c\u7b26\u5408 alertdialog \u9884\u671f\u3002",
+  "issues": []
+}

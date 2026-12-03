@@ -1,0 +1,15 @@
+{
+  "component": "combobox",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/combobox/light.png",
+    "packages/knowledge/evidence/visual/combobox/dark.png"
+  ],
+  "notes": "Trigger/Clear \u4e0e\u8f93\u5165\u540c\u884c\uff1bEmpty \u4ec5\u5728\u65e0\u5339\u914d\u65f6\u51fa\u73b0\uff08\u672c\u6b21\u4fee\u590d\uff09\u3002",
+  "issues": []
+}

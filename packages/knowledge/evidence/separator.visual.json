@@ -1,0 +1,15 @@
+{
+  "component": "separator",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/separator/light.png",
+    "packages/knowledge/evidence/visual/separator/dark.png"
+  ],
+  "notes": "\u6c34\u5e73/\u5782\u76f4\u5206\u9694\u7ebf\u7ec6\u4e14\u53ef\u89c1\u3002",
+  "issues": []
+}

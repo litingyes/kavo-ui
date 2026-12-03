@@ -54,6 +54,22 @@ export const ManualAccessibilityCheck = z.object({
   issues: z.array(z.string()).default([]),
 });
 
+export const VisualReview = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+  environment: z.string().min(1),
+  reviewer: z.string().min(1),
+  result: z.enum(['pass', 'fail']),
+  themes: z.array(z.enum(['light', 'dark'])).default(['light', 'dark']),
+  screenshots: z.array(z.string().min(1)).default([]),
+  notes: z.string().default(''),
+  issues: z.array(z.string()).default([]),
+});
+
+export const PartWaiver = z.object({
+  part: z.string().min(1),
+  reason: z.string().min(1),
+});
+
 export const Verification = z.object({
   storyFile: z.string().min(1),
   stories: z.array(z.string().min(1)).min(1),
@@ -64,6 +80,8 @@ export const Verification = z.object({
     manual: z.array(ManualAccessibilityCheck).default([]),
   }),
   visual: z.boolean().default(false),
+  visualReview: z.array(VisualReview).default([]),
+  partWaivers: z.array(PartWaiver).default([]),
 });
 
 export const AnatomyPart = z.object({

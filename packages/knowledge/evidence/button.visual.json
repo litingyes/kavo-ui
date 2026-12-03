@@ -1,0 +1,15 @@
+{
+  "component": "button",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/button/light.png",
+    "packages/knowledge/evidence/visual/button/dark.png"
+  ],
+  "notes": "primary/secondary \u5bf9\u6bd4\u6e05\u6670\uff1b36px \u9ad8\u30018px \u5706\u89d2\u3002",
+  "issues": []
+}

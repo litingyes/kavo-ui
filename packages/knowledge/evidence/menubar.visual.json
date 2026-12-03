@@ -1,0 +1,15 @@
+{
+  "component": "menubar",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/menubar/light.png",
+    "packages/knowledge/evidence/visual/menubar/dark.png"
+  ],
+  "notes": "File/Edit \u89e6\u53d1\u533a\u53ef\u8fa8\uff1b\u65e0\u5bb9\u5668\u8fb9\u6846\u7b26\u5408\u83dc\u5355\u680f\u8bed\u4e49\u3002",
+  "issues": []
+}

@@ -1,0 +1,15 @@
+{
+  "component": "input",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/input/light.png",
+    "packages/knowledge/evidence/visual/input/dark.png"
+  ],
+  "notes": "36px \u9ad8\u300114px \u6587\u672c\uff1binvalid \u8fb9\u6846\u4f7f\u7528 danger\u3002",
+  "issues": []
+}

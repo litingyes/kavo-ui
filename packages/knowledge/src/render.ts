@@ -294,7 +294,8 @@ function renderVerification(entry: KnowledgeEntry): string[] {
     `- stories: ${verification.stories.map((story) => `\`${story}\``).join(', ')}`,
     `- test files: ${entry.paths.testFiles.map((file) => `\`${file}\``).join(', ') || '—'}`,
     `- axe: ${verification.a11y.axe ? 'yes' : 'no'}`,
-    `- visual: ${verification.visual ? 'yes' : 'no'}`,
+    `- visual contract: ${verification.visual ? 'yes' : 'no'}`,
+    `- visual reviews: ${verification.visualReview.length > 0 ? verification.visualReview.map((review) => `${review.date} ${review.result}`).join(', ') : '—'}`,
   ];
 
   if (verification.a11y.manual.length > 0) {

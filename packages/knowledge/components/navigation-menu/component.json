@@ -12,7 +12,10 @@
   },
   "intent": {
     "useWhen": ["Top-level site navigation", "Grouped links in a header"],
-    "avoidWhen": ["Application command menus — use Menubar", "A single dropdown — use Menu"],
+    "avoidWhen": [
+      "Application command menus \u2014 use Menubar",
+      "A single dropdown \u2014 use Menu"
+    ],
     "alternatives": []
   },
   "implementation": {
@@ -174,6 +177,21 @@
       "axe": false,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/navigation-menu/light.png",
+          "packages/knowledge/evidence/visual/navigation-menu/dark.png"
+        ],
+        "notes": "\u6253\u5f00\u6001\u89e6\u53d1\u5668\u6709\u5e95\u8272\uff1b\u5185\u5bb9\u9762\u677f\u4e0e trigger \u5bf9\u9f50\u3002",
+        "issues": []
+      }
+    ]
   }
 }

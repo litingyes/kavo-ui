@@ -40,6 +40,15 @@ function readStoryExports(path: string): Set<string> {
   return exports;
 }
 
+function escapeRegExp(value: string): string {
+  return value.replaceAll(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+}
+
+/** A part is demonstrated when the story renders `<Part>` or `.<Part>`. */
+function rendersPart(storyContent: string, part: string): boolean {
+  return new RegExp(`(?:<|\\.)${escapeRegExp(part)}\\b`, 'u').test(storyContent);
+}
+
 export function validateEntry(
   entry: KnowledgeEntry,
   options: ValidateOptions = {},
@@ -87,8 +96,33 @@ export function validateEntry(
     }
   }
 
+  const componentManifest = entry.manifest.kind === 'component' ? entry.manifest : null;
+  if (componentManifest && manifest.status !== 'deprecated') {
+    const storyContent = existsSync(join(root, entry.paths.storyFile))
+      ? readFileSync(join(root, entry.paths.storyFile), 'utf8')
+      : '';
+    const waivedParts = new Set(
+      (manifest.verification.partWaivers ?? []).map((waiver) => waiver.part),
+    );
+    for (const part of componentManifest.anatomy) {
+      if (part.name === 'Root' || waivedParts.has(part.name)) continue;
+      if (rendersPart(storyContent, part.name)) continue;
+      add(
+        'error',
+        'story.part-missing',
+        `Anatomy part "${part.name}" is not demonstrated in ${entry.paths.storyFile}.`,
+      );
+    }
+  }
+
   for (const file of entry.paths.testFiles) {
     requireFile(file, 'test.missing', 'test file');
+  }
+
+  for (const review of manifest.verification.visualReview) {
+    for (const screenshot of review.screenshots) {
+      requireFile(screenshot, 'visual.screenshot-missing', 'visual review screenshot');
+    }
   }
 
   const rules =
@@ -111,6 +145,13 @@ export function validateEntry(
     if (!manifest.verification.a11y.axe) {
       add('error', 'gate.axe', `${manifest.status} requires automated axe coverage.`);
     }
+    if (!manifest.verification.visual) {
+      add(
+        'error',
+        'gate.visual',
+        `${manifest.status} requires automated visual contract coverage.`,
+      );
+    }
     for (const rule of rules) {
       if (rule.level === 'must' && rule.testIds.length === 0) {
         add(
@@ -123,8 +164,8 @@ export function validateEntry(
   }
 
   if (manifest.status === 'stable') {
-    if (!manifest.verification.visual) {
-      add('error', 'gate.visual', 'stable requires visual verification.');
+    if (!manifest.verification.visualReview.some((review) => review.result === 'pass')) {
+      add('error', 'gate.visual-review', 'stable requires a passing visual review.');
     }
     if (!manifest.verification.a11y.manual.some((check) => check.result === 'pass')) {
       add('error', 'gate.manual-a11y', 'stable requires a passing manual accessibility review.');

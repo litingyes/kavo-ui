@@ -17,9 +17,9 @@
       "The user should see one panel at a time without a page navigation"
     ],
     "avoidWhen": [
-      "Navigating to different routes — use navigation links",
-      "Comparing content side by side — show both",
-      "The content is a sequence of steps — use a stepper or wizard"
+      "Navigating to different routes \u2014 use navigation links",
+      "Comparing content side by side \u2014 show both",
+      "The content is a sequence of steps \u2014 use a stepper or wizard"
     ],
     "alternatives": [
       {
@@ -166,7 +166,7 @@
       },
       {
         "source": "apg",
-        "title": "ARIA Authoring Practices — Tabs",
+        "title": "ARIA Authoring Practices \u2014 Tabs",
         "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
         "version": "APG",
         "reviewedAt": "2026-11-30"
@@ -266,6 +266,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/tabs/light.png",
+          "packages/knowledge/evidence/visual/tabs/dark.png"
+        ],
+        "notes": "underline \u6307\u793a\u4e0e\u9009\u4e2d tab \u5bf9\u9f50\uff1b\u6807\u7b7e 14px\u3002",
+        "issues": []
+      }
+    ]
   }
 }

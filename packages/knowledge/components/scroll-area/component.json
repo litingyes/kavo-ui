@@ -17,8 +17,8 @@
       "Overlays that need a consistent custom scrollbar"
     ],
     "avoidWhen": [
-      "The page itself scrolls — use native page scrolling",
-      "A virtualized list — use a virtualizer with a scroll area viewport"
+      "The page itself scrolls \u2014 use native page scrolling",
+      "A virtualized list \u2014 use a virtualizer with a scroll area viewport"
     ],
     "alternatives": []
   },
@@ -173,6 +173,27 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "partWaivers": [
+      {
+        "part": "Thumb",
+        "reason": "ScrollArea.Scrollbar renders its Thumb internally; the story covers it through the scrollbar."
+      }
+    ],
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/scroll-area/light.png",
+          "packages/knowledge/evidence/visual/scroll-area/dark.png"
+        ],
+        "notes": "\u81ea\u5b9a\u4e49\u6eda\u52a8\u6761\u53ef\u89c1\uff1b\u5185\u5bb9\u88c1\u5207\u7b26\u5408\u6eda\u52a8\u9884\u671f\u3002",
+        "issues": []
+      }
+    ]
   }
 }

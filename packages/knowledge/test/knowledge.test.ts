@@ -4,7 +4,7 @@ import { renderEntryMarkdown } from '../src/render';
 import { searchEntries } from '../src/search';
 import { traceEntry } from '../src/trace';
 import type { KnowledgeBundle } from '../src/types';
-import { hasErrors, validateBundle } from '../src/validate';
+import { hasErrors, validateBundle, validateEntry } from '../src/validate';
 
 function buildBundle(): KnowledgeBundle {
   const { components, patterns } = loadKnowledgeSources();
@@ -14,6 +14,15 @@ function buildBundle(): KnowledgeBundle {
     components: components.map((entry) => Object.assign({}, entry, { api: [] })),
     patterns,
   };
+}
+
+interface IssueLike {
+  code: string;
+  message: string;
+}
+
+function hasIssue(result: { issues: IssueLike[] }, code: string, text = ''): boolean {
+  return result.issues.some((issue) => issue.code === code && issue.message.includes(text));
 }
 
 function requireEntry<T extends { id: string }>(entries: T[], id: string): T {
@@ -112,5 +121,68 @@ describe('knowledge bundle', () => {
     expect(markdown).toContain('## Accessibility');
     expect(markdown).toContain('## Verification');
     expect(markdown).not.toContain('## State Matrix');
+  });
+
+  it('requires automated visual coverage for beta', () => {
+    const bundle = buildBundle();
+    const entry = structuredClone(requireEntry(bundle.components, 'button'));
+    entry.manifest.verification.visual = false;
+
+    const result = validateEntry(entry, { root: REPOSITORY_ROOT });
+
+    expect(hasIssue(result, 'gate.visual')).toBe(true);
+  });
+
+  it('requires visual review screenshots to exist', () => {
+    const bundle = buildBundle();
+    const entry = structuredClone(requireEntry(bundle.components, 'button'));
+    entry.manifest.verification.visualReview = [
+      {
+        date: '2026-12-04',
+        environment: 'storybook-static, Chromium 143, 1280x720',
+        reviewer: 'model:deepseek-v4.1-flash',
+        result: 'pass',
+        themes: ['light', 'dark'],
+        screenshots: ['packages/knowledge/evidence/visual/button/missing.png'],
+        notes: '',
+        issues: [],
+      },
+    ];
+
+    const result = validateEntry(entry, { root: REPOSITORY_ROOT });
+
+    expect(hasIssue(result, 'visual.screenshot-missing')).toBe(true);
+  });
+
+  it('requires a passing visual review for stable', () => {
+    const bundle = buildBundle();
+    const entry = structuredClone(requireEntry(bundle.components, 'button'));
+    entry.manifest.status = 'stable';
+    entry.manifest.verification.visual = true;
+    entry.manifest.verification.visualReview = [];
+    entry.manifest.verification.a11y.manual = [
+      {
+        date: '2026-12-03',
+        environment: 'macOS 26, Safari 26, VoiceOver',
+        reviewer: 'Liting',
+        result: 'pass',
+        notes: '',
+        issues: [],
+      },
+    ];
+
+    const result = validateEntry(entry, { root: REPOSITORY_ROOT });
+
+    expect(hasIssue(result, 'gate.visual-review')).toBe(true);
+  });
+
+  it('fails when an anatomy part is not demonstrated by a story', () => {
+    const bundle = buildBundle();
+    const entry = structuredClone(requireEntry(bundle.components, 'otp-field'));
+    entry.manifest.verification.partWaivers = [];
+
+    const result = validateEntry(entry, { root: REPOSITORY_ROOT });
+
+    expect(hasIssue(result, 'story.part-missing', 'Separator')).toBe(true);
   });
 });

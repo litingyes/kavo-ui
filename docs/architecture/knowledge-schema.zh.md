@@ -23,21 +23,21 @@ manifest 不手写 API；API 由 `react-docgen-typescript` 从源码提取，合
 
 ## 3. Component manifest 字段
 
-| 字段                                 | 说明                                                             |
-| ------------------------------------ | ---------------------------------------------------------------- |
-| `$schema`                            | 本地 schema 路径，编辑器校验用                                   |
-| `id` / `kind` / `version` / `status` | 组件标识与生命周期                                               |
-| `identity`                           | name、category、summary、tags                                    |
-| `intent`                             | useWhen、avoidWhen、alternatives（含 `available`）               |
-| `implementation`                     | package、export、primitive、source                               |
-| `anatomy`                            | 部件、是否必需、职责                                             |
-| `behavior`                           | id、描述、来源、等级、可配置性、testIds                          |
-| `states`                             | appearance / interaction / data 三轴                             |
-| `accessibility`                      | pattern、standards、name/description/focus 要求、keyboard、notes |
-| `design`                             | tokens、data attributes                                          |
-| `relationships`                      | related、composedWith                                            |
-| `documentation`                      | guide、examples                                                  |
-| `verification`                       | storyFile、stories、testFiles、tests、a11y、visual               |
+| 字段                                 | 说明                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------- |
+| `$schema`                            | 本地 schema 路径，编辑器校验用                                                |
+| `id` / `kind` / `version` / `status` | 组件标识与生命周期                                                            |
+| `identity`                           | name、category、summary、tags                                                 |
+| `intent`                             | useWhen、avoidWhen、alternatives（含 `available`）                            |
+| `implementation`                     | package、export、primitive、source                                            |
+| `anatomy`                            | 部件、是否必需、职责                                                          |
+| `behavior`                           | id、描述、来源、等级、可配置性、testIds                                       |
+| `states`                             | appearance / interaction / data 三轴                                          |
+| `accessibility`                      | pattern、standards、name/description/focus 要求、keyboard、notes              |
+| `design`                             | tokens、data attributes                                                       |
+| `relationships`                      | related、composedWith                                                         |
+| `documentation`                      | guide、examples                                                               |
+| `verification`                       | storyFile、stories、testFiles、tests、a11y、visual、visualReview、partWaivers |
 
 ### 行为等级与来源
 
@@ -77,13 +77,16 @@ Pattern 描述“做事的方法”，而不是单个组件能力：
 
 ## 5. 质量门槛
 
-| 等级         | 要求                                                                          |
-| ------------ | ----------------------------------------------------------------------------- |
-| experimental | schema 通过；source/guide 存在                                                |
-| beta         | story 文件与导出存在；至少一个 test 文件；axe 开启；所有 `must` 行为有 testId |
-| stable       | beta + visual 证据 + 人工 VoiceOver `pass` + 所有行为可追溯                   |
+| 等级         | 要求                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| experimental | schema 通过；source/guide 存在                                                                                        |
+| beta         | story 文件与导出存在；至少一个 test 文件；axe 开启；`visual: true`；anatomy 部件均有 story；所有 `must` 行为有 testId |
+| stable       | beta + 模型视觉走查 `pass`（`visualReview`）+ 人工 VoiceOver `pass` + 所有行为可追溯                                  |
 
-`kavo validate --trace` 会扫描 `verification.testFiles`，检查每个 testId 是否真的出现。测试命名约定：
+`kavo validate --trace` 会扫描 `verification.testFiles`，检查每个 testId 是否真的出现；同时检查
+`anatomy` 的每个部件是否在 story 文件中被渲染（`story.part-missing`），豁免记录在
+`verification.partWaivers`。`verification.visualReview` 保存模型截图走查记录，格式见
+`docs/quality/delivery-standard.zh.md`。测试命名约定：
 
 ```ts
 it('dialog.escape-to-close: closes on Escape', ...)

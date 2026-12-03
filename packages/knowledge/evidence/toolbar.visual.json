@@ -1,0 +1,15 @@
+{
+  "component": "toolbar",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/toolbar/light.png",
+    "packages/knowledge/evidence/visual/toolbar/dark.png"
+  ],
+  "notes": "\u5206\u7ec4\u3001\u5206\u9694\u3001\u6309\u4e0b\u6001\u6e05\u6670\u3002\u89c2\u5bdf\uff1a\u6697\u8272\u6309\u4e0b\u6001\u4f7f\u7528 selection \u84dd\uff0c\u89c6\u89c9\u6743\u91cd\u504f\u9ad8\uff0c\u4fdd\u6301 token \u8bbe\u8ba1\u3002",
+  "issues": []
+}

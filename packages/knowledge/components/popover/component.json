@@ -17,9 +17,9 @@
       "Details that should not interrupt the page"
     ],
     "avoidWhen": [
-      "Blocking confirmations — use AlertDialog",
-      "Brief descriptive text — use Tooltip",
-      "A menu of actions — use Menu"
+      "Blocking confirmations \u2014 use AlertDialog",
+      "Brief descriptive text \u2014 use Tooltip",
+      "A menu of actions \u2014 use Menu"
     ],
     "alternatives": []
   },
@@ -201,6 +201,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/popover/light.png",
+          "packages/knowledge/evidence/visual/popover/dark.png"
+        ],
+        "notes": "\u5f39\u5c42\u4e0e trigger \u5bf9\u9f50\uff1b\u6807\u9898/\u63cf\u8ff0\u5c42\u7ea7\u6b63\u5e38\u3002",
+        "issues": []
+      }
+    ]
   }
 }

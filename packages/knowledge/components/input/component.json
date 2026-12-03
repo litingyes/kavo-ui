@@ -17,8 +17,8 @@
       "A Field.Root should provide the label and error wiring"
     ],
     "avoidWhen": [
-      "The value is selected from a fixed list — use a select or combobox",
-      "The text is long-form — use a textarea"
+      "The value is selected from a fixed list \u2014 use a select or combobox",
+      "The text is long-form \u2014 use a textarea"
     ],
     "alternatives": [
       {
@@ -161,7 +161,8 @@
     "testFiles": [
       "packages/primitives/src/input/contract.test.ts",
       "packages/react/src/unstyled/field/field.test.tsx",
-      "packages/react/src/components/field/field.test.tsx"
+      "packages/react/src/components/field/field.test.tsx",
+      "packages/react/src/components/input/input.test.tsx"
     ],
     "tests": [
       "input.standalone",
@@ -173,6 +174,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/input/light.png",
+          "packages/knowledge/evidence/visual/input/dark.png"
+        ],
+        "notes": "36px \u9ad8\u300114px \u6587\u672c\uff1binvalid \u8fb9\u6846\u4f7f\u7528 danger\u3002",
+        "issues": []
+      }
+    ]
   }
 }

@@ -13,8 +13,8 @@
   "intent": {
     "useWhen": ["Two-factor and email verification codes", "Short numeric confirmation codes"],
     "avoidWhen": [
-      "Long-form numeric entry — use NumberField",
-      "Password entry — use Input type=password"
+      "Long-form numeric entry \u2014 use NumberField",
+      "Password entry \u2014 use Input type=password"
     ],
     "alternatives": []
   },
@@ -178,6 +178,27 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "partWaivers": [
+      {
+        "part": "Separator",
+        "reason": "The guide keeps the code in one input, so a divider between visual groups has no coherent placement."
+      }
+    ],
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/otp-field/light.png",
+          "packages/knowledge/evidence/visual/otp-field/dark.png"
+        ],
+        "notes": "\u8865\u4e0a\u53ef\u89c1 label/description\uff1b\u5355\u8f93\u5165\u8bbe\u8ba1\u7b26\u5408 guide\u3002",
+        "issues": []
+      }
+    ]
   }
 }

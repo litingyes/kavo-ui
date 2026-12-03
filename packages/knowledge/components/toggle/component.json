@@ -138,6 +138,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/toggle/light.png",
+          "packages/knowledge/evidence/visual/toggle/dark.png"
+        ],
+        "notes": "\u6309\u4e0b\u6001\u6709\u8fb9\u754c\u4e0e\u5e95\u8272\uff1b\u9ed8\u8ba4\u6001\u4e3a ghost \u8bbe\u8ba1\u3002",
+        "issues": []
+      }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "component": "checkbox",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/checkbox/light.png",
+    "packages/knowledge/evidence/visual/checkbox/dark.png"
+  ],
+  "notes": "\u539f\u751f\u63a7\u4ef6\u5df2\u9690\u85cf\uff1b16px \u6307\u793a\u5668\u4e0e\u6587\u6848\u57fa\u7ebf\u5bf9\u9f50\u3002",
+  "issues": []
+}

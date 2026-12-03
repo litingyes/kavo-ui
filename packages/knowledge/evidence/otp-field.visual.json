@@ -1,0 +1,15 @@
+{
+  "component": "otp-field",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/otp-field/light.png",
+    "packages/knowledge/evidence/visual/otp-field/dark.png"
+  ],
+  "notes": "\u8865\u4e0a\u53ef\u89c1 label/description\uff1b\u5355\u8f93\u5165\u8bbe\u8ba1\u7b26\u5408 guide\u3002",
+  "issues": []
+}

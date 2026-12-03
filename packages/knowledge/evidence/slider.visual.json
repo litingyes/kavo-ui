@@ -1,0 +1,15 @@
+{
+  "component": "slider",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/slider/light.png",
+    "packages/knowledge/evidence/visual/slider/dark.png"
+  ],
+  "notes": "thumb \u4f4d\u7f6e\u4e0e 40% \u6570\u503c\u4e00\u81f4\uff1b\u8f68\u9053\u586b\u5145\u6e05\u6670\u3002",
+  "issues": []
+}

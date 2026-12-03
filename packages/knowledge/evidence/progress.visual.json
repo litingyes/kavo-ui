@@ -1,0 +1,15 @@
+{
+  "component": "progress",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/progress/light.png",
+    "packages/knowledge/evidence/visual/progress/dark.png"
+  ],
+  "notes": "40% \u6307\u793a\u4e0e\u8f68\u9053\u6e05\u6670\uff1b\u6807\u7b7e/\u6570\u503c\u5c42\u7ea7\u6b63\u5e38\u3002",
+  "issues": []
+}

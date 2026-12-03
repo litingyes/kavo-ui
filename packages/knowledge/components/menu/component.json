@@ -307,6 +307,21 @@
       "axe": false,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/menu/light.png",
+          "packages/knowledge/evidence/visual/menu/dark.png"
+        ],
+        "notes": "\u5206\u7ec4\u3001\u94fe\u63a5\u9879\u4e0e\u666e\u901a\u9879\u5c42\u7ea7\u6e05\u6670\uff1b\u5f39\u5c42\u9634\u5f71\u514b\u5236\u3002",
+        "issues": []
+      }
+    ]
   }
 }

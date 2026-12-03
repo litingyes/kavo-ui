@@ -17,9 +17,9 @@
       "Triggering a non-blocking command"
     ],
     "avoidWhen": [
-      "Navigating to another page — use a link",
-      "Toggling a persistent setting — use a switch or checkbox",
-      "Choosing one option from a list — use a select or tabs"
+      "Navigating to another page \u2014 use a link",
+      "Toggling a persistent setting \u2014 use a switch or checkbox",
+      "Choosing one option from a list \u2014 use a select or tabs"
     ],
     "alternatives": [
       {
@@ -210,6 +210,21 @@
       "axe": true,
       "manual": []
     },
-    "visual": false
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/button/light.png",
+          "packages/knowledge/evidence/visual/button/dark.png"
+        ],
+        "notes": "primary/secondary \u5bf9\u6bd4\u6e05\u6670\uff1b36px \u9ad8\u30018px \u5706\u89d2\u3002",
+        "issues": []
+      }
+    ]
   }
 }
