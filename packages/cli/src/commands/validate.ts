@@ -24,7 +24,21 @@ export const validateCommand = defineCommand({
     },
   },
   run({ args }) {
-    const { bundle, repositoryRoot } = loadKnowledge();
+    const { bundle, repositoryRoot, isKavoRepository } = loadKnowledge();
+
+    if (!isKavoRepository) {
+      console.error(
+        pc.yellow('`kavo validate` validates the Kavo repository, not a consuming project.'),
+      );
+      console.error(
+        pc.dim(
+          "Run the consuming project's typecheck and tests instead; project-level validation is not shipped yet.",
+        ),
+      );
+      process.exitCode = 1;
+      return;
+    }
+
     const results = validateBundle(bundle, {
       root: repositoryRoot,
       trace: Boolean(args.trace),

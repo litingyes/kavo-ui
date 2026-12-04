@@ -8,35 +8,47 @@ description: Build production UI with Kavo, an agent-native design system. Use w
 Kavo is an agent-native design system. Components are crafted and maintained; pages are composed
 from them. Do not reimplement a component that Kavo already provides.
 
+## Setup
+
+Your project depends on `@kavo-ui/react` and `@kavo-ui/tokens` (React 18.2+ or 19). The optional
+`@kavo-ui/cli` ships the `kavo` command used below. Import the styles once in the app entry:
+
+```ts
+import '@kavo-ui/tokens/css';
+import '@kavo-ui/react/styles.css';
+```
+
 ## Workflow
 
 1. **Inspect the project.** Confirm it uses Kavo (`@kavo-ui/react`, `@kavo-ui/tokens`) and which components
    are available. If not, do not add Kavo silently.
 2. **Search before building.** Use the CLI to find a component or pattern:
    ```bash
-   pnpm kavo search "confirmation dialog"
+   pnpm exec kavo search "confirmation dialog"
    ```
 3. **Read the focused knowledge.** Inspect only what the task needs:
    ```bash
-   pnpm kavo inspect dialog --section intent,behavior,accessibility,api
+   pnpm exec kavo inspect dialog --section intent,behavior,accessibility,api
    ```
 4. **Compose existing parts.** Prefer `@kavo-ui/react` components and documented compositions. Use
    `@kavo-ui/react/unstyled` when you need unstyled behavior. Do not import `@kavo-ui/primitives`:
    it holds framework-neutral contracts, not components.
 5. **Use tokens.** No raw colors, radii, shadows or durations when a token exists. Theme through
    `data-kavo-theme` and semantic tokens.
-6. **Validate.**
+6. **Validate.** In a consuming project, run the project's typecheck, tests and browser checks.
+   `kavo validate` and `kavo parity --strict` validate the Kavo repository itself; they report a
+   clear "not a consuming project" error outside it:
    ```bash
+   # Kavo repository only:
    pnpm kavo validate --trace
-   pnpm kavo parity
+   pnpm kavo parity --strict
    ```
-   Also run the project's typecheck, tests and Storybook/browser checks.
 7. **Check accessibility behavior.** Do not delete focus styles, do not put `role="button"` on a
    `div`, and make sure Dialog has a Title or `aria-label`.
 
 ## Rules
 
-- **Never reimplement** a component or behavior that Kavo already provides. Check `pnpm kavo list` and `pnpm kavo parity`.
+- **Never reimplement** a component or behavior that Kavo already provides. Check `pnpm exec kavo list` and the component index below.
 - **Native first.** Use a native button/input; ARIA is for composite and overlay widgets.
 - **Dialog.** Render `Dialog.Title` or pass `aria-label`. Put `Dialog.Content` inside
   `Dialog.Portal`. Use `role="alertdialog"`, `closeOnOutsidePress={false}` and `initialFocusRef` for
@@ -125,3 +137,7 @@ pnpm kavo parity --wave 5
 All 44 components are **beta**; the two patterns are **experimental**. Stable requires automated
 checks plus a recorded VoiceOver/Safari review. If the project pins an older Kavo version, inspect the generated
 `knowledge.json` rather than relying on this file.
+
+`@kavo-ui/*` is not published to npm yet; install from the repository's packed tarballs (see
+`examples/console/README.md`). Project-level `kavo validate` is not shipped yet — use typecheck, tests
+and browser checks instead.

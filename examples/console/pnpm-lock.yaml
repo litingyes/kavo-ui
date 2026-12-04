@@ -283,7 +283,7 @@ packages:
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
   '@kavo-ui/cli@file:../../.artifacts/pack/kavo-ui-cli-0.1.0.tgz':
-    resolution: {integrity: sha512-b49PNXRhvV5n8WQfnqSRkxOnUlkcbELxQaeU1AuDCk1qAedzsncjD29oRb1YiDQ4eSlqYBNKihDs4i4m3m7sgg==, tarball: file:../../.artifacts/pack/kavo-ui-cli-0.1.0.tgz}
+    resolution: {integrity: sha512-9AwsyXDlIlVp+rcRTrgNVhHThYmL16ESQQL6mQ8Rr4AHZYjzYa3Dxxygx+ieCGx4ESbnheB2QxE0tu0NJIZWeQ==, tarball: file:../../.artifacts/pack/kavo-ui-cli-0.1.0.tgz}
     version: 0.1.0
     hasBin: true
 
@@ -296,7 +296,7 @@ packages:
     version: 0.1.0
 
   '@kavo-ui/primitives@file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz':
-    resolution: {integrity: sha512-C5Y2xmh+TzNw32SCqobs26mkKV6O4qAM7et5imY0bD5y3lexOm0h3mlGr+vXFhe8wiwlbxhANIIcAx7n06pPUg==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
+    resolution: {integrity: sha512-HfFJR670SaiNnNME3BdQRyWHDdXUdFzwmw3jpuClgTPpUh5b5bA0WS5zQFOjqkw8Ckow3feKWp4sHIG1hRqt4w==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
     version: 0.1.0
 
   '@kavo-ui/react@file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz':
