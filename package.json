@@ -18,6 +18,8 @@
     "tokens:build": "pnpm --filter @kavo-ui/tokens build",
     "knowledge:schemas": "pnpm --filter @kavo-ui/knowledge schemas",
     "knowledge:build": "pnpm --filter @kavo-ui/knowledge build",
+    "pack:verify": "tsx scripts/verify-packages.ts",
+    "test:consumer": "pnpm --dir examples/console build && playwright test --config playwright.consumer.config.ts",
     "kavo": "pnpm knowledge:build && tsx packages/cli/src/index.ts",
     "typecheck": "pnpm tokens:build && pnpm knowledge:build && tsc --noEmit",
     "check": "vp check",

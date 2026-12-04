@@ -15,7 +15,6 @@ export {
   loadPatternDirectory,
   type LoadOptions,
 } from './load';
-export { extractApi } from './api';
 export {
   PARITY_SOURCE,
   hasParityErrors,

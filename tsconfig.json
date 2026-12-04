@@ -42,7 +42,8 @@
     "apps/storybook/stories/**/*.tsx",
     "tests/**/*.ts",
     "types/**/*.d.ts",
-    "*.ts"
+    "*.ts",
+    "scripts/**/*.ts"
   ],
   "exclude": ["node_modules", "**/dist", "**/storybook-static"]
 }

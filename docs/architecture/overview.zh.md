@@ -51,6 +51,8 @@ tests ───────> storybook (runtime)
 
 所有包在 v0.1 都是 `private: true`，不发布 npm。`@kavo-ui/core` 是内部包；未来要么发布，要么被 primitives 内联。core 与 primitives 都不依赖任何框架：React 绑定集中在 `packages/react/src/runtime`（hooks）与 `packages/react/src/unstyled`（渲染），均不对外暴露。
 
+`@kavo-ui/knowledge` 的打包入口是 `dist/index.js`（schema、parity、validate、search、render 与 trace 的运行时）；`extractApi` 与 `loadKnowledgeSources` 是仓库构建期工具，不再从根入口导出，避免把 `react-docgen-typescript` 带进消费者运行时。
+
 ## 4. 数据流
 
 ```text
