@@ -61,6 +61,8 @@ UI + Primitives 源码 ──react-docgen-typescript──> 生成的 API 数据
 manifest + guide + examples + API 数据 ──knowledge build──> knowledge.json
 Base UI 场景台账 + Kavo manifest ──validate──> parity.json
 knowledge.json / parity.json ──> CLI / Storybook / 未来 MCP / 未来 Registry
+packages build ──pnpm pack──> .artifacts/pack/*.tgz ──file: overrides──> examples/console
+
 stories + tests + 人工证据 ──verification──> kavo validate ──> 质量门槛
 ```
 

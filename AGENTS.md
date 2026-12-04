@@ -16,6 +16,9 @@ Kavo is an agent-native UI system. It has four layers:
 
 ```bash
 pnpm install
+pnpm pack:verify
+pnpm --dir examples/console run setup
+pnpm test:consumer
 pnpm tokens:build
 pnpm knowledge:schemas
 pnpm knowledge:build
@@ -50,6 +53,28 @@ pnpm kavo parity --missing
 - `pnpm install` installs the Git hook dispatcher (`vp config --no-agent`); commits run `vp staged` from `.vite-hooks/pre-commit`.
 - `@interfere/landmines` rules are errors. Do not reintroduce fixed sleeps, test retries, module mocks, or conditional assertions to make a test pass; fix the signal or the dependency instead.
 - Generated schema is excluded from formatting. Never hand-edit `packages/knowledge/schema/*`; regenerate with `pnpm knowledge:schemas`.
+
+## Consumer example
+
+`examples/console` is a standalone pnpm project (it is not in `pnpm-workspace.yaml`). It installs
+the built packages as tarballs from `.artifacts/pack`, so it proves the consumer path instead of
+resolving workspace source. Keep it that way:
+
+```bash
+pnpm build
+pnpm pack:verify                      # packs 6 packages and checks exports/bin/files
+pnpm --dir examples/console run setup # writes tarball overrides and installs
+pnpm --dir examples/console run check:install
+pnpm --dir examples/console run typecheck
+pnpm --dir examples/console run test
+pnpm --dir examples/console run build
+pnpm --dir examples/console run ssr
+pnpm --dir examples/console run cli:smoke
+pnpm test:consumer                    # Playwright + axe against the built app
+```
+
+The example's `package.json` pins the package versions; bump both it and the tarball overrides with
+`pnpm --dir examples/console run setup` when the workspace version changes.
 
 ## Browser tests
 

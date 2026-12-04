@@ -4,11 +4,13 @@
 
 Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
 
-> 当前状态：**Wave 7 完成**。44 个组件（37 个 Base UI parity + 7 个 Kavo 自有应用层组件）全部
-> beta；2 个 pattern（Confirmation、Data Table）experimental。`pnpm kavo parity --strict` 仍为
-> 0 planned / 0 partial，7 个 parity 之外的组件登记在台账 `extensions`。stable 需要人工 VoiceOver
-> 证据。覆盖台账见 [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)，
-> 范围与排除项见 [`docs/parity/base-ui.zh.md`](docs/parity/base-ui.zh.md)。
+> 当前状态：**Wave 8 完成**。44 个组件（37 个 Base UI parity + 7 个 Kavo 自有应用层组件）全部
+> beta；2 个 pattern（Confirmation、Data Table）experimental。打包/tarball 安装、独立消费应用、
+> SSR、React 18 与消费端 CLI 已证明；4 任务 × 2 条件的 agent pilot 8/8 通过验收，下一步主线见
+> [`docs/roadmap.zh.md`](docs/roadmap.zh.md)。`pnpm kavo parity --strict` 仍为 0 planned / 0 partial，
+> stable 需要人工 VoiceOver 证据。覆盖台账见
+> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)，范围与排除项见
+> [`docs/parity/base-ui.zh.md`](docs/parity/base-ui.zh.md)。
 
 ## 四层模型
 
@@ -27,6 +29,8 @@ Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和�
 
 ```bash
 pnpm install
+pnpm build
+pnpm pack:verify        # 打包并校验 exports/bin/files
 pnpm tokens:build
 pnpm storybook          # http://127.0.0.1:6006
 pnpm check              # Oxlint + Oxfmt + landmines
@@ -34,6 +38,8 @@ pnpm test               # Vitest
 pnpm build-storybook:test
 pnpm test:browser       # Playwright（CI 用静态 Storybook）
 VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts   # 本地像素基线
+pnpm --dir examples/console run setup   # 从 tarball 安装消费示例
+pnpm test:consumer      # 消费示例的浏览器 a11y/样式/320px 检查
 pnpm visual:capture     # 生成模型走查截图（light/dark）
 CAPTURE_COMPONENTS=card,table pnpm visual:capture   # 只重拍指定组件
 # 或一条命令：pnpm test:browser:ci
@@ -50,13 +56,33 @@ pnpm kavo parity --strict
 pnpm kavo parity --missing
 ```
 
-## 验证状态（Wave 0–7）
+## 消费示例（Wave 8）
+
+[`examples/console`](examples/console/README.md) 是一个**不在根 workspace** 的独立 pnpm 项目。
+它不解析 workspace 源码，只从 `.artifacts/pack/*.tgz` 安装，用来证明真实的消费者路径：
+
+```bash
+pnpm build
+pnpm pack:verify
+pnpm --dir examples/console run setup
+pnpm --dir examples/console run check:install
+pnpm --dir examples/console run typecheck
+pnpm --dir examples/console run build
+pnpm --dir examples/console run ssr
+pnpm --dir examples/console run cli:smoke
+pnpm test:consumer
+```
+
+Agent pilot 的设计、8 次运行结果、盲评与摩擦清单见
+[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md)。
+
+## 验证状态（Wave 0–8）
 
 | 项               | 结果                                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript       | `tsc --noEmit` 通过                                                                                                                                                                           |
 | Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                                                               |
-| Vitest           | 613 tests / 149 files                                                                                                                                                                         |
+| Vitest           | 615 tests / 150 files                                                                                                                                                                         |
 | Playwright       | 2304 tests：1901 passed / 403 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                                                             |
 | axe              | 163 个组件级扫描（light/dark）零 violation                                                                                                                                                    |
 | ARIA snapshot    | 30 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer、Table、Pagination、Breadcrumb |
@@ -65,6 +91,9 @@ pnpm kavo parity --missing
 | 视觉契约         | 44 组件 × light/dark computed-style；原生控件隐藏、焦点环、主题表面、story console sweep                                                                                                      |
 | 模型视觉走查     | 44/44 pass；88 张 light/dark 截图（`packages/knowledge/evidence/visual/`）；reviewer `model:deepseek-v4.1-flash`                                                                              |
 | Base UI parity   | 37 covered / 0 partial / 0 planned + 7 extensions；`pnpm kavo parity --strict`                                                                                                                |
+| 打包契约         | 6 个包；exports/bin/files 0 error；workspace/file 协议 0 残留                                                                                                                                 |
+| 消费应用         | `examples/console`：tarball 安装、SSR、React 18.3、consumer Playwright（light/dark axe 0、320px 无溢出）                                                                                      |
+| Agent pilot      | 8/8 验收通过；盲评 knowledge 4.25 / package 3.75；摩擦与 Wave 9 排序见 benchmark 报告                                                                                                         |
 
 每个 beta 组件都通过自动视觉契约（`verification.visual: true`）与模型截图走查
 （`verification.visualReview` 44/44 pass），但人工 VoiceOver/Safari 证据尚未记录，因此 44 个组件

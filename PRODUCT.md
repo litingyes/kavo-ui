@@ -69,3 +69,9 @@ v0.1 is complete: 37 Base UI parity components plus seven Kavo-specific app surf
 total), and two patterns (Confirmation and Data Table). All 44 components are beta; both patterns are
 experimental. No component is stable — stable needs a recorded VoiceOver/Safari review. Not
 published to npm.
+
+Wave 8 adds the first consumer proof: a standalone app (`examples/console`) that installs the packed
+tarballs, builds, server-renders, runs React 18 and passes browser accessibility checks, plus an
+8-run agent pilot whose blind review favours the knowledge condition (4.25 vs 3.75) but surfaces
+real composition defects to fix before publishing. See
+[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md).
