@@ -1,0 +1,9 @@
+packages: []
+
+overrides:
+  '@kavo-ui/tokens': file:../../.artifacts/pack/kavo-ui-tokens-0.1.0.tgz
+  '@kavo-ui/core': file:../../.artifacts/pack/kavo-ui-core-0.1.0.tgz
+  '@kavo-ui/primitives': file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz
+  '@kavo-ui/react': file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz
+  '@kavo-ui/knowledge': file:../../.artifacts/pack/kavo-ui-knowledge-0.1.0.tgz
+  '@kavo-ui/cli': file:../../.artifacts/pack/kavo-ui-cli-0.1.0.tgz

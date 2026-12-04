@@ -110,6 +110,8 @@ export default defineConfig({
         {
           allow: [
             '**/*.css',
+            '@kavo-ui/tokens/css',
+            '@kavo-ui/react/styles.css',
             '@fontsource-variable/geist',
             '@fontsource-variable/geist-mono',
             '@testing-library/jest-dom/vitest',
