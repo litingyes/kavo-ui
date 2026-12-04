@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "card",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Card",
+    "category": "layout",
+    "summary": "A bounded surface for grouping related content and actions.",
+    "tags": ["surface", "container", "section", "panel"]
+  },
+  "intent": {
+    "useWhen": [
+      "Grouping related content in a page section",
+      "Presenting a summary with a small set of actions",
+      "Splitting settings, metrics or records into scannable blocks"
+    ],
+    "avoidWhen": [
+      "The content is a single paragraph with no actions",
+      "A modal or edge panel is needed — use Dialog or Drawer",
+      "The whole card must be clickable — put a link or button inside instead"
+    ],
+    "alternatives": [
+      {
+        "id": "separator",
+        "reason": "Use Separator for a plain visual division without a surface."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Card",
+    "primitive": "@kavo-ui/primitives/card",
+    "source": "packages/react/src/components/card/card.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Surface with variant and padding context."
+    },
+    {
+      "name": "Header",
+      "required": false,
+      "description": "Groups the title and description."
+    },
+    {
+      "name": "Media",
+      "required": false,
+      "description": "Full-bleed image or video at the card edge."
+    },
+    {
+      "name": "Title",
+      "required": false,
+      "description": "Heading element with a configurable level."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Supporting paragraph under the title."
+    },
+    {
+      "name": "Content",
+      "required": false,
+      "description": "Main body content."
+    },
+    {
+      "name": "Footer",
+      "required": false,
+      "description": "Action row aligned to the end."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "card.heading",
+      "description": "Card.Title renders the requested heading level as a real heading element.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["card.heading"]
+    },
+    {
+      "id": "card.parts",
+      "description": "Every card part emits its stable data hook and class.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["card.parts"]
+    },
+    {
+      "id": "card.variants",
+      "description": "variant and padding are forwarded as data attributes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["card.variants"]
+    }
+  ],
+  "states": {
+    "appearance": [
+      "outline",
+      "elevated",
+      "ghost",
+      "padding-none",
+      "padding-sm",
+      "padding-md",
+      "padding-lg"
+    ],
+    "interaction": ["static"],
+    "data": ["with-media", "with-footer"]
+  },
+  "accessibility": {
+    "pattern": "container",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": false,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Use Card.Title to provide a real heading; do not encode the whole card as a link.",
+      "Decorative media uses empty alt text; meaningful media needs alt text."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "card.padding-sm",
+      "card.padding-md",
+      "card.padding-lg",
+      "card.gap",
+      "card.radius",
+      "color.surface",
+      "color.surface-raised",
+      "color.border-subtle",
+      "shadow.sm"
+    ],
+    "dataAttributes": [
+      "data-variant",
+      "data-padding",
+      "data-kavo-card",
+      "data-kavo-card-header",
+      "data-kavo-card-media",
+      "data-kavo-card-title",
+      "data-kavo-card-description",
+      "data-kavo-card-content",
+      "data-kavo-card-footer"
+    ]
+  },
+  "relationships": {
+    "related": ["separator", "empty"],
+    "composedWith": ["button"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/card/card.stories.tsx",
+    "stories": ["Default", "WithMedia", "Elevated", "Ghost", "Compact"],
+    "testFiles": [
+      "packages/primitives/src/card/contract.test.ts",
+      "packages/react/src/components/card/card.test.tsx",
+      "tests/browser/card.spec.ts"
+    ],
+    "tests": ["card.heading", "card.parts", "card.variants"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/card/light.png",
+          "packages/knowledge/evidence/visual/card/dark.png"
+        ],
+        "notes": "Surface, header, content and footer follow the 4px grid; light and dark surfaces are distinct; the primary action flips correctly in dark.",
+        "issues": []
+      }
+    ]
+  }
+}

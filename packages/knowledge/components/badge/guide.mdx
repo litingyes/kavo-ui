@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Badge" />
+
+# Badge
+
+`Badge` is a short, non-interactive status label. The text carries the meaning; the color only
+reinforces it.
+
+## Usage
+
+```tsx
+<Badge variant="success" dot>Operational</Badge>
+<Badge variant="danger">Outage</Badge>
+<Badge variant="neutral">12</Badge>
+```
+
+## Rules
+
+- Keep the label to a few words. Counts and short states work best.
+- The `dot` is decorative and `aria-hidden`; do not rely on the dot alone.
+- Pair status color with text such as "Degraded" or "Outage"; color is not the only signal.
+- Badges are not buttons. Use `Toggle` for pressed states and `Button` for actions.
+
+## Accessibility
+
+- The badge text is the accessible name.
+- `neutral`, `info`, `success`, `warning` and `danger` meet text contrast in both themes.
+- The long-label story is a stress case; truncation is the consumer's responsibility.

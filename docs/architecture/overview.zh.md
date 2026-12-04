@@ -8,7 +8,7 @@ Kavo 是一套 **Agent-native 的 Production-grade UI System**：
 - 页面由 Agent 可靠组合。
 - 组件知识不是文档附属品，而是可检索、可验证的核心产品能力。
 
-v0.1 pilot 交付 Button、Field、Input、Tabs、Dialog 与 confirmation pattern，验证了整套 Runtime + Knowledge + Verification 架构。当前主线是 Base UI Parity Program（Wave 0–6）：按 `packages/knowledge/parity/base-ui.json` 覆盖 Base UI 的 37 个组件与 4 个工具。
+v0.1 pilot 交付 Button、Field、Input、Tabs、Dialog 与 confirmation pattern，验证了整套 Runtime + Knowledge + Verification 架构。Base UI Parity Program（Wave 0–6）已闭环：按 `packages/knowledge/parity/base-ui.json` 覆盖 Base UI 的 37 个组件与 4 个工具；Wave 7 补齐 7 个 Kavo 自有应用层组件，并在台账 `extensions` 中登记。
 
 ## 2. 分层模型
 

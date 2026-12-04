@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "breadcrumb",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Breadcrumb",
+    "category": "navigation",
+    "summary": "A hierarchical trail back to the current page, with the current page marked.",
+    "tags": ["breadcrumb", "navigation", "hierarchy", "location"]
+  },
+  "intent": {
+    "useWhen": [
+      "The page sits two or more levels deep in a hierarchy",
+      "The user needs a fast way back to a parent collection",
+      "The current location benefits from context"
+    ],
+    "avoidWhen": [
+      "The app has only one level",
+      "The trail would duplicate the primary navigation",
+      "The page is a standalone utility screen with no parent"
+    ],
+    "alternatives": [
+      {
+        "id": "navigation-menu",
+        "reason": "Use NavigationMenu for the primary site sections."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Breadcrumb",
+    "primitive": "@kavo-ui/primitives/breadcrumb",
+    "source": "packages/react/src/components/breadcrumb/breadcrumb.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Named navigation landmark."
+    },
+    {
+      "name": "List",
+      "required": true,
+      "description": "Ordered list of ancestors and the current page."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "List item for one step."
+    },
+    {
+      "name": "Link",
+      "required": true,
+      "description": "Navigable ancestor link."
+    },
+    {
+      "name": "Page",
+      "required": true,
+      "description": "Current page, marked with aria-current."
+    },
+    {
+      "name": "Separator",
+      "required": false,
+      "description": "Decorative divider hidden from assistive technology."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "breadcrumb.nav",
+      "description": "The root is a named navigation landmark containing an ordered list.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["breadcrumb.nav"]
+    },
+    {
+      "id": "breadcrumb.current",
+      "description": "The current page is marked with aria-current=\"page\".",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["breadcrumb.current"]
+    },
+    {
+      "id": "breadcrumb.separator",
+      "description": "Separators are decorative and hidden from assistive technology.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["breadcrumb.separator"]
+    },
+    {
+      "id": "breadcrumb.links",
+      "description": "Ancestors render as links; the current page is not a link.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["breadcrumb.links"]
+    }
+  ],
+  "states": {
+    "appearance": ["default", "long-labels", "custom-separator"],
+    "interaction": ["hover", "focus-visible"],
+    "data": ["link", "current-page"]
+  },
+  "accessibility": {
+    "pattern": "breadcrumb",
+    "standards": [
+      {
+        "source": "apg",
+        "title": "WAI-ARIA APG Breadcrumb Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Moves between ancestor links; the current page is not focusable."
+      }
+    ],
+    "notes": [
+      "Give each Breadcrumb.Root a distinct label when more than one appears on a page.",
+      "The current page is a span with aria-current=\"page\", not a link.",
+      "Separators are aria-hidden and sit inside the item, not as extra list items."
+    ]
+  },
+  "design": {
+    "tokens": ["breadcrumb.gap", "color.text-secondary", "color.text-primary", "color.text-muted"],
+    "dataAttributes": [
+      "data-kavo-breadcrumb",
+      "data-kavo-breadcrumb-list",
+      "data-kavo-breadcrumb-item",
+      "data-kavo-breadcrumb-link",
+      "data-kavo-breadcrumb-page",
+      "data-kavo-breadcrumb-separator"
+    ]
+  },
+  "relationships": {
+    "related": ["navigation-menu", "pagination"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/breadcrumb/breadcrumb.stories.tsx",
+    "stories": ["Default", "CurrentOnly", "LongLabels", "CustomSeparator", "Rtl"],
+    "testFiles": [
+      "packages/primitives/src/breadcrumb/contract.test.ts",
+      "packages/react/src/components/breadcrumb/breadcrumb.test.tsx",
+      "tests/browser/breadcrumb.spec.ts"
+    ],
+    "tests": ["breadcrumb.nav", "breadcrumb.current", "breadcrumb.separator", "breadcrumb.links"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/breadcrumb/light.png",
+          "packages/knowledge/evidence/visual/breadcrumb/dark.png"
+        ],
+        "notes": "Trail, separators and current page are legible in both themes; the current page is visually distinct without becoming a link.",
+        "issues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+@layer kavo.components {
+  .kavo-table-container {
+    max-inline-size: 100%;
+    overflow: auto;
+  }
+
+  .kavo-table-container:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: var(--kavo-color-text-primary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-base);
+    line-height: var(--kavo-font-line-height-normal);
+    text-align: start;
+  }
+
+  .kavo-table-caption {
+    padding-block-end: var(--kavo-table-caption-gap);
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-xs);
+    text-align: start;
+  }
+
+  .kavo-table-header {
+    text-align: start;
+  }
+
+  .kavo-table-head {
+    block-size: var(--kavo-table-header-height);
+    padding-block: var(--kavo-table-cell-padding-block-md);
+    padding-inline: var(--kavo-table-cell-padding-inline);
+    border-block-end: 1px solid var(--kavo-color-border-subtle);
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-secondary);
+    font-size: var(--kavo-font-size-xs);
+    font-weight: var(--kavo-font-weight-medium);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .kavo-table-cell {
+    padding-block: var(--kavo-table-cell-padding-block-md);
+    padding-inline: var(--kavo-table-cell-padding-inline);
+    border-block-end: 1px solid var(--kavo-color-border-subtle);
+    color: var(--kavo-color-text-primary);
+    font-size: var(--kavo-font-size-base);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .kavo-table-footer .kavo-table-cell {
+    border-block-end: 0;
+    border-block-start: 1px solid var(--kavo-color-border-subtle);
+    color: var(--kavo-color-text-secondary);
+    font-weight: var(--kavo-font-weight-medium);
+  }
+
+  .kavo-table[data-density='sm'] .kavo-table-head,
+  .kavo-table[data-density='sm'] .kavo-table-cell {
+    padding-block: var(--kavo-table-cell-padding-block-sm);
+  }
+
+  .kavo-table[data-density='lg'] .kavo-table-head,
+  .kavo-table[data-density='lg'] .kavo-table-cell {
+    padding-block: var(--kavo-table-cell-padding-block-lg);
+  }
+
+  .kavo-table[data-striped] .kavo-table-body .kavo-table-row:nth-child(even) {
+    background: var(--kavo-color-surface-sunken);
+  }
+
+  .kavo-table-row[data-state='selected'] {
+    background: var(--kavo-color-selection);
+  }
+
+  .kavo-table[data-sticky-header] .kavo-table-head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--kavo-table-sticky-z);
+  }
+
+  [data-kavo-table-sort] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-space-1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--kavo-radius-xs);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--kavo-font-weight-medium);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  [data-kavo-table-sort]:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  [data-kavo-table-sort-indicator] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kavo-space-3);
+    block-size: var(--kavo-space-3);
+    font-size: var(--kavo-font-size-xs);
+  }
+
+  [data-kavo-table-sort-indicator]::before {
+    content: '\2195';
+    opacity: 0.45;
+  }
+
+  [data-kavo-table-sort][data-sort='ascending'] [data-kavo-table-sort-indicator]::before {
+    content: '\2191';
+    opacity: 1;
+  }
+
+  [data-kavo-table-sort][data-sort='descending'] [data-kavo-table-sort-indicator]::before {
+    content: '\2193';
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-table-head,
+    .kavo-table-cell {
+      border-color: CanvasText;
+    }
+
+    .kavo-table-head {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .kavo-table-row[data-state='selected'] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-kavo-table-sort]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

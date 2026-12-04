@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/pattern.schema.json",
+  "id": "data-table",
+  "kind": "pattern",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Data Table",
+    "summary": "A filtered, sortable, paginated table with row selection and an empty state.",
+    "tags": ["table", "filter", "sort", "pagination", "selection", "crud"]
+  },
+  "intent": {
+    "useWhen": [
+      "A record set needs filtering, sorting and paging in one view",
+      "Users select rows for a batch action",
+      "A CRUD list needs a complete, accessible default",
+      "The dataset is small enough to derive in the client"
+    ],
+    "avoidWhen": [
+      "The dataset is virtualized or server-paginated with unknown counts",
+      "The table is editable in place — use a grid pattern",
+      "A simple read-only list is enough — use Table alone",
+      "The data has no stable row identity"
+    ],
+    "alternatives": [
+      {
+        "id": "table",
+        "reason": "Use Table when sorting, filtering and paging are not needed."
+      }
+    ]
+  },
+  "requirements": {
+    "components": ["table", "pagination", "field", "input", "checkbox", "empty", "button"],
+    "tokens": ["table.cell-padding-inline", "pagination.gap"]
+  },
+  "structure": [
+    {
+      "part": "Field / Input",
+      "description": "Labelled filter that keeps focus while results update."
+    },
+    { "part": "Status output", "description": "Announces the visible range and selection count." },
+    { "part": "Table.Viewport", "description": "Named scroll region around the table." },
+    { "part": "Table.Root", "description": "Native table with a caption and four columns." },
+    {
+      "part": "Header checkbox",
+      "description": "Selects or clears every row on the current page."
+    },
+    {
+      "part": "Row checkbox",
+      "description": "Selects one row; the row uses data-state for styling."
+    },
+    {
+      "part": "Sortable headers",
+      "description": "Name and Role use controlled Table.Head sorting."
+    },
+    { "part": "Pagination", "description": "Page controls with previous/next and a current page." },
+    {
+      "part": "Empty",
+      "description": "Shown when the filter returns no rows; offers a clear action."
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "data-table.filter",
+      "description": "Filtering matches name, email and role, resets to page one, and keeps focus in the input.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.filter"]
+    },
+    {
+      "id": "data-table.sort",
+      "description": "Sorting a column preserves the filter and updates aria-sort.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.sort"]
+    },
+    {
+      "id": "data-table.pagination",
+      "description": "Paging moves through the filtered set and clamps the current page after filtering.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.pagination"]
+    },
+    {
+      "id": "data-table.selection",
+      "description": "Selecting all applies to the current page; selection survives paging and filtering.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.selection"]
+    },
+    {
+      "id": "data-table.empty",
+      "description": "A filter with no matches hides the table and pagination and shows the empty state with a clear action.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.empty"]
+    },
+    {
+      "id": "data-table.focus",
+      "description": "Filtering does not move focus out of the filter input.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["data-table.focus"]
+    }
+  ],
+  "responsive": {
+    "desktop": "Filter above the table; status, table, then pagination. The viewport scrolls horizontally when needed.",
+    "mobile": "The table scrolls inside its viewport; the filter and pagination remain full width and wrap."
+  },
+  "constraints": [
+    "Derive filtered, sorted and paged rows from the same source; do not keep three copies.",
+    "Reset to page one when the filter changes.",
+    "Clamp the current page when the filtered row count shrinks.",
+    "Use the header checkbox only for the visible page; never claim to select filtered-off rows.",
+    "Keep the status output outside the table so it is announced on every filter change.",
+    "Use the Empty component, not an empty table body, for the no-results state.",
+    "Use stable row identity (email or id) as the React key and selection key."
+  ],
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/table/data-table.stories.tsx",
+    "stories": ["DataTable"],
+    "testFiles": ["tests/browser/data-table.spec.ts"],
+    "tests": [
+      "data-table.filter",
+      "data-table.sort",
+      "data-table.pagination",
+      "data-table.selection",
+      "data-table.empty",
+      "data-table.focus"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

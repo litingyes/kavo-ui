@@ -1,0 +1,15 @@
+{
+  "component": "pagination",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/pagination/light.png",
+    "packages/knowledge/evidence/visual/pagination/dark.png"
+  ],
+  "notes": "Current page is a filled square; previous/next remain text controls; light and dark contrast is clear.",
+  "issues": []
+}

@@ -1,10 +1,9 @@
 # Kavo Roadmap
 
-## 当前主线 — Base UI Parity Program
+## 当前主线 — App Surfaces（Wave 7）
 
-目标：在组件场景上覆盖 Base UI 的 **37 个组件 + 4 个工具**，同时保持 Kavo 的契约层、原生优先与
-无 `asChild`/`render` prop 的 API。完整台账见 `packages/knowledge/parity/base-ui.json`，设计记录见
-[`docs/parity/base-ui.zh.md`](./parity/base-ui.zh.md)。
+Base UI Parity 已闭环（Wave 0–6）。Parity 解决的是交互原语；真实页面还需要卡片、状态标签、
+加载占位、空态、表格、分页和面包屑。Wave 7 补齐这一层，并先完成证据收口。
 
 | Wave | 内容                                                                                                                   | 状态   |
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -15,10 +14,13 @@
 | 4    | positioner/popup/hover kernel + Popover/Tooltip/PreviewCard                                                            | 已完成 |
 | 5    | Menu/ContextMenu/Menubar/Select/Combobox/Autocomplete/NavigationMenu（单值/过滤/子菜单基线；多选、异步等见台账排除项） | 已完成 |
 | 6    | Toast/Drawer（队列 update/promise/dedupe/pause、侧滑面板；swipe/snap 等见台账排除项）+ 终局审计                        | 已完成 |
+| 7    | Card/Badge/Skeleton/Empty/Table/Pagination/Breadcrumb + Data Table pattern + 证据收口                                  | 已完成 |
 
-验收：`pnpm kavo parity --strict` 为 0 planned / 0 partial；`pnpm kavo validate --trace` 全绿；所有组件
-保持 beta/experimental。`covered` 表示**范围内** parts/scenarios 已覆盖；被有意排除的 parts/scenarios
-逐条记录在 `excludedParts` / `excludedScenarios`，不静默略过。
+验收：`pnpm kavo parity --strict` 为 0 planned / 0 partial；`pnpm kavo validate --trace` 全绿；
+44 个组件全部 beta，2 个 pattern experimental；stable 仍需人工 VoiceOver 证据。`covered` 表示
+**范围内** parts/scenarios 已覆盖；被有意排除的 parts/scenarios 逐条记录在
+`excludedParts` / `excludedScenarios`，不静默略过；Base UI 之外的新组件登记在
+`extensions`，不计入 parity 覆盖数。
 
 ## v0.1 — 已完成（Pilot Slice）
 
@@ -35,14 +37,22 @@
 - 质量门槛：beta；stable 需要人工 VoiceOver 证据。
 - 验证：198 Vitest、230 Playwright（四项目）、31 个 axe 扫描、3 个 ARIA snapshot、46 个 must 行为 0 missing。
 
-## 后续 Pattern（Parity Program 之后）
+## 后续 Pattern（Wave 7 之后）
 
-Parity 组件是 Pattern 的前置条件。组件波次完成后按真实需求补：
+Wave 7 已交付 Data Table pattern，CRUD 的前置组件齐备。按真实需求补：
 
 - Settings Form。
-- CRUD / User Management（依赖 DataTable、Checkbox、Menu）。
+- CRUD / User Management（基于 Data Table pattern + Checkbox + Menu）。
 - 多步表单 / Onboarding。
 - Confirmation pattern 升级为 AlertDialog 的正式 recipe。
+
+## 后续技术波次（候选）
+
+- Command palette（Dialog + Combobox/Listbox + filter）。
+- DatePicker / Calendar（原生表格 + 键盘网格）。
+- Select/Combobox 多选与 chips、async 过滤（parity 排除项）。
+- Menu 顶层 hover、Drawer swipe/snap、Toast priority/limit。
+- 现有组件的视觉打磨与可用性观察项（需重拍并重新走查）。
 
 ## Agent Interface（Parity 中后期并行）
 

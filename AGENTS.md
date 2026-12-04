@@ -85,6 +85,7 @@ pnpm kavo parity --missing
 - **Accessibility is a gate, not a checkbox.** axe is necessary but not sufficient; keyboard, focus, ARIA snapshot, and manual evidence matter.
 - **Update the manifest with the code.** If a prop, state, data attribute, or behavior changes, update `component.json`, `guide.mdx`, stories, and tests in the same change.
 - **Update the parity ledger with the component.** Move the relevant entry in `packages/knowledge/parity/base-ui.json` from `planned` to `partial`/`covered`, record gaps and deliberate exclusions, and run `pnpm kavo parity`.
+- **Base UI scope vs Kavo extensions.** Components outside the Base UI snapshot go in the ledger's `extensions` array with a reason; `kavo parity` maps them by id, and `kavo validate` rejects any component that is unmapped.
 - **Do not hand-edit generated files.** `packages/knowledge/schema/*.schema.json`, `packages/tokens/dist/*`, and `packages/knowledge/dist/*` are generated. Change the source schema or token JSON instead.
 - **Do not use `asChild` or polymorphic APIs in v0.1.** Compose with explicit parts.
 - **Do not mark a component `stable` without manual VoiceOver evidence.**
@@ -112,7 +113,7 @@ pnpm kavo parity --missing
 5. Add the component to `packages/react/src/unstyled/index.ts` and `packages/react/src/index.ts`, and reference it from `packages/knowledge/components/<id>/component.json`.
 6. Add browser coverage under `tests/browser/` and a `styleCases` entry in
    `tests/browser/style-contract.ts` (the visual contract fails when a manifest has no entry).
-7. Update the matching entry in `packages/knowledge/parity/base-ui.json` (status, parts, scenarios, gaps).
+7. Update the matching entry in `packages/knowledge/parity/base-ui.json` (status, parts, scenarios, gaps); if the component is outside the Base UI snapshot, add an `extensions` entry with a reason instead.
 8. Set `verification.visual: true`, add a visual review record when one exists, then run
    `pnpm kavo validate --trace` and `pnpm kavo parity`.
 

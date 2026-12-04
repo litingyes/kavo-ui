@@ -1,0 +1,97 @@
+@layer kavo.components {
+  .kavo-pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kavo-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kavo-pagination-item {
+    display: flex;
+  }
+
+  .kavo-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--kavo-control-height-md);
+    block-size: var(--kavo-control-height-md);
+    padding-inline: var(--kavo-pagination-padding-inline);
+    border: 1px solid transparent;
+    border-radius: var(--kavo-pagination-radius);
+    background: transparent;
+    color: var(--kavo-color-text-secondary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-sm);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kavo-pagination-link:hover:not([data-current]):not([data-disabled]) {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-primary);
+  }
+
+  .kavo-pagination-link:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-pagination-link[data-current] {
+    background: var(--kavo-color-action-primary);
+    color: var(--kavo-color-text-on-action);
+    cursor: default;
+  }
+
+  .kavo-pagination-link[data-disabled] {
+    color: var(--kavo-color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .kavo-pagination[data-size='sm'] .kavo-pagination-link {
+    min-inline-size: var(--kavo-control-height-sm);
+    block-size: var(--kavo-control-height-sm);
+    font-size: var(--kavo-font-size-xs);
+  }
+
+  .kavo-pagination[data-size='lg'] .kavo-pagination-link {
+    min-inline-size: var(--kavo-control-height-lg);
+    block-size: var(--kavo-control-height-lg);
+    font-size: var(--kavo-font-size-base);
+  }
+
+  .kavo-pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--kavo-control-height-md);
+    block-size: var(--kavo-control-height-md);
+    color: var(--kavo-color-text-muted);
+    user-select: none;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-pagination-link {
+      color: LinkText;
+    }
+
+    .kavo-pagination-link[data-current] {
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    .kavo-pagination-link[data-disabled] {
+      color: GrayText;
+    }
+
+    .kavo-pagination-link:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

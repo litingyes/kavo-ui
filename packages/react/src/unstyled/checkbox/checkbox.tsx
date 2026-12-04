@@ -155,6 +155,9 @@ export const CheckboxRoot = React.forwardRef<HTMLSpanElement, CheckboxRootProps>
       id,
       inputRef,
       children,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
       ...props
     },
     ref,
@@ -238,6 +241,9 @@ export const CheckboxRoot = React.forwardRef<HTMLSpanElement, CheckboxRootProps>
             ref={mergedInputRef}
             id={inputId}
             {...getCheckboxInputProps(state)}
+            {...(ariaLabel === undefined ? {} : { 'aria-label': ariaLabel })}
+            {...(ariaLabelledBy === undefined ? {} : { 'aria-labelledby': ariaLabelledBy })}
+            {...(ariaDescribedBy === undefined ? {} : { 'aria-describedby': ariaDescribedBy })}
             name={resolvedName}
             value={value || undefined}
             checked={checked}

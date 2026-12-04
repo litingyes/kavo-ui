@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "skeleton",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Skeleton",
+    "category": "feedback",
+    "summary": "A non-interactive placeholder shown while content loads.",
+    "tags": ["loading", "placeholder", "shimmer", "feedback"]
+  },
+  "intent": {
+    "useWhen": [
+      "Preserving layout while a first load completes",
+      "Showing the shape of text, avatars or media before data arrives",
+      "Avoiding a layout jump between loading and loaded states"
+    ],
+    "avoidWhen": [
+      "The wait is shorter than a frame or two — render nothing instead",
+      "The operation needs progress feedback — use Progress",
+      "The skeleton would replace a control the user needs immediately"
+    ],
+    "alternatives": [
+      {
+        "id": "progress",
+        "reason": "Use Progress when the operation has measurable progress."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Skeleton",
+    "primitive": "@kavo-ui/primitives/skeleton",
+    "source": "packages/react/src/components/skeleton/skeleton.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Hidden placeholder shape with a variant."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "skeleton.hidden",
+      "description": "The skeleton is hidden from assistive technology.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["skeleton.hidden"]
+    },
+    {
+      "id": "skeleton.variants",
+      "description": "Text, circle and rect variants expose their data attribute.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["skeleton.variants"]
+    },
+    {
+      "id": "skeleton.reduced-motion",
+      "description": "The pulse animation stops under prefers-reduced-motion.",
+      "source": "wcag",
+      "level": "should",
+      "testIds": ["skeleton.reduced-motion"]
+    }
+  ],
+  "states": {
+    "appearance": ["text", "circle", "rect"],
+    "interaction": ["static", "pulsing"],
+    "data": ["custom-width", "custom-height"]
+  },
+  "accessibility": {
+    "pattern": "loading placeholder",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": false,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Wrap skeletons in a role=\"status\" region with readable loading text.",
+      "The skeleton itself is always aria-hidden; do not put content inside it."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "skeleton.height-text",
+      "skeleton.height-rect",
+      "skeleton.size-circle",
+      "skeleton.radius",
+      "skeleton.duration",
+      "color.border-subtle"
+    ],
+    "dataAttributes": ["data-variant", "data-kavo-skeleton"]
+  },
+  "relationships": {
+    "related": ["progress", "empty"],
+    "composedWith": ["card"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/skeleton/skeleton.stories.tsx",
+    "stories": ["Text", "Circle", "Rect", "Lines"],
+    "testFiles": [
+      "packages/primitives/src/skeleton/contract.test.ts",
+      "packages/react/src/components/skeleton/skeleton.test.tsx",
+      "tests/browser/skeleton.spec.ts"
+    ],
+    "tests": ["skeleton.hidden", "skeleton.variants", "skeleton.reduced-motion"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/skeleton/light.png",
+          "packages/knowledge/evidence/visual/skeleton/dark.png"
+        ],
+        "notes": "Placeholder lines are visible in both themes; no native controls; reduced motion is covered by the browser test.",
+        "issues": []
+      }
+    ]
+  }
+}

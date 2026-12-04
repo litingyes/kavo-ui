@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "badge",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Badge",
+    "category": "data-display",
+    "summary": "A compact status label for state, counts or categories.",
+    "tags": ["status", "label", "count", "pill"]
+  },
+  "intent": {
+    "useWhen": [
+      "Showing a short status such as Active, Degraded or Archived",
+      "Showing a count next to a navigation item",
+      "Labeling a category inside a table or card"
+    ],
+    "avoidWhen": [
+      "The label is a primary action — use Button",
+      "The text needs to wrap over multiple lines — use a Callout or paragraph",
+      "The status is the only way to convey meaning; pair it with text"
+    ],
+    "alternatives": [
+      {
+        "id": "toggle",
+        "reason": "Use Toggle when the label is an interactive pressed state."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Badge",
+    "primitive": "@kavo-ui/primitives/badge",
+    "source": "packages/react/src/components/badge/badge.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Inline status label with variant and size."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "badge.accessible-text",
+      "description": "The badge text is exposed as its accessible name.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["badge.accessible-text"]
+    },
+    {
+      "id": "badge.dot",
+      "description": "The decorative dot is hidden from assistive technology.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["badge.dot"]
+    },
+    {
+      "id": "badge.variants",
+      "description": "variant and size are forwarded as data attributes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["badge.variants"]
+    }
+  ],
+  "states": {
+    "appearance": ["neutral", "info", "success", "warning", "danger", "sm", "md"],
+    "interaction": ["static"],
+    "data": ["dot", "count"]
+  },
+  "accessibility": {
+    "pattern": "status label",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "The text carries the status; the dot is decorative and aria-hidden.",
+      "Do not use color alone to distinguish variants; the label must say what the state means."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "badge.height-sm",
+      "badge.height-md",
+      "badge.padding-inline-sm",
+      "badge.padding-inline-md",
+      "badge.gap",
+      "badge.radius",
+      "badge.dot",
+      "color.surface-sunken",
+      "color.text-secondary",
+      "color.selection",
+      "color.selection-text",
+      "color.success-surface",
+      "color.success-text-strong",
+      "color.warning-surface",
+      "color.warning-text-strong",
+      "color.danger-surface",
+      "color.danger-text-strong"
+    ],
+    "dataAttributes": ["data-variant", "data-size", "data-kavo-badge", "data-kavo-badge-dot"]
+  },
+  "relationships": {
+    "related": ["table", "card"],
+    "composedWith": []
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/badge/badge.stories.tsx",
+    "stories": ["Variants", "Sizes", "Dot", "Count", "Long"],
+    "testFiles": [
+      "packages/primitives/src/badge/contract.test.ts",
+      "packages/react/src/components/badge/badge.test.tsx",
+      "tests/browser/badge.spec.ts"
+    ],
+    "tests": ["badge.accessible-text", "badge.dot", "badge.variants"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/badge/light.png",
+          "packages/knowledge/evidence/visual/badge/dark.png"
+        ],
+        "notes": "All five variants keep readable text; dark info uses a saturated cobalt surface; pill geometry is consistent.",
+        "issues": []
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "id": "navigation-menu",
   "kind": "component",
   "version": "0.1.0",
-  "status": "experimental",
+  "status": "beta",
   "identity": {
     "name": "Navigation Menu",
     "category": "navigation",
@@ -174,7 +174,7 @@
       "navigation-menu.styles"
     ],
     "a11y": {
-      "axe": false,
+      "axe": true,
       "manual": []
     },
     "visual": true,

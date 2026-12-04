@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Table" />
+
+# Table
+
+`Table` is a native table for structured records. It keeps native table semantics and adds a scroll
+viewport, density, striped rows, selection styling and controlled sortable headers.
+
+## Structure
+
+```tsx
+<Table.Viewport label="Team members">
+  <Table.Root>
+    <Table.Caption>Team members</Table.Caption>
+    <Table.Header>
+      <Table.Row>
+        <Table.Head>Name</Table.Head>
+        <Table.Head>Role</Table.Head>
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Ada Lovelace</Table.Cell>
+        <Table.Cell>Owner</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table.Root>
+</Table.Viewport>
+```
+
+## Sorting
+
+Sorting is controlled and presentational:
+
+```tsx
+<Table.Head sort={sort === 'ascending' ? 'ascending' : undefined} onSortChange={setSort}>
+  Name
+</Table.Head>
+```
+
+- The header writes `aria-sort` and renders a native button.
+- `onSortChange` receives the next direction (`ascending` or `descending`).
+- The consumer owns the row order. Sorting belongs in the consumer or a data-table recipe.
+
+## Rules
+
+- Use a `Caption` or `aria-label` to name the table.
+- Wrap a table that can overflow in `Table.Viewport` with a label; it becomes a focusable region.
+- Use `scope="row"` on row headers.
+- Selection is visual (`selected`); the checkbox in the row carries the accessible state.
+- Do not use `role="grid"` unless the table is editable and needs grid keyboard behavior.
+- Keep `stickyHeader` for long, scrollable tables; it is not needed for short lists.
+
+## Accessibility
+
+- Native table, row, columnheader and cell roles remain intact.
+- Sort buttons are native buttons; Enter and Space activate them.
+- The viewport is keyboard scrollable because it is a labelled region with `tabindex="0"`.

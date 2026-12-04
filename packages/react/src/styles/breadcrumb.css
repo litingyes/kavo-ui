@@ -1,0 +1,70 @@
+@layer kavo.components {
+  .kavo-breadcrumb {
+    color: var(--kavo-color-text-secondary);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-sm);
+  }
+
+  .kavo-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kavo-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kavo-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kavo-breadcrumb-gap);
+    min-inline-size: 0;
+  }
+
+  .kavo-breadcrumb-link {
+    overflow: hidden;
+    color: var(--kavo-color-text-secondary);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kavo-breadcrumb-link:hover {
+    color: var(--kavo-color-text-primary);
+    text-decoration: underline;
+  }
+
+  .kavo-breadcrumb-link:focus-visible {
+    outline: 2px solid var(--kavo-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .kavo-breadcrumb-page {
+    overflow: hidden;
+    color: var(--kavo-color-text-primary);
+    font-weight: var(--kavo-font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kavo-breadcrumb-separator {
+    color: var(--kavo-color-text-muted);
+    user-select: none;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-breadcrumb-link {
+      color: LinkText;
+    }
+
+    .kavo-breadcrumb-page,
+    .kavo-breadcrumb-separator {
+      color: CanvasText;
+    }
+
+    .kavo-breadcrumb-link:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

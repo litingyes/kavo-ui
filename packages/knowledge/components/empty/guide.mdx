@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Empty" />
+
+# Empty
+
+`Empty` gives a list, table or page a clear message when there is nothing to show. It is not a
+loading state.
+
+## Usage
+
+```tsx
+<Empty.Root>
+  <Empty.Media>
+    <SearchIcon aria-hidden="true" />
+  </Empty.Media>
+  <Empty.Title>No projects found</Empty.Title>
+  <Empty.Description>Try a different search, or create a project.</Empty.Description>
+  <Empty.Actions>
+    <Button variant="ghost">Clear search</Button>
+    <Button>New project</Button>
+  </Empty.Actions>
+</Empty.Root>
+```
+
+## Rules
+
+- Always render a title. It names the empty state.
+- Explain why it is empty and what the user can do next.
+- Use `announce` only when the empty state is the result of an in-page change, such as a filter.
+- Media is decorative and hidden from assistive technology.
+- Use `Skeleton` or `Progress` while loading; do not show an empty state before the request settles.
+
+## Accessibility
+
+- With `announce`, the root becomes `role="status"` and announces its text when it appears.
+- Without `announce`, the state is static content; screen reader users read it in document order.

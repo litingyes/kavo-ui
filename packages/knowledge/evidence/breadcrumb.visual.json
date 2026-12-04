@@ -1,0 +1,15 @@
+{
+  "component": "breadcrumb",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/breadcrumb/light.png",
+    "packages/knowledge/evidence/visual/breadcrumb/dark.png"
+  ],
+  "notes": "Trail, separators and current page are legible in both themes; the current page is visually distinct without becoming a link.",
+  "issues": []
+}

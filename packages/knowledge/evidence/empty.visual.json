@@ -1,0 +1,15 @@
+{
+  "component": "empty",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/empty/light.png",
+    "packages/knowledge/evidence/visual/empty/dark.png"
+  ],
+  "notes": "Icon, title, description and action row are centered; dark theme maintains contrast and hierarchy.",
+  "issues": []
+}

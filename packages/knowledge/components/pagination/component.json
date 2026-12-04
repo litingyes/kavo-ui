@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "pagination",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Pagination",
+    "category": "navigation",
+    "summary": "Page navigation for a long result set, with a current page and previous/next affordances.",
+    "tags": ["pagination", "pages", "navigation", "results"]
+  },
+  "intent": {
+    "useWhen": [
+      "A result set is too long for one page",
+      "The user needs to jump between known page numbers",
+      "The list is ordered and page position matters"
+    ],
+    "avoidWhen": [
+      "The list is short enough to scan — render it in full",
+      "The content is a feed with infinite scroll semantics",
+      "The page count is unknown and unbounded"
+    ],
+    "alternatives": [
+      {
+        "id": "table",
+        "reason": "Use Table when the records need columns and sorting rather than pages."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Pagination",
+    "primitive": "@kavo-ui/primitives/pagination",
+    "source": "packages/react/src/components/pagination/pagination.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Named navigation landmark with a size."
+    },
+    {
+      "name": "List",
+      "required": true,
+      "description": "Ordered list of page items."
+    },
+    {
+      "name": "Item",
+      "required": true,
+      "description": "List item wrapper."
+    },
+    {
+      "name": "Link",
+      "required": true,
+      "description": "Page control: anchor, button or current-page span."
+    },
+    {
+      "name": "Ellipsis",
+      "required": false,
+      "description": "Decorative overflow marker hidden from assistive technology."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "pagination.nav",
+      "description": "The root is a named navigation landmark.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["pagination.nav"]
+    },
+    {
+      "id": "pagination.current",
+      "description": "The current page is an aria-current span, not a focusable control.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["pagination.current"]
+    },
+    {
+      "id": "pagination.ellipsis",
+      "description": "The overflow marker is hidden from assistive technology.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["pagination.ellipsis"]
+    },
+    {
+      "id": "pagination.disabled",
+      "description": "A disabled page control is a disabled button and cannot activate.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["pagination.disabled"]
+    },
+    {
+      "id": "pagination.links",
+      "description": "href renders an anchor; no href renders a button.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["pagination.links"]
+    },
+    {
+      "id": "pagination.sizes",
+      "description": "The size is forwarded to the navigation for its controls.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["pagination.sizes"]
+    }
+  ],
+  "states": {
+    "appearance": ["sm", "md", "lg"],
+    "interaction": ["current", "hover", "focus-visible", "disabled"],
+    "data": ["href", "button", "ellipsis"]
+  },
+  "accessibility": {
+    "pattern": "navigation",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Moves between page controls; disabled controls are skipped."
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Activates the focused page control."
+      }
+    ],
+    "notes": [
+      "Give each Pagination.Root a distinct label when more than one appears on a page.",
+      "Use aria-label on previous/next controls when their visible text is an icon or a generic word.",
+      "The current page is a span with aria-current=\"page\" and is not focusable."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "pagination.gap",
+      "pagination.padding-inline",
+      "pagination.radius",
+      "control.height-sm",
+      "control.height-md",
+      "control.height-lg",
+      "color.action-primary",
+      "color.text-on-action",
+      "color.text-secondary",
+      "color.text-muted",
+      "color.surface-sunken"
+    ],
+    "dataAttributes": [
+      "data-size",
+      "data-current",
+      "data-disabled",
+      "data-kavo-pagination",
+      "data-kavo-pagination-list",
+      "data-kavo-pagination-item",
+      "data-kavo-pagination-link",
+      "data-kavo-pagination-ellipsis"
+    ]
+  },
+  "relationships": {
+    "related": ["table", "breadcrumb"],
+    "composedWith": ["table"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/pagination/pagination.stories.tsx",
+    "stories": ["Default", "Ellipsis", "PreviousNext", "Sizes", "Links", "Rtl"],
+    "testFiles": [
+      "packages/primitives/src/pagination/contract.test.ts",
+      "packages/react/src/components/pagination/pagination.test.tsx",
+      "tests/browser/pagination.spec.ts"
+    ],
+    "tests": [
+      "pagination.nav",
+      "pagination.current",
+      "pagination.ellipsis",
+      "pagination.disabled",
+      "pagination.links",
+      "pagination.sizes"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/pagination/light.png",
+          "packages/knowledge/evidence/visual/pagination/dark.png"
+        ],
+        "notes": "Current page is a filled square; previous/next remain text controls; light and dark contrast is clear.",
+        "issues": []
+      }
+    ]
+  }
+}

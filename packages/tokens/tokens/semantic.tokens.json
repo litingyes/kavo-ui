@@ -27,12 +27,15 @@
     "danger": { "$value": "{color.red.500}" },
     "danger-hover": { "$value": "{color.red.600}" },
     "danger-text": { "$value": "{color.red.500}" },
+    "danger-text-strong": { "$value": "{color.red.700}" },
     "danger-surface": { "$value": "{color.red.50}" },
     "success": { "$value": "{color.green.500}" },
     "success-text": { "$value": "{color.green.600}" },
+    "success-text-strong": { "$value": "{color.green.700}" },
     "success-surface": { "$value": "{color.green.50}" },
     "warning": { "$value": "{color.amber.500}" },
     "warning-text": { "$value": "{color.amber.600}" },
+    "warning-text-strong": { "$value": "{color.amber.700}" },
     "warning-surface": { "$value": "{color.amber.50}" },
     "scrim": { "$value": "oklch(0.16 0.01 255 / 0.48)" }
   }

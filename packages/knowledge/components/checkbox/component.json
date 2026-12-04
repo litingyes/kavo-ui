@@ -65,6 +65,13 @@
       "testIds": ["checkbox.toggle", "checkbox.indeterminate"]
     },
     {
+      "id": "checkbox.accessible-name",
+      "description": "aria-label, aria-labelledby and aria-describedby are forwarded to the native checkbox input.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["checkbox.accessible-name"]
+    },
+    {
       "id": "checkbox.keyboard",
       "description": "Space toggles the focused checkbox through native behavior.",
       "source": "html",
@@ -212,7 +219,8 @@
       "checkbox.field",
       "checkbox.form",
       "checkbox.group-values",
-      "checkbox.group-parent"
+      "checkbox.group-parent",
+      "checkbox.accessible-name"
     ],
     "a11y": {
       "axe": true,

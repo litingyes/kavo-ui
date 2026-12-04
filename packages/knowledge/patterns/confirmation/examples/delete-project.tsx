@@ -1,7 +1,13 @@
-import { Button, Dialog } from '@kavo-ui/react';
+import { Dialog } from '@kavo-ui/react';
 import { useRef } from 'react';
 
-export function DeleteProjectConfirmation(): React.ReactElement {
+export interface DeleteProjectConfirmationProps {
+  onConfirm?: () => void;
+}
+
+export function DeleteProjectConfirmation({
+  onConfirm,
+}: DeleteProjectConfirmationProps = {}): React.ReactElement {
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   return (
@@ -18,7 +24,9 @@ export function DeleteProjectConfirmation(): React.ReactElement {
           </Dialog.Header>
           <Dialog.Footer>
             <Dialog.Close ref={cancelRef}>Cancel</Dialog.Close>
-            <Button variant="destructive">Delete project</Button>
+            <Dialog.Close variant="destructive" onClick={onConfirm}>
+              Delete project
+            </Dialog.Close>
           </Dialog.Footer>
         </Dialog.Content>
       </Dialog.Portal>

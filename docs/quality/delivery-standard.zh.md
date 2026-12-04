@@ -12,7 +12,7 @@
 | Beta         | Experimental + 自动视觉契约全绿（VD-1–VD-10）+ `verification.visual: true`       | `pnpm test`、`pnpm test:browser`、`kavo validate`               |
 | Stable       | Beta + 模型视觉走查 `pass`（`verification.visualReview`）+ 人工 VoiceOver `pass` | `packages/knowledge/evidence/`                                  |
 
-当前 37 个组件全部为 beta/experimental；没有组件标记 stable。
+当前 44 个组件全部为 beta；2 个 pattern 为 experimental；没有组件标记 stable。
 
 ## 2. 视觉交付标准（VD）
 
@@ -61,7 +61,7 @@
 
 `tests/browser/style.spec.ts`（`pnpm test:browser`，Chromium/Firefox/WebKit/mobile-webkit）：
 
-- 37 个组件 × light/dark：根部件可见 + 组件专属的几何/排版 token 断言。
+- 44 个组件 × light/dark：根部件可见 + 组件专属的几何/排版 token 断言。
 - 原生 checkbox/radio/switch 输入必须 `opacity:0` 且 `position:absolute`。
 - 键盘焦点环：button/checkbox/radio/switch/input/select/tabs。
 - 浮层表面：light 与 dark 背景必须不同且非透明。
@@ -76,7 +76,7 @@ token 期望值通过探针元素在同页解析，不硬编码 `oklch` 字符�
 VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts
 ```
 
-- 仅 Chromium；37 个组件 × light/dark。
+- 仅 Chromium；44 个组件 × light/dark。
 - 基线写入 `tests/browser/__screenshots__/`，该目录已 gitignore。
 - 进 CI 的是 computed-style 契约，不是像素快照；跨平台渲染差异不阻塞合并。
 
@@ -92,8 +92,9 @@ pnpm build-storybook:test
 PLAYWRIGHT_STATIC=1 pnpm visual:capture
 ```
 
-- 37 个组件 × light/dark，1280×720，Chromium；story 来自 `tests/browser/style-contract.ts`。
+- 44 个组件 × light/dark，1280×720，Chromium；story 来自 `tests/browser/style-contract.ts`。
 - 输出到 `packages/knowledge/evidence/visual/<component>/<theme>.png`；截图随记录一起提交。
+- 只重拍新组件时用 `CAPTURE_COMPONENTS=card,table`，避免覆盖旧截图而让既有 review 失效。
 - 只有 `CAPTURE=1` 时 `capture.spec.ts` 才运行，常规 `pnpm test:browser` 会跳过。
 
 ### 5.2 走查清单

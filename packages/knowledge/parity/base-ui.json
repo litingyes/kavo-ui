@@ -1810,7 +1810,43 @@
       "implementation": ""
     }
   ],
-  "extensions": [],
+  "extensions": [
+    {
+      "id": "badge",
+      "name": "Badge",
+      "reason": "Kavo-specific status label; Base UI 1.9.0 has no badge primitive."
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "reason": "Kavo-specific page chrome; Base UI 1.9.0 has no breadcrumb primitive."
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "reason": "Kavo-specific page surface; Base UI 1.9.0 has no card primitive."
+    },
+    {
+      "id": "empty",
+      "name": "Empty",
+      "reason": "Kavo-specific empty-state composition; Base UI 1.9.0 has no empty-state primitive."
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "reason": "Kavo-specific page navigation; Base UI 1.9.0 has no pagination primitive."
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "reason": "Kavo-specific loading placeholder; Base UI 1.9.0 has no skeleton primitive."
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "reason": "Kavo-specific native table surface; Base UI 1.9.0 has no table primitive."
+    }
+  ],
   "exclusions": [
     {
       "scope": "all components",

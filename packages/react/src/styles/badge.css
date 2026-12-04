@@ -1,0 +1,62 @@
+@layer kavo.components {
+  .kavo-badge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--kavo-badge-gap);
+    block-size: var(--kavo-badge-height-md);
+    padding-inline: var(--kavo-badge-padding-inline-md);
+    border: 1px solid transparent;
+    border-radius: var(--kavo-badge-radius);
+    font-family: var(--kavo-font-family-sans);
+    font-size: var(--kavo-font-size-xs);
+    font-weight: var(--kavo-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .kavo-badge[data-size='sm'] {
+    block-size: var(--kavo-badge-height-sm);
+    padding-inline: var(--kavo-badge-padding-inline-sm);
+  }
+
+  .kavo-badge[data-variant='neutral'] {
+    background: var(--kavo-color-surface-sunken);
+    color: var(--kavo-color-text-secondary);
+  }
+
+  .kavo-badge[data-variant='info'] {
+    background: var(--kavo-color-selection);
+    color: var(--kavo-color-selection-text);
+  }
+
+  .kavo-badge[data-variant='success'] {
+    background: var(--kavo-color-success-surface);
+    color: var(--kavo-color-success-text-strong);
+  }
+
+  .kavo-badge[data-variant='warning'] {
+    background: var(--kavo-color-warning-surface);
+    color: var(--kavo-color-warning-text-strong);
+  }
+
+  .kavo-badge[data-variant='danger'] {
+    background: var(--kavo-color-danger-surface);
+    color: var(--kavo-color-danger-text-strong);
+  }
+
+  .kavo-badge [data-kavo-badge-dot] {
+    flex: 0 0 auto;
+    inline-size: var(--kavo-badge-dot);
+    block-size: var(--kavo-badge-dot);
+    border-radius: var(--kavo-radius-full);
+    background: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    .kavo-badge {
+      border-color: CanvasText;
+    }
+  }
+}

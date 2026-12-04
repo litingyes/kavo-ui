@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Card" />
+
+# Card
+
+`Card` is a bounded surface for grouping related content. It is static: a card is not a link or
+button. When the whole card needs to be clickable, put a real `Button` or link inside it.
+
+## Structure
+
+```tsx
+<Card.Root>
+  <Card.Header>
+    <Card.Title>Deploy preview</Card.Title>
+    <Card.Description>Every push to main creates a preview environment.</Card.Description>
+  </Card.Header>
+  <Card.Content>Previews are deleted after seven days of inactivity.</Card.Content>
+  <Card.Footer>
+    <Button variant="ghost">Configure</Button>
+    <Button>Deploy now</Button>
+  </Card.Footer>
+</Card.Root>
+```
+
+## Rules
+
+- Use `Card.Title` with a `level` that fits the page outline (default `3`).
+- Decorative media uses `alt=""`; meaningful media needs alt text.
+- `Card.Media` is full-bleed. Place it first or last; middle media breaks the inner rhythm.
+- Use `padding="none"` only when the content manages its own padding, such as a full-bleed image.
+- Do not put `onClick` on `Card.Root`; use a button or link inside the card.
+
+## Accessibility
+
+- The title is a real heading element, not styled text.
+- The card has no landmark role; do not turn it into a `section` without a heading relationship.
+- Keyboard users interact with the controls inside the card, not the card itself.

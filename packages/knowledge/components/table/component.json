@@ -1,0 +1,280 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "table",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Table",
+    "category": "data-display",
+    "summary": "A native table for scanning structured records, with sortable headers and a scroll viewport.",
+    "tags": ["table", "data", "sort", "rows", "columns"]
+  },
+  "intent": {
+    "useWhen": [
+      "Comparing records across the same columns",
+      "Showing a list of people, projects, invoices or audit events",
+      "The data has meaningful row and column relationships"
+    ],
+    "avoidWhen": [
+      "The content is a simple two-column key/value list — use a description list or cards",
+      "The layout is for page structure — use CSS grid",
+      "The interaction needs editable cells — use a grid pattern instead"
+    ],
+    "alternatives": [
+      {
+        "id": "card",
+        "reason": "Use Cards when each record is a rich, independent summary."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Table",
+    "primitive": "@kavo-ui/primitives/table",
+    "source": "packages/react/src/components/table/table.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Viewport",
+      "required": false,
+      "description": "Scroll container that gives the table a named region and keyboard access."
+    },
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Native table element with density, striped and sticky-header state."
+    },
+    {
+      "name": "Caption",
+      "required": false,
+      "description": "Names the table and is announced by screen readers."
+    },
+    {
+      "name": "Header",
+      "required": true,
+      "description": "Column header row group."
+    },
+    {
+      "name": "Body",
+      "required": true,
+      "description": "Record row group."
+    },
+    {
+      "name": "Footer",
+      "required": false,
+      "description": "Totals or summary row group."
+    },
+    {
+      "name": "Row",
+      "required": true,
+      "description": "Native table row with optional selected state."
+    },
+    {
+      "name": "Head",
+      "required": true,
+      "description": "Column or row header; sortable headers use a native button."
+    },
+    {
+      "name": "Cell",
+      "required": true,
+      "description": "Native data cell."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "table.native-semantics",
+      "description": "The table keeps native table, row, columnheader and cell semantics.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["table.native-semantics"]
+    },
+    {
+      "id": "table.sort",
+      "description": "Sortable headers expose aria-sort and call onSortChange with the next direction.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["table.sort"]
+    },
+    {
+      "id": "table.sort-keyboard",
+      "description": "Sort buttons are native buttons and activate with Enter and Space.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["table.sort-keyboard"]
+    },
+    {
+      "id": "table.viewport",
+      "description": "The scroll viewport is a labelled, focusable region.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["table.viewport"]
+    },
+    {
+      "id": "table.selection",
+      "description": "Selected rows expose data-state without inventing aria-selected on a table row.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["table.selection"]
+    },
+    {
+      "id": "table.density",
+      "description": "Density and striped state are forwarded as data attributes.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["table.density"]
+    },
+    {
+      "id": "table.sticky-header",
+      "description": "stickyHeader keeps the header visible while the viewport scrolls.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["table.sticky-header"]
+    },
+    {
+      "id": "table.caption",
+      "description": "A caption names the table for assistive technology.",
+      "source": "html",
+      "level": "should",
+      "testIds": ["table.caption"]
+    }
+  ],
+  "states": {
+    "appearance": ["density-sm", "density-md", "density-lg", "striped", "selected"],
+    "interaction": ["sort-none", "sort-ascending", "sort-descending", "focus-visible", "hover"],
+    "data": ["sticky-header", "empty"]
+  },
+  "accessibility": {
+    "pattern": "table",
+    "standards": [
+      {
+        "source": "apg",
+        "title": "WAI-ARIA APG Table Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/table/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": true,
+    "keyboard": [
+      {
+        "key": "Tab",
+        "action": "Moves into the scroll viewport, then to sort buttons."
+      },
+      {
+        "key": "Enter / Space",
+        "action": "Activates a sort button."
+      }
+    ],
+    "notes": [
+      "Use a Caption or aria-label to name the table.",
+      "Wrap a table that can overflow in Table.Viewport with a label so keyboard users can scroll it.",
+      "Sorting is controlled: the consumer owns row order; the header only reports direction.",
+      "Do not add role=\"grid\" or aria-selected to table rows; selection is conveyed by the row checkbox."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "table.cell-padding-block-sm",
+      "table.cell-padding-block-md",
+      "table.cell-padding-block-lg",
+      "table.cell-padding-inline",
+      "table.header-height",
+      "table.caption-gap",
+      "table.sticky-z",
+      "color.surface-sunken",
+      "color.border-subtle",
+      "color.selection",
+      "color.text-primary",
+      "color.text-secondary"
+    ],
+    "dataAttributes": [
+      "data-density",
+      "data-striped",
+      "data-sticky-header",
+      "data-state",
+      "data-kavo-table-viewport",
+      "data-kavo-table",
+      "data-kavo-table-caption",
+      "data-kavo-table-header",
+      "data-kavo-table-body",
+      "data-kavo-table-footer",
+      "data-kavo-table-row",
+      "data-kavo-table-head",
+      "data-kavo-table-cell",
+      "data-kavo-table-sort",
+      "data-kavo-table-sort-indicator"
+    ]
+  },
+  "relationships": {
+    "related": ["pagination", "checkbox", "empty", "badge"],
+    "composedWith": ["checkbox", "empty", "pagination"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/table/table.stories.tsx",
+    "stories": [
+      "Default",
+      "Sortable",
+      "Striped",
+      "Dense",
+      "StickyHeader",
+      "Selected",
+      "EmptyState"
+    ],
+    "testFiles": [
+      "packages/primitives/src/table/contract.test.ts",
+      "packages/react/src/components/table/table.test.tsx",
+      "tests/browser/table.spec.ts"
+    ],
+    "tests": [
+      "table.native-semantics",
+      "table.sort",
+      "table.sort-keyboard",
+      "table.viewport",
+      "table.selection",
+      "table.density",
+      "table.sticky-header",
+      "table.caption"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/table/light.png",
+          "packages/knowledge/evidence/visual/table/dark.png"
+        ],
+        "notes": "Header, rows and footer align to the same columns; dark header is subtle but separated by the row border; sticky and dense states are covered by the component stories.",
+        "issues": []
+      }
+    ]
+  }
+}

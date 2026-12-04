@@ -67,6 +67,18 @@ export const focusRingCases: FocusRingCase[] = [
     ring: '[role="tab"]',
     buttonLike: true,
   },
+  {
+    id: 'components-pagination--default',
+    target: '.kavo-pagination-link:not([data-current])',
+    ring: '.kavo-pagination-link:not([data-current])',
+    buttonLike: true,
+  },
+  {
+    id: 'components-table--default',
+    target: '.kavo-table-container',
+    ring: '.kavo-table-container',
+    buttonLike: false,
+  },
 ];
 
 /** Surfaces whose background must resolve to a theme token and change with the theme. */
@@ -82,6 +94,8 @@ export const themeSurfaceCases: ThemeSurfaceCase[] = [
   { id: 'components-select--open', selector: '.kavo-select-popup' },
   { id: 'components-toast--open', selector: '.kavo-toast' },
   { id: 'components-tooltip--open', selector: '.kavo-tooltip-popup' },
+  { id: 'components-card--default', selector: '.kavo-card' },
+  { id: 'components-table--default', selector: '.kavo-table-head' },
 ];
 
 /** Intentional console noise that a story fixture has to produce. */

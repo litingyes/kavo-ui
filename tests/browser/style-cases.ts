@@ -1,3 +1,4 @@
+import { appSurfaceStyleCases } from './style-cases-app-surfaces';
 import type { StyleCase, StyleCheck } from './style-types';
 
 const typography = (selector: string): StyleCheck[] => [
@@ -261,4 +262,5 @@ export const styleCases: StyleCase[] = [
       { selector: '.kavo-tooltip-popup', property: 'border-radius', token: '--kavo-radius-sm' },
     ],
   },
+  ...appSurfaceStyleCases,
 ];

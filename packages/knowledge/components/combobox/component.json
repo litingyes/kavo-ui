@@ -3,7 +3,7 @@
   "id": "combobox",
   "kind": "component",
   "version": "0.1.0",
-  "status": "experimental",
+  "status": "beta",
   "identity": {
     "name": "Combobox",
     "category": "form",
@@ -222,7 +222,7 @@
       "combobox.styles"
     ],
     "a11y": {
-      "axe": false,
+      "axe": true,
       "manual": []
     },
     "visual": true,

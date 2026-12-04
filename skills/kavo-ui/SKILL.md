@@ -50,14 +50,21 @@ from them. Do not reimplement a component that Kavo already provides.
 - **Do not add `asChild`/polymorphic APIs** in v0.1; compose with explicit parts.
 - **Do not mark a component stable** without manual evidence.
 
-## Component index (catalog in progress)
+## Component index
 
-The catalog is expanding under the Base UI parity program. `pnpm kavo list` and
+The catalog covers Base UI parity plus Kavo-owned app surfaces. `pnpm kavo list` and
 `packages/knowledge/dist/knowledge.json` are authoritative; do not assume this table is complete.
 
 | id                        | Use for                                       |
 | ------------------------- | --------------------------------------------- |
 | `button`                  | actions, submit, dialog footer                |
+| `card`                    | page sections, summaries, settings blocks     |
+| `badge`                   | status labels, counts, categories             |
+| `skeleton`                | loading placeholders that preserve layout     |
+| `empty`                   | no-results and first-run empty states         |
+| `table`                   | semantic rows/columns, sortable headers       |
+| `pagination`              | page navigation for long result sets          |
+| `breadcrumb`              | hierarchy and current location                |
 | `checkbox`                | independent choices, parent/child selection   |
 | `checkbox-group`          | array values, select-all parent               |
 | `switch`                  | immediate on/off settings                     |
@@ -79,11 +86,14 @@ The catalog is expanding under the Base UI parity program. `pnpm kavo list` and
 | `tabs`                    | related panels, settings sections             |
 | `dialog`                  | focused forms, confirmations, modal content   |
 | `confirmation` (pattern)  | destructive/irreversible confirmation         |
+| `data-table` (pattern)    | filtered, sorted, paged table with selection  |
 
 ## Base UI parity
 
 Kavo covers Base UI's in-scope component scenarios (37 components + 4 utilities) without adopting
-Base UI's public API. Check the ledger before claiming a scenario is unavailable:
+Base UI's public API. Components outside that snapshot (Card, Badge, Skeleton, Empty, Table,
+Pagination, Breadcrumb) are listed under `extensions` in the ledger and do not count toward Base UI
+coverage. Check the ledger before claiming a scenario is unavailable:
 
 ```bash
 pnpm kavo parity --missing
@@ -112,6 +122,6 @@ pnpm kavo parity --wave 5
 
 ## Status
 
-The pilot components are **beta**. Stable requires automated checks plus a recorded
-VoiceOver/Safari review. If the project pins an older Kavo version, inspect the generated
+All 44 components are **beta**; the two patterns are **experimental**. Stable requires automated
+checks plus a recorded VoiceOver/Safari review. If the project pins an older Kavo version, inspect the generated
 `knowledge.json` rather than relying on this file.

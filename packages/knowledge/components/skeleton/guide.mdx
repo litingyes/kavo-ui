@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Skeleton" />
+
+# Skeleton
+
+`Skeleton` reserves the shape of content while it loads. It is always hidden from assistive
+technology; the loading message belongs to a surrounding status region.
+
+## Usage
+
+```tsx
+<div role="status" aria-label="Loading profile">
+  <Skeleton variant="circle" />
+  <Skeleton />
+  <Skeleton width="60%" />
+</div>
+```
+
+## Rules
+
+- Put skeletons inside a `role="status"` region with readable loading text.
+- Use `text` for lines, `circle` for avatars and `rect` for media or charts.
+- Match the loaded layout closely enough to avoid a large jump.
+- Prefer rendering nothing for very short waits; a flash of skeleton is worse than no placeholder.
+- Do not put interactive content inside a skeleton.
+
+## Motion
+
+The pulse uses a 1.4s token-backed cycle and stops under `prefers-reduced-motion: reduce`.
+Forced-colors mode keeps a visible outline so the placeholder does not disappear.

@@ -65,6 +65,7 @@ behavior. There is no Vue package and no committed Vue consumer yet — see
 
 ## Status
 
-v0.1 pilot is complete. The Base UI parity program is in progress: Wave 0 establishes the coverage
-ledger and the first shared providers; components land wave by wave. No component is stable. Not
+v0.1 is complete: 37 Base UI parity components plus seven Kavo-specific app surfaces (44 components
+total), and two patterns (Confirmation and Data Table). All 44 components are beta; both patterns are
+experimental. No component is stable — stable needs a recorded VoiceOver/Safari review. Not
 published to npm.

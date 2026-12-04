@@ -3,7 +3,7 @@
   "id": "menubar",
   "kind": "component",
   "version": "0.1.0",
-  "status": "experimental",
+  "status": "beta",
   "identity": {
     "name": "Menubar",
     "category": "navigation",
@@ -152,7 +152,7 @@
     ],
     "tests": ["menubar.root", "menubar.menu", "menubar.styles", "menubar.submenu"],
     "a11y": {
-      "axe": false,
+      "axe": true,
       "manual": []
     },
     "visual": true,

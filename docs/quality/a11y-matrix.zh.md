@@ -2,18 +2,18 @@
 
 本矩阵回答一个具体问题：**某个无障碍要求，凭什么说它满足了？**
 
-> 本文件记录 v0.1 基线证据，并持续追加 Base UI parity 波次组件、测试与 ARIA snapshot；
-> 当前总量见 README。没有新增人工证据的组件继续保持 beta。
+> 本文件记录 v0.1 基线证据，并持续追加 Base UI parity 与 Wave 7 组件、测试与 ARIA snapshot；
+> 当前总量见 README。所有组件仍为 beta；stable 需要人工 VoiceOver 证据。
 
 当前证据：
 
-- **560** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI / 样式契约）。
-- **1601** 个 Playwright 测试通过（335 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 1936。
-- **144** 个组件级 axe 扫描（light/dark）零 violation。
-- **26** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer。
-- `kavo validate --trace`：37 个组件 + 1 个 pattern、252 个行为（192 个 `must`）、0 missing。
+- **613** 个 Vitest 测试（kernel / 契约 / React 绑定 / tokens / knowledge / CLI / 样式契约）。
+- **1901** 个 Playwright 测试通过（403 个按项目条件跳过）：Chromium、Firefox、WebKit、mobile-webkit；总计 2304。
+- **163** 个组件级 axe 扫描（light/dark）零 violation。
+- **30** 个 ARIA snapshot：Dialog、Tabs、Field、Form、选择控件、Collapsible、Accordion、Toolbar、AlertDialog、Progress、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer、Table、Pagination、Breadcrumb。
+- `kavo validate --trace`：44 个组件 + 2 个 pattern、293 个行为（224 个 `must`）、0 missing。
 
-人工 VoiceOver/Safari 证据尚未记录，因此所有组件保持 **beta/experimental**，不标 stable。
+人工 VoiceOver/Safari 证据尚未记录，因此所有组件保持 **beta**，不标 stable。9 个原 experimental 组件已在 Wave 7 证据收口中通过 beta 门禁。
 
 | 组件           | 要求                                         | Vitest 证据                           | Playwright / axe 证据                                  | 人工 |
 | -------------- | -------------------------------------------- | ------------------------------------- | ------------------------------------------------------ | ---- |
@@ -92,6 +92,24 @@
 | Popover     | `popover.spec.ts`、axe default/open/with-arrow | 是            |
 | Tooltip     | `tooltip.spec.ts`、axe open/with-arrow         | 是            |
 | PreviewCard | `preview-card.spec.ts`、axe open/with-arrow    | 是            |
+
+## Wave 7 追加证据
+
+| 组件       | Playwright / axe                                             | ARIA snapshot |
+| ---------- | ------------------------------------------------------------ | ------------- |
+| Card       | `card.spec.ts`、axe default light/dark                       | 否            |
+| Badge      | `badge.spec.ts`、axe variants light/dark                     | 否            |
+| Skeleton   | `skeleton.spec.ts`、axe text light/dark、reduced motion      | 否            |
+| Empty      | `empty.spec.ts`、axe default light/dark                      | 否            |
+| Table      | `table.spec.ts`、axe default light/dark、sort keyboard       | 是            |
+| Pagination | `pagination.spec.ts`、axe default light/dark、links/disabled | 是            |
+| Breadcrumb | `breadcrumb.spec.ts`、axe default light/dark                 | 是            |
+| DataTable  | `data-table.spec.ts`、axe light/dark                         | 否            |
+
+Wave 7 还修正了 9 个原 experimental 组件的 `verification.a11y.axe` 元数据，并补了
+autocomplete / context-menu / menubar 的 dark axe 用例；这些组件在门禁通过后统一提升为 beta。
+Checkbox 新增 `checkbox.accessible-name`：`aria-label` / `aria-labelledby` / `aria-describedby`
+会转发到原生 input，供表格选择等无可见标签场景使用。
 
 ## 说明
 

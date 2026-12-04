@@ -3,7 +3,7 @@
   "id": "autocomplete",
   "kind": "component",
   "version": "0.1.0",
-  "status": "experimental",
+  "status": "beta",
   "identity": {
     "name": "Autocomplete",
     "category": "form",
@@ -113,7 +113,7 @@
     "testFiles": ["packages/react/src/components/autocomplete/autocomplete.test.tsx"],
     "tests": ["autocomplete.alias"],
     "a11y": {
-      "axe": false,
+      "axe": true,
       "manual": []
     },
     "visual": true,

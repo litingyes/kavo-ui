@@ -168,3 +168,11 @@ Base UI 文档变化时：
 - 37 个组件全部 `covered` 或有明确 `excluded`；4 个工具全部有结论。
 - 全量门禁通过；新组件均为 beta。
 - 无 Base UI/Floating UI 运行时依赖；无框架层手写 ARIA。
+
+## 10. Kavo extensions（parity 之外）
+
+Wave 7 新增的 Card、Badge、Skeleton、Empty、Table、Pagination、Breadcrumb 不属于 Base UI 1.9.0
+快照。它们登记在台账的 `extensions` 数组里，`kavo parity` 用 id 把 manifest 映射到台账，
+`kavo validate` 会拒绝未映射的组件。`extensions` 不计入 37 covered 的统计，也不改变
+`--strict` 的 0 planned / 0 partial 结论。新增此类组件时，填 `id`、`name` 和一句
+`reason`，说明它为什么是 Kavo 自有能力。

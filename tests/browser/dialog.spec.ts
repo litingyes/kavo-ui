@@ -47,6 +47,9 @@ test.describe('Dialog', () => {
     await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused();
   });
 
+  // confirmation.initial-focus-cancel
+  // confirmation.no-outside-dismiss
+  // confirmation.description-required
   test('confirmation uses alertdialog, focuses Cancel and ignores outside press', async ({
     page,
   }) => {
@@ -54,12 +57,27 @@ test.describe('Dialog', () => {
     const dialog = page.getByRole('alertdialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAccessibleName('Delete project?');
+    await expect(dialog).toHaveAccessibleDescription(/permanently deletes the project/iu);
     await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
 
     await page.mouse.click(4, 4);
     await expect(dialog).toBeVisible();
 
     await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
+  test('confirmation.explicit-action: destructive action requires an explicit click', async ({
+    page,
+  }) => {
+    await gotoStory(page, 'components-dialog--confirmation');
+    const dialog = page.getByRole('alertdialog');
+    const destructive = dialog.getByRole('button', { name: 'Delete project' });
+
+    await expect(dialog).toBeVisible();
+    await expect(destructive).toHaveJSProperty('tagName', 'BUTTON');
+
+    await destructive.click();
     await expect(dialog).toBeHidden();
   });
 

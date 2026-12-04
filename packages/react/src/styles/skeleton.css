@@ -1,0 +1,49 @@
+@layer kavo.components {
+  .kavo-skeleton {
+    display: block;
+    background: var(--kavo-color-border-subtle);
+    border-radius: var(--kavo-skeleton-radius);
+    animation: kavo-skeleton-pulse var(--kavo-skeleton-duration) var(--kavo-motion-easing-standard)
+      infinite alternate;
+  }
+
+  .kavo-skeleton[data-variant='text'] {
+    inline-size: 100%;
+    block-size: var(--kavo-skeleton-height-text);
+  }
+
+  .kavo-skeleton[data-variant='circle'] {
+    inline-size: var(--kavo-skeleton-size-circle);
+    block-size: var(--kavo-skeleton-size-circle);
+    border-radius: var(--kavo-radius-full);
+  }
+
+  .kavo-skeleton[data-variant='rect'] {
+    inline-size: 100%;
+    block-size: var(--kavo-skeleton-height-rect);
+  }
+
+  @keyframes kavo-skeleton-pulse {
+    from {
+      opacity: 0.55;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kavo-skeleton {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .kavo-skeleton {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+  }
+}

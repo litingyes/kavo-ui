@@ -15,7 +15,7 @@ manual gates tied to the component manifest.
 | Beta         | story file and exports exist, at least one test file, axe enabled, `verification.visual: true`, every anatomy part in a story, every `must` behavior traced |
 | Stable       | beta + a passing model screenshot review + a passing manual VoiceOver/Safari review + every behavior traced                                                 |
 
-Every component is **beta** or **experimental**. No component is marked stable in this release.
+All 44 components are **beta**; the two patterns are **experimental**. No component is marked stable in this release.
 
 ## Visual acceptance
 
@@ -25,12 +25,12 @@ Styling is a gate, not taste. The rules (VD-1–VD-12) and the review checklist 
 1. **Style contract** (`pnpm test`) — every `kavo-*` class in CSS is emitted by source and vice
    versa; `data-kavo-*` hooks come from a contract; colors, durations, shape and control geometry
    use tokens; every style file is imported once.
-2. **Browser visual contract** (`pnpm test:browser`) — 37 components × light/dark computed-style
+2. **Browser visual contract** (`pnpm test:browser`) — 44 components × light/dark computed-style
    assertions, native checkbox/radio/switch inputs are visually hidden, keyboard focus rings,
    theme-aware overlay surfaces, and a console-error sweep of every story.
 3. **Story coverage** (`pnpm kavo validate`) — every anatomy part, including optional ones, is
    demonstrated by a story. Missing parts fail validation.
-4. **Model screenshot review** — `pnpm visual:capture` writes one light and one dark PNG per
+4. **Model screenshot review** — `pnpm visual:capture` (optionally `CAPTURE_COMPONENTS=card,table`) writes one light and one dark PNG per
    component to `packages/knowledge/evidence/visual/`. A model reviews them against the VD
    checklist and records `verification.visualReview`; humans only arbitrate disagreements.
 5. **Local pixel baselines** — `VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts`

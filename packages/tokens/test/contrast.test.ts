@@ -37,6 +37,24 @@ describe('WCAG contrast', () => {
     ['border-control on surface', 'color.border-control', 'color.surface', 3],
     ['focus-ring on canvas', 'color.focus-ring', 'color.canvas', 3],
     ['danger-text on surface', 'color.danger-text', 'color.surface', 4.5],
+    [
+      'success-text-strong on success-surface',
+      'color.success-text-strong',
+      'color.success-surface',
+      4.5,
+    ],
+    [
+      'warning-text-strong on warning-surface',
+      'color.warning-text-strong',
+      'color.warning-surface',
+      4.5,
+    ],
+    [
+      'danger-text-strong on danger-surface',
+      'color.danger-text-strong',
+      'color.danger-surface',
+      4.5,
+    ],
     ['text-on-danger on danger', 'color.text-on-danger', 'color.danger', 4.5],
     ['link on surface', 'color.link', 'color.surface', 4.5],
   ])('light: %s >= %d:1', (_label, foreground, background, minimum) => {
@@ -51,6 +69,24 @@ describe('WCAG contrast', () => {
     ['border-control on surface', 'color.border-control', 'color.surface', 3],
     ['focus-ring on canvas', 'color.focus-ring', 'color.canvas', 3],
     ['danger-text on surface', 'color.danger-text', 'color.surface', 4.5],
+    [
+      'success-text-strong on success-surface',
+      'color.success-text-strong',
+      'color.success-surface',
+      4.5,
+    ],
+    [
+      'warning-text-strong on warning-surface',
+      'color.warning-text-strong',
+      'color.warning-surface',
+      4.5,
+    ],
+    [
+      'danger-text-strong on danger-surface',
+      'color.danger-text-strong',
+      'color.danger-surface',
+      4.5,
+    ],
     ['text-on-danger on danger', 'color.text-on-danger', 'color.danger', 4.5],
     ['link on surface', 'color.link', 'color.surface', 4.5],
   ])('dark: %s >= %d:1', (_label, foreground, background, minimum) => {

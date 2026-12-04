@@ -46,28 +46,28 @@
       "description": "The destructive action requires an explicit confirm click; it never fires from opening the dialog.",
       "source": "kavo",
       "level": "must",
-      "testIds": []
+      "testIds": ["confirmation.explicit-action"]
     },
     {
       "id": "confirmation.initial-focus-cancel",
       "description": "Initial focus lands on Cancel, the least destructive action.",
       "source": "apg",
       "level": "must",
-      "testIds": []
+      "testIds": ["confirmation.initial-focus-cancel"]
     },
     {
       "id": "confirmation.no-outside-dismiss",
       "description": "Outside press does not dismiss the confirmation; Escape and Cancel remain available.",
       "source": "kavo",
       "level": "must",
-      "testIds": []
+      "testIds": ["confirmation.no-outside-dismiss"]
     },
     {
       "id": "confirmation.description-required",
       "description": "The dialog describes the object and the irreversible consequence.",
       "source": "wcag",
       "level": "must",
-      "testIds": []
+      "testIds": ["confirmation.description-required"]
     }
   ],
   "responsive": {
@@ -89,8 +89,13 @@
   "verification": {
     "storyFile": "packages/react/src/components/dialog/dialog.stories.tsx",
     "stories": ["Confirmation"],
-    "testFiles": [],
-    "tests": [],
+    "testFiles": ["tests/browser/dialog.spec.ts"],
+    "tests": [
+      "confirmation.explicit-action",
+      "confirmation.initial-focus-cancel",
+      "confirmation.no-outside-dismiss",
+      "confirmation.description-required"
+    ],
     "a11y": {
       "axe": true,
       "manual": []

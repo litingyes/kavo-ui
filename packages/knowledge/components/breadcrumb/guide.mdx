@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Breadcrumb" />
+
+# Breadcrumb
+
+`Breadcrumb` shows the path from a top-level collection to the current page. The current page is a
+span, not a link.
+
+## Structure
+
+```tsx
+<Breadcrumb.Root>
+  <Breadcrumb.List>
+    <Breadcrumb.Item>
+      <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+      <Breadcrumb.Separator />
+    </Breadcrumb.Item>
+    <Breadcrumb.Item>
+      <Breadcrumb.Link href="/projects">Projects</Breadcrumb.Link>
+      <Breadcrumb.Separator />
+    </Breadcrumb.Item>
+    <Breadcrumb.Item>
+      <Breadcrumb.Page>Project Atlas</Breadcrumb.Page>
+    </Breadcrumb.Item>
+  </Breadcrumb.List>
+</Breadcrumb.Root>
+```
+
+## Rules
+
+- Use a distinct `label` when more than one breadcrumb appears on a page.
+- Ancestors are links; the last item is `Breadcrumb.Page` with `aria-current="page"`.
+- `Breadcrumb.Separator` is decorative and `aria-hidden`; keep it inside the item, not as its own
+  list item.
+- Long labels truncate with ellipsis. Do not hide the current page to fit a narrow viewport.
+- Breadcrumbs complement primary navigation; they do not replace it.
+
+## Accessibility
+
+- The root is a `<nav>` landmark with an accessible name.
+- The list is ordered, so screen readers announce the hierarchy.
+- The current page is not focusable, which keeps the tab order on actionable ancestors.

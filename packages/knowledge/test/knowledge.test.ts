@@ -39,7 +39,10 @@ describe('knowledge bundle', () => {
       'alert-dialog',
       'autocomplete',
       'avatar',
+      'badge',
+      'breadcrumb',
       'button',
+      'card',
       'checkbox',
       'checkbox-group',
       'collapsible',
@@ -47,6 +50,7 @@ describe('knowledge bundle', () => {
       'context-menu',
       'dialog',
       'drawer',
+      'empty',
       'field',
       'fieldset',
       'form',
@@ -57,6 +61,7 @@ describe('knowledge bundle', () => {
       'navigation-menu',
       'number-field',
       'otp-field',
+      'pagination',
       'popover',
       'preview-card',
       'progress',
@@ -64,8 +69,10 @@ describe('knowledge bundle', () => {
       'scroll-area',
       'select',
       'separator',
+      'skeleton',
       'slider',
       'switch',
+      'table',
       'tabs',
       'toast',
       'toggle',
@@ -73,7 +80,7 @@ describe('knowledge bundle', () => {
       'toolbar',
       'tooltip',
     ]);
-    expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation']);
+    expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation', 'data-table']);
   });
 
   it('passes schema, file, story and traceability validation', () => {

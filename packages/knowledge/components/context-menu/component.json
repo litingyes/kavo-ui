@@ -3,7 +3,7 @@
   "id": "context-menu",
   "kind": "component",
   "version": "0.1.0",
-  "status": "experimental",
+  "status": "beta",
   "identity": {
     "name": "Context Menu",
     "category": "action",
@@ -183,7 +183,7 @@
       "context-menu.submenu"
     ],
     "a11y": {
-      "axe": false,
+      "axe": true,
       "manual": []
     },
     "visual": true,

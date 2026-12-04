@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Pagination" />
+
+# Pagination
+
+`Pagination` is a named navigation landmark for moving between pages of a result set. It is
+presentational; the consumer owns the current page and the page count.
+
+## Structure
+
+```tsx
+<Pagination.Root label="Search results pages">
+  <Pagination.List>
+    <Pagination.Item>
+      <Pagination.Link aria-label="Previous page" disabled={page === 1}>
+        Prev
+      </Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link current={page === 1}>1</Pagination.Link>
+    </Pagination.Item>
+    <Pagination.Item>
+      <Pagination.Link current={page === 2} href="/results?page=2">
+        2
+      </Pagination.Link>
+    </Pagination.Item>
+  </Pagination.List>
+</Pagination.Root>
+```
+
+## Rules
+
+- Use a distinct `label` for each pagination on a page.
+- `current` renders a `span` with `aria-current="page"`; it is not a focusable control.
+- `href` renders an anchor for navigable URLs; without `href`, the control is a button.
+- `disabled` renders a disabled button and takes precedence over `href`.
+- Use `Ellipsis` only for visual overflow; it is `aria-hidden`.
+- Give previous/next controls explicit `aria-label`s when the visible text is generic.
+- The component does not calculate page ranges. Do that in the consumer or the data-table recipe.
+
+## Accessibility
+
+- The root is a `<nav>` with an accessible name.
+- Links and buttons keep native keyboard behavior.
+- Disabled controls are skipped by Tab and cannot activate.

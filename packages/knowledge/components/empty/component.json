@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "empty",
+  "kind": "component",
+  "version": "0.1.0",
+  "status": "beta",
+  "identity": {
+    "name": "Empty",
+    "category": "feedback",
+    "summary": "A structured message for a list, table or page with no content.",
+    "tags": ["empty-state", "no-results", "feedback", "onboarding"]
+  },
+  "intent": {
+    "useWhen": [
+      "A filtered list or table has no matching rows",
+      "A first-run page has no data yet",
+      "A page has no content because of permissions or setup"
+    ],
+    "avoidWhen": [
+      "The content is still loading — use Skeleton or Progress",
+      "The empty state is a single sentence — use a paragraph",
+      "The message needs a full-page illustration and marketing copy"
+    ],
+    "alternatives": [
+      {
+        "id": "skeleton",
+        "reason": "Use Skeleton while data is loading."
+      },
+      {
+        "id": "alert-dialog",
+        "reason": "Use AlertDialog when the empty state blocks a destructive action."
+      }
+    ]
+  },
+  "implementation": {
+    "package": "@kavo-ui/react",
+    "export": "Empty",
+    "primitive": "@kavo-ui/primitives/empty",
+    "source": "packages/react/src/components/empty/empty.tsx"
+  },
+  "anatomy": [
+    {
+      "name": "Root",
+      "required": true,
+      "description": "Centered stack with optional live status."
+    },
+    {
+      "name": "Media",
+      "required": false,
+      "description": "Decorative icon slot."
+    },
+    {
+      "name": "Title",
+      "required": true,
+      "description": "Heading that names the empty state."
+    },
+    {
+      "name": "Description",
+      "required": false,
+      "description": "Explains why it is empty and what to do."
+    },
+    {
+      "name": "Actions",
+      "required": false,
+      "description": "Primary and secondary actions."
+    }
+  ],
+  "behavior": [
+    {
+      "id": "empty.announce",
+      "description": "announce exposes the empty state as a status region.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["empty.announce"]
+    },
+    {
+      "id": "empty.heading",
+      "description": "Empty.Title renders the requested heading level.",
+      "source": "html",
+      "level": "must",
+      "testIds": ["empty.heading"]
+    },
+    {
+      "id": "empty.parts",
+      "description": "Media, title, description and actions emit stable hooks; media is aria-hidden.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["empty.parts"]
+    }
+  ],
+  "states": {
+    "appearance": ["default", "compact"],
+    "interaction": ["static", "announced"],
+    "data": ["with-media", "with-actions"]
+  },
+  "accessibility": {
+    "pattern": "empty state",
+    "standards": [
+      {
+        "source": "html",
+        "title": "HTML Standard",
+        "url": "https://html.spec.whatwg.org/multipage/",
+        "version": "living",
+        "reviewedAt": "2026-12-04"
+      },
+      {
+        "source": "wcag",
+        "title": "WCAG 2.2 AA",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "version": "2.2",
+        "reviewedAt": "2026-12-04"
+      }
+    ],
+    "requiresAccessibleName": true,
+    "requiresDescription": false,
+    "focusManagement": false,
+    "keyboard": [],
+    "notes": [
+      "Always render a title; it gives the empty state its accessible name.",
+      "Use announce only when the empty state is the result of a filter or other in-page change.",
+      "Media is decorative and aria-hidden."
+    ]
+  },
+  "design": {
+    "tokens": [
+      "empty.padding",
+      "empty.gap",
+      "empty.media-size",
+      "color.text-primary",
+      "color.text-secondary",
+      "color.text-muted"
+    ],
+    "dataAttributes": [
+      "data-kavo-empty",
+      "data-kavo-empty-media",
+      "data-kavo-empty-title",
+      "data-kavo-empty-description",
+      "data-kavo-empty-actions"
+    ]
+  },
+  "relationships": {
+    "related": ["table", "card", "skeleton"],
+    "composedWith": ["button"]
+  },
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/basic.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/empty/empty.stories.tsx",
+    "stories": ["Default", "Announce", "Compact"],
+    "testFiles": [
+      "packages/primitives/src/empty/contract.test.ts",
+      "packages/react/src/components/empty/empty.test.tsx",
+      "tests/browser/empty.spec.ts"
+    ],
+    "tests": ["empty.announce", "empty.heading", "empty.parts"],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": true,
+    "visualReview": [
+      {
+        "date": "2026-12-04",
+        "environment": "storybook-static, Chromium 143, 1280x720",
+        "reviewer": "model:deepseek-v4.1-flash",
+        "result": "pass",
+        "themes": ["light", "dark"],
+        "screenshots": [
+          "packages/knowledge/evidence/visual/empty/light.png",
+          "packages/knowledge/evidence/visual/empty/dark.png"
+        ],
+        "notes": "Icon, title, description and action row are centered; dark theme maintains contrast and hierarchy.",
+        "issues": []
+      }
+    ]
+  }
+}

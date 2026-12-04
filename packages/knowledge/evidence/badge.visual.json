@@ -1,0 +1,15 @@
+{
+  "component": "badge",
+  "version": "0.1.0",
+  "date": "2026-12-04",
+  "environment": "storybook-static, Chromium 143, 1280x720",
+  "reviewer": "model:deepseek-v4.1-flash",
+  "result": "pass",
+  "themes": ["light", "dark"],
+  "screenshots": [
+    "packages/knowledge/evidence/visual/badge/light.png",
+    "packages/knowledge/evidence/visual/badge/dark.png"
+  ],
+  "notes": "All five variants keep readable text; dark info uses a saturated cobalt surface; pill geometry is consistent.",
+  "issues": []
+}

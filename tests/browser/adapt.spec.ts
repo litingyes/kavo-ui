@@ -74,6 +74,21 @@ test.describe('Adaptation and preferences', () => {
     await gotoStory(page, 'components-drawer--open');
     expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+    await gotoStory(page, 'components-card--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-empty--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-table--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-pagination--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
+    await gotoStory(page, 'components-breadcrumb--default');
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
+
     await gotoStory(page, 'components-dialog--open');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -121,5 +136,19 @@ test.describe('Adaptation and preferences', () => {
 
     const outline = await button.evaluate((element) => getComputedStyle(element).outlineStyle);
     expect(outline).not.toBe('none');
+  });
+
+  test('forced colors keeps table and skeleton placeholders visible', async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'forced-colors emulation is Chromium-only.');
+    await page.emulateMedia({ forcedColors: 'active' });
+
+    await gotoStory(page, 'components-table--default');
+    await expect(page.getByRole('table')).toBeVisible();
+
+    await gotoStory(page, 'components-skeleton--text');
+    await expect(page.locator('[data-kavo-skeleton]').first()).toBeVisible();
   });
 });

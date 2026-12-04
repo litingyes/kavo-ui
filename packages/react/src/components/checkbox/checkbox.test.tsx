@@ -19,6 +19,16 @@ describe('UI Checkbox', () => {
     expect(document.querySelector('.kavo-checkbox-indicator')).not.toBeNull();
   });
 
+  it('checkbox.accessible-name: forwards aria-label to the native input', () => {
+    render(
+      <Checkbox.Root aria-label="Select all members">
+        <Checkbox.Indicator />
+      </Checkbox.Root>,
+    );
+
+    expect(screen.getByRole('checkbox', { name: 'Select all members' })).toBeVisible();
+  });
+
   it('checkbox-group.styles: applies the group class', () => {
     render(
       <CheckboxGroup aria-label="Permissions">
