@@ -7,17 +7,30 @@
     "*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "types"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./css": "./dist/tokens.css",
-    "./light.css": "./dist/light.css",
-    "./dark.css": "./dist/dark.css",
-    "./tailwind.css": "./dist/tailwind.css",
+    "./css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./light.css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/light.css"
+    },
+    "./dark.css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/dark.css"
+    },
+    "./tailwind.css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/tailwind.css"
+    },
     "./tokens.json": "./dist/tokens.json"
   },
   "scripts": {

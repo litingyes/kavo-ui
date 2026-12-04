@@ -7,7 +7,8 @@
     "*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "styles.d.ts"
   ],
   "exports": {
     ".": {
@@ -18,7 +19,10 @@
       "types": "./dist/unstyled/index.d.ts",
       "import": "./dist/unstyled/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": {
+      "types": "./styles.d.ts",
+      "default": "./dist/styles.css"
+    }
   },
   "scripts": {
     "build": "tsup && pnpm build:css",
