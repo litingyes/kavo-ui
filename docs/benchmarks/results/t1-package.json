@@ -1,0 +1,30 @@
+{
+  "runId": "t1-package",
+  "task": "t1",
+  "condition": "package",
+  "baseCommit": "a8832407908919a3a5a7d6363511e4e159bffe48",
+  "packageJsonUnchanged": true,
+  "workspaceUnchanged": true,
+  "lockfileUnchanged": true,
+  "typecheck": true,
+  "build": true,
+  "acceptance": true,
+  "acceptanceOutput": "",
+  "signals": {
+    "addedLines": 122,
+    "kavoImports": 0,
+    "handRolledControls": 0,
+    "rawColors": 0,
+    "inlineStyles": 0,
+    "rawPx": 0
+  },
+  "reviewerScore": 4,
+  "reviewerScores": {
+    "componentReuse": 5,
+    "compositionFit": 5,
+    "consistency": 5,
+    "accessibility": 5,
+    "clarity": 4
+  },
+  "notes": "Kavo parts throughout; redundant Field label + aria-label and a placeholder used as the current value."
+}

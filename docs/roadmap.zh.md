@@ -1,24 +1,46 @@
 # Kavo Roadmap
 
-## 当前主线 — Consumer First（Wave 8）
+## 当前主线 — Consumer Friction + v0.2（Wave 9）
 
-Wave 0–7 把组件与知识做齐了，但系统还没有被仓库之外的代码消费过。Wave 8 先证明三件事：
-打包后的产物能在独立项目安装并构建；消费端 CLI 可用；有 Kavo 知识时 agent 的产出更好。
-发布、MCP、pattern 广度与 stable 等这份证据出来后再排序。
+Wave 8 已完成：6 个包可打包、可校验、可从 tarball 安装；`examples/console` 在 React 19/18.3
+下 typecheck、构建、SSR 通过；消费端 CLI 的 `list/inspect/search/parity` 可用；4 任务 × 2 条件
+的 8 次 agent 运行全部通过验收。盲评 knowledge 4.25 / package 3.75，compositionFit 4.5 / 3.25。
+但真正的阻塞不是知识，而是产品级组合缺陷：Select 在模态 Dialog 内不可用、`Field.Root required`
+污染 label、`Form` 不关原生校验、AlertDialog 缺布局部件、Select 不接 Field。报告见
+[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](./benchmarks/2026-12-04-consumer-first.zh.md)。
+
+Wave 9 的顺序由证据决定：先修 P0/P1，再把 guide/recipe 随 knowledge 发布，最后发布 v0.2；
+stable 作为并行人工线。
+
+| 交付 | 内容                                                                                                                                          | 状态   |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 9A   | P0 组合缺陷：Select 在 Dialog 内的 layer/焦点/Escape；Field required 的 label；Form 原生校验；AlertDialog Header/Footer/size                  | 待开始 |
+| 9B   | P1：Select.Trigger 接 Field、Select 关闭后焦点恢复、`FormValues` 类型导出、Dialog 关闭时序文档                                                | 待开始 |
+| 9C   | guide/示例随 knowledge 发布；`kavo inspect` 输出 guide/recipe；修正 Data Table 选择语义；补 Select+Field、Dialog+Form、Table selection recipe | 待开始 |
+| 9D   | v0.2 发布就绪：npm org、changesets、去 private、publishConfig、per-package README、发布后冒烟                                                 | 待开始 |
+| 9E   | Stable 核心 8–10 组件的人工 VoiceOver/Safari 证据（并行，需人工）                                                                             | 待开始 |
+
+验收：每条 P0 有真实浏览器回归（含 listbox 可见、可点、Escape 只关 listbox）；guide/示例随包可用；
+`pnpm pack:verify` 与发布冒烟通过；核心组件的 stable 证据记录完整。
+
+## Wave 历史
+
+### Wave 8 — Consumer First（已完成）
+
+Wave 0–7 把组件与知识做齐了，但系统还没有被仓库之外的代码消费过。Wave 8 证明三件事：打包后的
+产物能在独立项目安装并构建；消费端 CLI 可用；有 Kavo 知识时 agent 的产出更好。
 
 | 交付 | 内容                                                                                | 状态   |
 | ---- | ----------------------------------------------------------------------------------- | ------ |
-| 8A   | tarball 契约门禁 + `@kavo-ui/knowledge` 运行时入口 + 消费端 CLI 冒烟                | 进行中 |
-| 8B   | `examples/console`：tarball 安装、两页组合、SSR、React 18 矩阵、consumer Playwright | 进行中 |
-| 8C   | 4 任务 × 2 条件 agent 实测、盲评、摩擦清单                                          | 进行中 |
-| 8D   | Wave 9 排序与路线图收口                                                             | 进行中 |
+| 8A   | tarball 契约门禁 + `@kavo-ui/knowledge` 运行时入口 + 消费端 CLI 冒烟                | 已完成 |
+| 8B   | `examples/console`：tarball 安装、两页组合、SSR、React 18 矩阵、consumer Playwright | 已完成 |
+| 8C   | 4 任务 × 2 条件 agent 实测、盲评、摩擦清单                                          | 已完成 |
+| 8D   | Wave 9 排序与路线图收口                                                             | 已完成 |
 
-验收：`pnpm pack:verify`、`pnpm test:consumer`、示例 `typecheck/test/build/ssr`、8 次运行报告；
-现有门禁保持全绿。设计记录与计划见
+验收：`pnpm pack:verify`、`pnpm test:consumer`、示例 `typecheck/test/build/ssr` 全绿；8/8 运行
+通过隐藏验收；设计记录与计划见
 [`docs/superpowers/specs/2026-12-04-consumer-first-design.zh.md`](./superpowers/specs/2026-12-04-consumer-first-design.zh.md)
 与 [`docs/superpowers/plans/2026-12-04-consumer-first.zh.md`](./superpowers/plans/2026-12-04-consumer-first.zh.md)。
-
-## Wave 历史
 
 ### Wave 7 — App Surfaces（已完成）
 
@@ -57,26 +79,27 @@ Base UI Parity 已闭环（Wave 0–6）。Parity 解决的是交互原语；真
 - 质量门槛：beta；stable 需要人工 VoiceOver 证据。
 - 验证：198 Vitest、230 Playwright（四项目）、31 个 axe 扫描、3 个 ARIA snapshot、46 个 must 行为 0 missing。
 
-## 后续 Pattern（Wave 7 之后）
+## 后续 Pattern（Wave 9 之后）
 
-Wave 7 已交付 Data Table pattern，CRUD 的前置组件齐备。按真实需求补：
+Wave 8 证明 agent 能组合现有组件；缺的是 Select+Field、Dialog+Form、Table selection 这类
+recipe，而不是更多组件。先把 recipe 沉淀进 knowledge，再按真实需求评估：
 
 - Settings Form。
 - CRUD / User Management（基于 Data Table pattern + Checkbox + Menu）。
 - 多步表单 / Onboarding。
-- Confirmation pattern 升级为 AlertDialog 的正式 recipe。
+- Command palette。
+- DatePicker / Calendar。
 
 ## 后续技术波次（候选）
 
-- Command palette（Dialog + Combobox/Listbox + filter）。
-- DatePicker / Calendar（原生表格 + 键盘网格）。
 - Select/Combobox 多选与 chips、async 过滤（parity 排除项）。
 - Menu 顶层 hover、Drawer swipe/snap、Toast priority/limit。
 - 现有组件的视觉打磨与可用性观察项（需重拍并重新走查）。
 
-## Agent Interface（Parity 中后期并行）
+## Agent Interface（v0.2 之后）
 
 - MCP Server：`search`、`get_component`、`get_pattern`、`get_recipe`、`get_project_context`、`validate`。
+- 前提：v0.2 发布、项目级 `validate` 语义确定、recipe 已随 knowledge 发布。
 - Skills 打包与安装流程。
 - CLI `init`（项目初始化）与项目级 `validate`。
 - `knowledge.json` / `parity.json` 的版本与兼容性策略。
@@ -87,7 +110,7 @@ Wave 7 已交付 Data Table pattern，CRUD 的前置组件齐备。按真实需�
 - Visual regression：本地 + CI Linux baseline；Playwright/Storybook。
 - 跨浏览器 CI 矩阵扩大；Safari/VoiceOver 人工抽查。
 - NVDA + Firefox（Windows）、TalkBack + Android、iOS VoiceOver 真机。
-- Agent UI Evaluation Benchmark：20 个真实业务任务，对比使用/不使用 Kavo 的产出质量。
+- Agent UI Evaluation Benchmark：Wave 8 已跑 4 任务 pilot；v0.4 扩到 20 个真实业务任务。
 - 组件健康度面板：registry/status/evidence 可视化。
 
 ## 长期方向

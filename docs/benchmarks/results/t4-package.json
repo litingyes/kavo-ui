@@ -1,0 +1,30 @@
+{
+  "runId": "t4-package",
+  "task": "t4",
+  "condition": "package",
+  "baseCommit": "a8832407908919a3a5a7d6363511e4e159bffe48",
+  "packageJsonUnchanged": true,
+  "workspaceUnchanged": true,
+  "lockfileUnchanged": true,
+  "typecheck": true,
+  "build": true,
+  "acceptance": true,
+  "acceptanceOutput": "",
+  "signals": {
+    "addedLines": 215,
+    "kavoImports": 0,
+    "handRolledControls": 0,
+    "rawColors": 0,
+    "inlineStyles": 0,
+    "rawPx": 0
+  },
+  "reviewerScore": 4,
+  "reviewerScores": {
+    "componentReuse": 4,
+    "compositionFit": 3,
+    "consistency": 3,
+    "accessibility": 4,
+    "clarity": 4
+  },
+  "notes": "Strong Dialog/Form/Select reuse; focus return is hand-rolled and the Role label is a bespoke span with duplicated label styling."
+}
