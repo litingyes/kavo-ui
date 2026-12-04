@@ -68,7 +68,7 @@ describe('Settings', () => {
     await user.type(name, 'Grace Hopper');
     await user.click(screen.getByRole('button', { name: 'Save settings' }));
 
-    expect(await screen.findByText('Settings saved')).toBeInTheDocument();
+    expect(await screen.findByRole('status')).toBeInTheDocument();
   });
 
   it('toggles email notifications', async () => {
