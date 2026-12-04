@@ -1,6 +1,26 @@
 # Kavo Roadmap
 
-## 当前主线 — App Surfaces（Wave 7）
+## 当前主线 — Consumer First（Wave 8）
+
+Wave 0–7 把组件与知识做齐了，但系统还没有被仓库之外的代码消费过。Wave 8 先证明三件事：
+打包后的产物能在独立项目安装并构建；消费端 CLI 可用；有 Kavo 知识时 agent 的产出更好。
+发布、MCP、pattern 广度与 stable 等这份证据出来后再排序。
+
+| 交付 | 内容                                                                                | 状态   |
+| ---- | ----------------------------------------------------------------------------------- | ------ |
+| 8A   | tarball 契约门禁 + `@kavo-ui/knowledge` 运行时入口 + 消费端 CLI 冒烟                | 进行中 |
+| 8B   | `examples/console`：tarball 安装、两页组合、SSR、React 18 矩阵、consumer Playwright | 进行中 |
+| 8C   | 4 任务 × 2 条件 agent 实测、盲评、摩擦清单                                          | 进行中 |
+| 8D   | Wave 9 排序与路线图收口                                                             | 进行中 |
+
+验收：`pnpm pack:verify`、`pnpm test:consumer`、示例 `typecheck/test/build/ssr`、8 次运行报告；
+现有门禁保持全绿。设计记录与计划见
+[`docs/superpowers/specs/2026-12-04-consumer-first-design.zh.md`](./superpowers/specs/2026-12-04-consumer-first-design.zh.md)
+与 [`docs/superpowers/plans/2026-12-04-consumer-first.zh.md`](./superpowers/plans/2026-12-04-consumer-first.zh.md)。
+
+## Wave 历史
+
+### Wave 7 — App Surfaces（已完成）
 
 Base UI Parity 已闭环（Wave 0–6）。Parity 解决的是交互原语；真实页面还需要卡片、状态标签、
 加载占位、空态、表格、分页和面包屑。Wave 7 补齐这一层，并先完成证据收口。
