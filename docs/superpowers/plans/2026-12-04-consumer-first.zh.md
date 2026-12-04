@@ -1,9 +1,12 @@
 # Wave 8 — Consumer First 实施计划
 
 - 日期：2026-12-04
-- 状态：进行中
+- 状态：已完成
 - 设计记录：[`docs/superpowers/specs/2026-12-04-consumer-first-design.zh.md`](../specs/2026-12-04-consumer-first-design.zh.md)
 - 前置：Wave 0–7 完成；44 组件 beta、2 pattern experimental
+
+结果：6 个包可打包/安装/SSR（React 19 + 18.3）；消费端 CLI 可用；8/8 基准运行通过验收；报告见
+[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](../../benchmarks/2026-12-04-consumer-first.zh.md)。
 
 ## 目标
 
@@ -109,7 +112,7 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
 `docs/superpowers/plans/2026-12-04-consumer-first.zh.md`；Modify `docs/roadmap.zh.md`。
 
 - [x] 写 spec 与本计划。
-- [ ] `pnpm check` 通过；提交 `docs(next): record consumer-first design and plan`。
+- [x] `pnpm check` 通过；提交 `docs(next): record consumer-first design and plan`。
 
 ### Task 1 — 打包契约门禁 + knowledge 可安装化
 
@@ -129,11 +132,11 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
   `external: ['zod']`、`clean: false`、`tsconfig: '../../tsconfig.build.json'`；根入口移除
   `extractApi` 导出。
 
-- [ ] 写 verifier；先跑，确认 knowledge 报 `missing-export-target`。
-- [ ] 改 knowledge；`pnpm knowledge:build`。
-- [ ] 重跑 `pnpm pack:verify` → 绿。
-- [ ] 临时目录冒烟：安装 `cli` + `knowledge` tarball，跑 `kavo list` 与 `kavo parity`。
-- [ ] `pnpm test`、`pnpm kavo validate --trace`、`pnpm kavo parity --strict` 通过；提交
+- [x] 写 verifier；先跑，确认 knowledge 报 `missing-export-target`。
+- [x] 改 knowledge；`pnpm knowledge:build`。
+- [x] 重跑 `pnpm pack:verify` → 绿。
+- [x] 临时目录冒烟：安装 `cli` + `knowledge` tarball，跑 `kavo list` 与 `kavo parity`。
+- [x] `pnpm test`、`pnpm kavo validate --trace`、`pnpm kavo parity --strict` 通过；提交
       `feat(packaging): verify tarball contracts and make knowledge installable`。
 
 ### Task 2 — 独立消费应用骨架（安装 / 构建 / SSR / React 18）
@@ -156,10 +159,10 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
 - `entry-server.tsx` 导出 `render(): string`；`ssr.mjs` 断言输出含关键标记。
 - `README.md` 是 package-only 条件的唯一消费者文档。
 
-- [ ] 写骨架；`pnpm pack:verify && pnpm --dir examples/console run setup`。
-- [ ] `check-install`、`typecheck`、`build`、`ssr`、`test` 通过。
-- [ ] React 18 冒烟通过（临时装 18.3 + 匹配 `@types`，之后还原 lockfile）。
-- [ ] 提交 `feat(examples): add standalone consumer console from packed packages`。
+- [x] 写骨架；`pnpm pack:verify && pnpm --dir examples/console run setup`。
+- [x] `check-install`、`typecheck`、`build`、`ssr`、`test` 通过。
+- [x] React 18 冒烟通过（临时装 18.3 + 匹配 `@types`，之后还原 lockfile）。
+- [x] 提交 `feat(examples): add standalone consumer console from packed packages`。
 
 ### Task 3 — 两个页面与消费者级浏览器验证
 
@@ -168,11 +171,11 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
 `playwright.consumer.config.ts`、`tests/consumer/console.spec.ts`；Modify 根 `package.json`
 （`test:consumer`）、`tsconfig.json`（include `tests/consumer`）。
 
-- [ ] 先写失败测试：搜索过滤、角色过滤、分页、删除确认 + Toast、设置表单保存、主题切换。
-- [ ] 实现页面；测试、`typecheck`、`build` 通过。
-- [ ] consumer Playwright：Members/Settings light/dark axe 0 violation；按钮背景与表格边框
+- [x] 先写失败测试：搜索过滤、角色过滤、分页、删除确认 + Toast、设置表单保存、主题切换。
+- [x] 实现页面；测试、`typecheck`、`build` 通过。
+- [x] consumer Playwright：Members/Settings light/dark axe 0 violation；按钮背景与表格边框
       非透明；焦点环可见；320px 无溢出；`pnpm test:consumer` 通过。
-- [ ] 提交 `feat(examples): compose members and settings screens with tests`。
+- [x] 提交 `feat(examples): compose members and settings screens with tests`。
 
 > 注意：角色过滤、批量停用、邀请对话框、设置表单校验不要实现——它们是 Task 5 的 4 个基准任务。
 
@@ -190,9 +193,9 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
   “`kavo validate` validates the Kavo repository, not a consuming project.” 并退出 1。
 - Skill：消费者命令改为 `pnpm exec kavo ...`；`validate --trace` 标注为仓库维护者命令。
 
-- [ ] 写 `consumer-mode` 失败测试。
-- [ ] 实现 guard 与 skill 修改；`cli-smoke` 通过。
-- [ ] `pnpm test`、`pnpm kavo validate --trace` 通过；提交
+- [x] 写 `consumer-mode` 失败测试。
+- [x] 实现 guard 与 skill 修改；`cli-smoke` 通过。
+- [x] `pnpm test`、`pnpm kavo validate --trace` 通过；提交
       `feat(cli): guard repository-only validation and align consumer skill`。
 
 ### Task 5 — 基准测试骨架（任务、验收测试、运行/评估脚本）
@@ -220,26 +223,26 @@ experimental；613 Vitest、2304 Playwright、163 axe。仓库内没有 `example
   - **T4** “Invite member” 打开 Dialog，三个字段；校验；成功后关闭 Dialog、新增 “Invited” 行、
     Toast “Invitation sent to <email>”、焦点回触发按钮。
 
-- [ ] 写任务契约与验收测试；确认基线全部失败。
-- [ ] 写 prepare/evaluate；跑通一次 T1。
-- [ ] 提交 `test(benchmark): add consumer task acceptance harness`。
+- [x] 写任务契约与验收测试；确认基线全部失败。
+- [x] 写 prepare/evaluate；跑通一次 T1。
+- [x] 提交 `test(benchmark): add consumer task acceptance harness`。
 
 ### Task 6 — 8 次 Agent 运行、盲评与报告
 
-- [ ] 4 任务 × 2 条件（knowledge / package），每 run 一个子 agent，单轮、不追问。
-- [ ] 每次 run 后跑 `bench-evaluate`，再派盲评（只看 diff + acceptance，不给条件）。
-- [ ] 写报告：通过率、信号均值、盲评分、摩擦清单、Wave 9 排序；更新 roadmap。
-- [ ] 提交 `feat(benchmark): record consumer agent runs and next-wave ranking`。
+- [x] 4 任务 × 2 条件（knowledge / package），每 run 一个子 agent，单轮、不追问。
+- [x] 每次 run 后跑 `bench-evaluate`，再派盲评（只看 diff + acceptance，不给条件）。
+- [x] 写报告：通过率、信号均值、盲评分、摩擦清单、Wave 9 排序；更新 roadmap。
+- [x] 提交 `feat(benchmark): record consumer agent runs and next-wave ranking`。
 
 ### Task 7 — CI、门禁与文档收口
 
 **Files:** Modify `.github/workflows/ci.yml`、`package.json`、`README.md`、`AGENTS.md`、
 `docs/roadmap.zh.md`、`docs/quality/gates.zh.md`；可选 `PRODUCT.md`。
 
-- [ ] CI 新增 `consumer` job：build → pack:verify → 示例 install/typecheck/build/ssr/cli-smoke →
+- [x] CI 新增 `consumer` job：build → pack:verify → 示例 install/typecheck/build/ssr/cli-smoke →
       React 18 复跑 → Playwright chromium。
-- [ ] 更新 README、AGENTS、gates、roadmap。
-- [ ] 全量验收命令通过；提交 `chore(ci): gate consumer install, ssr and react 18` 与
+- [x] 更新 README、AGENTS、gates、roadmap。
+- [x] 全量验收命令通过；提交 `chore(ci): gate consumer install, ssr and react 18` 与
       `docs(roadmap): record consumer-first evidence`。
 
 ## 风险与回退
