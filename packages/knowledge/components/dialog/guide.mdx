@@ -45,6 +45,13 @@ scroll lock, Escape and outside-press handling. It composes from explicit parts.
 - The background is inert and document scroll is locked while a modal dialog is open.
 - Nested dialogs form a layer stack; only the topmost layer handles dismissal.
 
+## Timing
+
+Closing is asynchronous: the content stays mounted for the exit animation, so `role="dialog"` can
+remain in the DOM for a frame or more after `open` turns false. Wait for
+`onOpenChangeComplete(false)` when a workflow depends on the exit, and use `waitFor` rather than
+asserting synchronous removal in tests.
+
 ## Accessibility
 
 - Name the dialog with `Dialog.Title`; describe the consequence with `Dialog.Description`.
