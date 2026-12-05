@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/pattern.schema.json",
+  "id": "table-selection",
+  "kind": "pattern",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Table Selection",
+    "summary": "Row selection with a page-scoped header checkbox and a confirmed batch action.",
+    "tags": ["table", "selection", "checkbox", "batch", "alert-dialog", "recipe"]
+  },
+  "intent": {
+    "useWhen": [
+      "Users select one or more rows to act on them together",
+      "A destructive batch action needs explicit confirmation",
+      "The table is a list of records with stable identity"
+    ],
+    "avoidWhen": [
+      "The action applies to one row — put it in a row menu instead",
+      "The list is filtered and paged by the server — selection needs an explicit cross-page contract",
+      "Rows have no stable id — fix the data model before adding selection"
+    ],
+    "alternatives": [
+      {
+        "id": "data-table",
+        "reason": "Use Data Table when filtering, sorting and paging are part of the same view."
+      },
+      {
+        "id": "checkbox-group",
+        "reason": "Use CheckboxGroup when the choices are fields in a form, not records in a table."
+      }
+    ]
+  },
+  "requirements": {
+    "components": ["table", "checkbox", "button", "alert-dialog", "badge"],
+    "tokens": ["table.cell-padding-inline", "color.danger", "color.text-secondary"]
+  },
+  "structure": [
+    {
+      "part": "Batch action",
+      "description": "Destructive button, disabled while nothing is selected."
+    },
+    {
+      "part": "Status output",
+      "description": "Announces the number of selected rows outside the table."
+    },
+    {
+      "part": "Table.Viewport / Table.Root / Table.Caption",
+      "description": "Named scroll region and native table."
+    },
+    {
+      "part": "Header checkbox",
+      "description": "Selects or clears the visible page and reflects checked/indeterminate."
+    },
+    {
+      "part": "Row checkbox",
+      "description": "Selects one row by stable id; its accessible name identifies the row."
+    },
+    {
+      "part": "AlertDialog",
+      "description": "Confirms the destructive batch action; role alertdialog, no outside dismissal, Cancel focused."
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "table-selection.row-labels",
+      "description": "Every row checkbox has an accessible name that identifies the row.",
+      "source": "wcag",
+      "level": "must",
+      "testIds": ["table-selection.row-labels"]
+    },
+    {
+      "id": "table-selection.page-scope",
+      "description": "The header checkbox selects or clears every visible row and reflects checked/indeterminate for the page.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["table-selection.page-scope"]
+    },
+    {
+      "id": "table-selection.batch-disabled",
+      "description": "The batch action is disabled when nothing is selected.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["table-selection.batch-disabled"]
+    },
+    {
+      "id": "table-selection.confirm",
+      "description": "Confirming the alert dialog applies the action to the selected rows only, clears the selection and closes the dialog.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["table-selection.confirm"]
+    },
+    {
+      "id": "table-selection.cancel",
+      "description": "Cancelling leaves the rows and the selection unchanged.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["table-selection.cancel"]
+    }
+  ],
+  "responsive": {
+    "desktop": "Batch action and count sit above the table; the table scrolls inside its viewport.",
+    "mobile": "Action and status wrap; the table scrolls horizontally without page overflow."
+  },
+  "constraints": [
+    "Key selection by a stable row id (email or id), never by row index.",
+    "The header checkbox is page-scoped; if the action is page-scoped, clear selection on page or filter changes and say so.",
+    "Disable the batch action while the selection is empty; never call it with an empty set.",
+    "Use AlertDialog with role alertdialog, initial focus on Cancel and no outside-press dismissal.",
+    "Clear the selection after the action succeeds; keep it when the user cancels.",
+    "Announce the selected count outside the table so it is read on every change."
+  ],
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/table-selection.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/table/table-selection.stories.tsx",
+    "stories": ["TableSelection"],
+    "testFiles": ["tests/browser/table-selection.spec.ts"],
+    "tests": [
+      "table-selection.row-labels",
+      "table-selection.page-scope",
+      "table-selection.batch-disabled",
+      "table-selection.confirm",
+      "table-selection.cancel"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

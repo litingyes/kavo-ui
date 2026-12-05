@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/DialogForm/Guide" />
+
+# Dialog Form pattern
+
+Use a dialog form when a short task needs focus but does not deserve a page. The dialog owns focus
+and dismissal; the nested `Form` owns validation and submission.
+
+## Composition
+
+```tsx
+<Dialog.Root open={open} onOpenChange={setOpen}>
+  <Dialog.Trigger>Invite member</Dialog.Trigger>
+  <Dialog.Portal>
+    <Dialog.Backdrop />
+    <Dialog.Content initialFocusRef={nameRef}>
+      <Dialog.Header>
+        <Dialog.Title>Invite member</Dialog.Title>
+        <Dialog.Description>They will receive an email invitation.</Dialog.Description>
+      </Dialog.Header>
+      <Form
+        aria-label="Invite member"
+        onFormSubmit={async (values) => {
+          await invite(values);
+          setOpen(false);
+        }}
+      >
+        <Field.Root name="name" validate={requiredName}>
+          <Field.Label>Name</Field.Label>
+          <Input ref={nameRef} />
+          <Field.Error />
+        </Field.Root>
+        <Field.Root name="email" validate={validEmail}>
+          <Field.Label>Email</Field.Label>
+          <Input type="email" />
+          <Field.Error />
+        </Field.Root>
+        <Dialog.Footer>
+          <Dialog.Close>Cancel</Dialog.Close>
+          <Button type="submit">Send invite</Button>
+        </Dialog.Footer>
+      </Form>
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>
+```
+
+## Rules
+
+- Keep `Form` inside `Dialog.Content`. Do not put the dialog inside the form.
+- Give the form an `aria-label`; the dialog title names the dialog, not the form.
+- Use `onFormSubmit`. It sets `noValidate`, validates registered fields and only then calls your
+  handler. `onSubmit` would fire before async validation finishes.
+- Close the dialog from the submit handler only after validation passes and the request resolves.
+- Keep Cancel visible while submitting; `Form` exposes `data-submitting` for styling.
+- Reset server errors with `onClearErrors` or by clearing the `errors` prop when the dialog closes.
+- Wait for `onOpenChangeComplete(false)` in tests and workflows that depend on the exit.
+
+## Focus and dismissal
+
+- `initialFocusRef` points at the first field; without it focus enters the dialog content.
+- Tab and Shift+Tab stay inside; Escape and outside press dismiss the dialog unless disabled.
+- Closing restores focus to the trigger. A successful submit is still a close, so the trigger gets
+  focus back after the presence exit.
+- Invalid submits keep the dialog open and move focus to the first invalid control.
+
+## When not to use it
+
+- The form needs more than one screen or a summary step — use a page or a multi-step flow.
+- The dialog only asks for confirmation — use the Confirmation pattern.
+- The content is read-only — use Dialog.

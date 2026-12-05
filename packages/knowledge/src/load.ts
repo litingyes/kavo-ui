@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readKnowledgeDocs } from './docs';
 import { ComponentManifest } from './schema/component';
 import { PatternManifest } from './schema/pattern';
 import type { ComponentEntry, KnowledgeEntry, PatternEntry } from './types';
@@ -61,9 +62,10 @@ export function loadComponentDirectory(directory: string): ComponentEntry {
 
   const source = resolveRepoPath(manifest.implementation.source);
   const guide = resolveManifestPath(directory, manifest.documentation.guide);
-  const examples = manifest.documentation.examples.map((example) =>
-    resolveManifestPath(directory, example),
-  );
+  const exampleSources = manifest.documentation.examples.map((path) => ({
+    path,
+    file: resolveManifestPath(directory, path),
+  }));
   const storyFile = resolveRepoPath(manifest.verification.storyFile);
   const testFiles = manifest.verification.testFiles.map((file) => resolveRepoPath(file));
 
@@ -72,11 +74,12 @@ export function loadComponentDirectory(directory: string): ComponentEntry {
     id: manifest.id,
     manifest,
     api: [],
+    docs: readKnowledgeDocs(guide, exampleSources),
     paths: {
       directory: repoRelative(directory),
       source: repoRelative(source),
       guide: repoRelative(guide),
-      examples: examples.map((example) => repoRelative(example)),
+      examples: exampleSources.map((example) => repoRelative(example.file)),
       storyFile: repoRelative(storyFile),
       testFiles: testFiles.map((file) => repoRelative(file)),
     },
@@ -96,9 +99,10 @@ export function loadPatternDirectory(directory: string): PatternEntry {
   const manifest = parsed.data;
 
   const guide = resolveManifestPath(directory, manifest.documentation.guide);
-  const examples = manifest.documentation.examples.map((example) =>
-    resolveManifestPath(directory, example),
-  );
+  const exampleSources = manifest.documentation.examples.map((path) => ({
+    path,
+    file: resolveManifestPath(directory, path),
+  }));
   const storyFile = resolveRepoPath(manifest.verification.storyFile);
   const testFiles = manifest.verification.testFiles.map((file) => resolveRepoPath(file));
 
@@ -107,11 +111,12 @@ export function loadPatternDirectory(directory: string): PatternEntry {
     id: manifest.id,
     manifest,
     api: [],
+    docs: readKnowledgeDocs(guide, exampleSources),
     paths: {
       directory: repoRelative(directory),
       source: '',
       guide: repoRelative(guide),
-      examples: examples.map((example) => repoRelative(example)),
+      examples: exampleSources.map((example) => repoRelative(example.file)),
       storyFile: repoRelative(storyFile),
       testFiles: testFiles.map((file) => repoRelative(file)),
     },

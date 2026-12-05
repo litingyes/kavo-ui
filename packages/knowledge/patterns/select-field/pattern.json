@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/pattern.schema.json",
+  "id": "select-field",
+  "kind": "pattern",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Select in Field",
+    "summary": "A labelled, validated select that participates in a form.",
+    "tags": ["select", "field", "form", "validation", "recipe"]
+  },
+  "intent": {
+    "useWhen": [
+      "One option must be chosen from a known set and the choice needs a visible label",
+      "The value must be validated or submitted with a Form",
+      "The select sits in settings, a dialog or another form surface"
+    ],
+    "avoidWhen": [
+      "The user must type to narrow a long list — use Combobox",
+      "The list is short enough for radios — use RadioGroup",
+      "The choice applies immediately without a submit — use Menu or ToggleGroup"
+    ],
+    "alternatives": [
+      {
+        "id": "combobox",
+        "reason": "Use Combobox when the list is long or needs filtering by typing."
+      },
+      {
+        "id": "radio-group",
+        "reason": "Use RadioGroup when all options should stay visible."
+      }
+    ]
+  },
+  "requirements": {
+    "components": ["field", "select", "form", "button"],
+    "tokens": ["field.gap", "color.danger-text", "color.border-control"]
+  },
+  "structure": [
+    {
+      "part": "Form",
+      "description": "Owns submit, validation and the submitted values."
+    },
+    {
+      "part": "Field.Root",
+      "description": "Carries name, required, validate and validation mode."
+    },
+    { "part": "Field.Label", "description": "Names the combobox through the field control id." },
+    {
+      "part": "Select.Root",
+      "description": "Renders the trigger and the hidden input that carries the value."
+    },
+    {
+      "part": "Select.Trigger",
+      "description": "Combobox trigger; takes id, aria-required, aria-invalid and aria-describedby from the field."
+    },
+    {
+      "part": "Select.Portal / Positioner / Popup / Item",
+      "description": "The listbox layer; keep the default portal."
+    },
+    {
+      "part": "Field.Error",
+      "description": "Renders the validation message and links it to the trigger."
+    },
+    { "part": "Button", "description": "Native submit button." }
+  ],
+  "behaviors": [
+    {
+      "id": "select-field.label",
+      "description": "Field.Label names the combobox and required/invalid/description state is exposed on the trigger.",
+      "source": "wai-aria",
+      "level": "must",
+      "testIds": ["select-field.label"]
+    },
+    {
+      "id": "select-field.validation",
+      "description": "Submitting without a value shows Field.Error, marks the trigger invalid and focuses the trigger.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select-field.validation"]
+    },
+    {
+      "id": "select-field.form-value",
+      "description": "The selected value is included in FormData and reaches Field validate and onFormSubmit.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select-field.form-value"]
+    },
+    {
+      "id": "select-field.error-clears",
+      "description": "Choosing a value clears the submit error and updates the trigger label.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select-field.error-clears"]
+    }
+  ],
+  "responsive": {
+    "desktop": "Select trigger and the labelled form controls share one column.",
+    "mobile": "The listbox stays within the viewport; the trigger is full width."
+  },
+  "constraints": [
+    "Put Select.Root inside Field.Root, not only the trigger, so the field context reaches the trigger.",
+    "Give Field.Root a name; Select.Root inherits it for the hidden input.",
+    "Do not add aria-label to the trigger when Field.Label is present.",
+    "Keep the default Select.Portal; portalling into a transformed dialog content clips the listbox.",
+    "Use Field.Error as the only error surface; do not render a second inline message."
+  ],
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/select-field.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/select/select-field.stories.tsx",
+    "stories": ["SelectField"],
+    "testFiles": ["tests/browser/select-field.spec.ts"],
+    "tests": [
+      "select-field.label",
+      "select-field.validation",
+      "select-field.form-value",
+      "select-field.error-clears"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

@@ -23,12 +23,26 @@ export interface KnowledgePaths {
   testFiles: string[];
 }
 
+export interface KnowledgeExample {
+  /** Manifest-relative path, for example `./examples/basic.tsx`. */
+  path: string;
+  /** Example source, embedded so installed packages can render it. */
+  code: string;
+}
+
+export interface KnowledgeDocs {
+  /** Guide body with the Storybook-only wrapper removed. */
+  guide: string;
+  examples: KnowledgeExample[];
+}
+
 export interface ComponentEntry {
   kind: 'component';
   id: string;
   manifest: ComponentManifest;
   api: ApiComponent[];
   paths: KnowledgePaths;
+  docs: KnowledgeDocs;
 }
 
 export interface PatternEntry {
@@ -37,6 +51,7 @@ export interface PatternEntry {
   manifest: PatternManifest;
   api: [];
   paths: KnowledgePaths;
+  docs: KnowledgeDocs;
 }
 
 export type KnowledgeEntry = ComponentEntry | PatternEntry;

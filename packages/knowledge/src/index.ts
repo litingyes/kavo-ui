@@ -4,10 +4,13 @@ export type {
   ApiProp,
   ComponentEntry,
   KnowledgeBundle,
+  KnowledgeDocs,
   KnowledgeEntry,
+  KnowledgeExample,
   KnowledgePaths,
   PatternEntry,
 } from './types';
+export { readKnowledgeDocs, stripStorybookGuide, type KnowledgeExampleSource } from './docs';
 export {
   REPOSITORY_ROOT,
   loadComponentDirectory,
@@ -37,4 +40,4 @@ export {
 } from './validate';
 export { traceEntry, type TraceResult } from './trace';
 export { searchEntries, type SearchHit } from './search';
-export { renderEntryMarkdown, type RenderSection } from './render';
+export { RENDER_SECTIONS, renderEntryMarkdown, type RenderSection } from './render';

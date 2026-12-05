@@ -1,0 +1,109 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/TableSelection/Guide" />
+
+# Table Selection pattern
+
+Row selection is a state machine before it is a checkbox column: a stable id, a page-scoped header,
+a disabled batch action and a confirmation that names the consequence.
+
+## Composition
+
+```tsx
+<Button variant="destructive" disabled={selected.size === 0} onClick={openConfirmation}>
+  Deactivate selected
+</Button>
+<output>{selected.size} selected</output>
+
+<Table.Viewport label="Team members">
+  <Table.Root>
+    <Table.Caption>Team members</Table.Caption>
+    <Table.Header>
+      <Table.Row>
+        <Table.Head aria-label="Select">
+          <Checkbox.Root
+            aria-label="Select all members on this page"
+            checked={allVisibleSelected}
+            indeterminate={!allVisibleSelected && someVisibleSelected}
+            onCheckedChange={toggleVisible}
+          />
+        </Table.Head>
+        <Table.Head>Name</Table.Head>
+        <Table.Head>Status</Table.Head>
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      {members.map((member) => (
+        <Table.Row key={member.email} selected={selected.has(member.email)}>
+          <Table.Cell>
+            <Checkbox.Root
+              aria-label={`Select ${member.name}`}
+              checked={selected.has(member.email)}
+              onCheckedChange={(checked) => toggleMember(member.email, checked)}
+            />
+          </Table.Cell>
+          <Table.Cell>{member.name}</Table.Cell>
+          <Table.Cell>
+            <Badge>{member.status}</Badge>
+          </Table.Cell>
+        </Table.Row>
+      ))}
+    </Table.Body>
+  </Table.Root>
+</Table.Viewport>
+
+<AlertDialog.Root open={open} onOpenChange={setOpen}>
+  <AlertDialog.Portal>
+    <AlertDialog.Backdrop />
+    <AlertDialog.Content initialFocusRef={cancelRef}>
+      <AlertDialog.Header>
+        <AlertDialog.Title>Deactivate members?</AlertDialog.Title>
+        <AlertDialog.Description>
+          {selected.size} selected members will be marked Inactive.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close ref={cancelRef} variant="secondary">
+          Cancel
+        </AlertDialog.Close>
+        <AlertDialog.Close variant="destructive" onClick={deactivate}>
+          Deactivate
+        </AlertDialog.Close>
+      </AlertDialog.Footer>
+    </AlertDialog.Content>
+  </AlertDialog.Portal>
+</AlertDialog.Root>
+```
+
+## Selection scope
+
+- Store selected rows by stable id, not row index or checkbox position.
+- The header checkbox is page-scoped: it selects or clears the visible page and reflects
+  checked/indeterminate for that page.
+- Rows selected elsewhere stay selected; the status reports the total. Do not let the header clear
+  rows it cannot see.
+- If the batch action must apply to the current page only, clear the selection when the page or
+  filter changes and state the scope next to the action. See the Data Table pattern for paging.
+
+## Rules
+
+- Give every row checkbox an accessible name that names the row: `Select <name>`.
+- Disable the batch action with zero selection.
+- Use `AlertDialog`, not `Dialog`: the action is destructive and irreversible.
+- Initial focus is Cancel; the destructive action is never the default.
+- Do not dismiss the confirmation on outside press; Escape and Cancel remain.
+- The description names the object and the count; the title asks the question.
+- Clear the selection only after the action succeeds; a cancel keeps it.
+- After the action clears the selection, the batch button is disabled. Do not rely on focus
+  returning to a disabled control; announce the result with the status output (or move focus to a
+  sensible enabled target).
+- Update the row state (badge, `data-state`) after the action so the result is visible.
+
+## Accessibility
+
+- The table has a caption; the viewport is a named, keyboard-scrollable region.
+- Header and row checkboxes are native inputs with accessible names.
+- The status output is announced on every selection change.
+- The confirmation moves focus to Cancel. On close, the browser restores focus only when the
+  previously focused control is still enabled; the batch action is disabled after a successful
+  action, so it is not a valid restoration target.

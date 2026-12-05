@@ -171,6 +171,12 @@ const cases: AxeCase[] = [
   { id: 'components-breadcrumb--default', theme: 'dark' },
   { id: 'patterns-datatable--data-table' },
   { id: 'patterns-datatable--data-table', theme: 'dark' },
+  { id: 'patterns-selectfield--select-field' },
+  { id: 'patterns-selectfield--select-field', theme: 'dark' },
+  { id: 'patterns-dialogform--dialog-form-open' },
+  { id: 'patterns-dialogform--dialog-form-open', theme: 'dark' },
+  { id: 'patterns-tableselection--table-selection' },
+  { id: 'patterns-tableselection--table-selection', theme: 'dark' },
 ];
 
 test.describe('Accessibility (axe, component-scoped)', () => {

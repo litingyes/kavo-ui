@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/pattern.schema.json",
+  "id": "dialog-form",
+  "kind": "pattern",
+  "version": "0.1.0",
+  "status": "experimental",
+  "identity": {
+    "name": "Dialog Form",
+    "summary": "A modal form that validates in place, submits without leaving the page and restores focus.",
+    "tags": ["dialog", "form", "field", "validation", "focus", "recipe"]
+  },
+  "intent": {
+    "useWhen": [
+      "A short form needs focused attention without navigating away",
+      "The form must validate and show field errors inside the dialog",
+      "The dialog is an edit or invite flow that closes on success"
+    ],
+    "avoidWhen": [
+      "The form is long enough to need its own page",
+      "The content is informational — use Dialog",
+      "The action is destructive confirmation only — use the Confirmation pattern"
+    ],
+    "alternatives": [
+      {
+        "id": "dialog",
+        "reason": "Use Dialog when there is no form to submit."
+      },
+      {
+        "id": "confirmation",
+        "reason": "Use Confirmation for a destructive yes/no decision."
+      }
+    ]
+  },
+  "requirements": {
+    "components": ["dialog", "form", "field", "input", "button"],
+    "tokens": ["dialog.width.md", "form.gap", "color.danger-text"]
+  },
+  "structure": [
+    {
+      "part": "Dialog.Root",
+      "description": "Controlled open state; closes only after a successful submit."
+    },
+    { "part": "Dialog.Backdrop", "description": "Scrim behind the modal." },
+    {
+      "part": "Dialog.Content",
+      "description": "Names the dialog; initialFocusRef points at the first field."
+    },
+    { "part": "Dialog.Title", "description": "Names the task, not just the object." },
+    { "part": "Dialog.Description", "description": "Explains what submitting will do." },
+    {
+      "part": "Form",
+      "description": "Wraps the fields and footer; owns validation and onFormSubmit."
+    },
+    {
+      "part": "Field.Root / Field.Label / Input / Field.Error",
+      "description": "Labelled controls with inline validation messages."
+    },
+    {
+      "part": "Dialog.Footer",
+      "description": "Cancel and the submit button; submit stays inside the form."
+    }
+  ],
+  "behaviors": [
+    {
+      "id": "dialog-form.focus",
+      "description": "Opening the dialog focuses the first field and closing restores focus to the trigger.",
+      "source": "apg",
+      "level": "must",
+      "testIds": ["dialog-form.focus"]
+    },
+    {
+      "id": "dialog-form.validation",
+      "description": "An invalid submit keeps the dialog open, shows the field errors and focuses the first invalid control.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog-form.validation"]
+    },
+    {
+      "id": "dialog-form.submit",
+      "description": "A valid submit closes the dialog and reports success outside it.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog-form.submit"]
+    },
+    {
+      "id": "dialog-form.cancel",
+      "description": "Cancel and Escape close without submitting and leave the trigger focused.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["dialog-form.cancel"]
+    }
+  ],
+  "responsive": {
+    "desktop": "Centered dialog at the medium width; footer actions align to the end.",
+    "mobile": "Dialog width follows the viewport; fields stay full width and the footer wraps."
+  },
+  "constraints": [
+    "Keep Form inside Dialog.Content; the dialog owns focus, the form owns validation.",
+    "Name the form with aria-label so the dialog title and the form name do not collide.",
+    "Use onFormSubmit, not onSubmit; it sets noValidate and lets field errors appear.",
+    "Close only after the submit resolves; keep Cancel available while submitting.",
+    "Wait for onOpenChangeComplete(false) when asserting the dialog is gone.",
+    "Do not close from the submit handler before validation succeeds."
+  ],
+  "documentation": {
+    "guide": "./guide.mdx",
+    "examples": ["./examples/dialog-form.tsx"]
+  },
+  "verification": {
+    "storyFile": "packages/react/src/components/dialog/dialog-form.stories.tsx",
+    "stories": ["DialogForm", "DialogFormOpen"],
+    "testFiles": ["tests/browser/dialog-form.spec.ts"],
+    "tests": [
+      "dialog-form.focus",
+      "dialog-form.validation",
+      "dialog-form.submit",
+      "dialog-form.cancel"
+    ],
+    "a11y": {
+      "axe": true,
+      "manual": []
+    },
+    "visual": false
+  }
+}

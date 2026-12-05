@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Patterns/SelectField/Guide" />
+
+# Select in Field pattern
+
+A select is a form control before it is a popup. Wrap `Select.Root` in `Field.Root` and submit it
+with `Form`; the field supplies the label, required state, error and value plumbing.
+
+## Composition
+
+```tsx
+<Form aria-label="Access request" onFormSubmit={(values) => save(values)}>
+  <Field.Root name="role" required validate={(value) => (value ? undefined : 'Choose a role.')}>
+    <Field.Label>Role</Field.Label>
+    <Select.Root items={roles}>
+      <Select.Trigger>
+        <Select.Value placeholder="Choose a role" />
+        <Select.Icon />
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner>
+          <Select.Popup>
+            {roles.map((role) => (
+              <Select.Item key={role.value} value={role.value}>
+                {role.label}
+              </Select.Item>
+            ))}
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+    <Field.Error />
+  </Field.Root>
+  <Button type="submit">Request access</Button>
+</Form>
+```
+
+## Rules
+
+- Render `Select.Root` inside `Field.Root`. The trigger then takes the field control id, so
+  `Field.Label` names the combobox without `aria-label`.
+- Give the field a `name`. `Select.Root` uses it for the hidden input; do not pass a second name.
+- `Field.Root required` becomes `aria-required` on the trigger; `invalid` becomes `aria-invalid`.
+- Let `Field.Error` render the message. Do not duplicate it beside the trigger.
+- Keep the default `Select.Portal`. Portalling into `Dialog.Content` clips the listbox.
+- A change dispatches a native `change` inside the field, so submit errors clear and
+  `validationMode="onChange"` works without extra wiring.
+
+## Validation
+
+- `validate` receives the selected value (or an empty string before a choice).
+- Submit validates the whole form, focuses the trigger when the select is the first invalid control,
+  and only then calls `onFormSubmit`.
+- The hidden input puts the value in `FormData`, so `onFormSubmit` sees the same value `validate`
+  received.
+
+## Accessibility
+
+- The label is visible and linked; never use the placeholder as the label.
+- The trigger is a native button with `role="combobox"`; arrow keys, Enter and Escape belong to the
+  listbox.
+- `aria-describedby` carries `Field.Description` and `Field.Error` when present.

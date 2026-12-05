@@ -84,6 +84,22 @@ export function validateEntry(
     }
   }
 
+  if (entry.docs.guide.trim().length === 0) {
+    add('error', 'docs.guide-empty', `Missing guide content: ${entry.paths.guide}`);
+  }
+  if (entry.docs.examples.length !== entry.paths.examples.length) {
+    add(
+      'error',
+      'docs.examples-mismatch',
+      `Embedded examples (${entry.docs.examples.length}) do not match documentation.examples (${entry.paths.examples.length}).`,
+    );
+  }
+  for (const example of entry.docs.examples) {
+    if (example.code.trim().length === 0) {
+      add('error', 'docs.example-empty', `Missing example content: ${example.path}`);
+    }
+  }
+
   requireFile(entry.paths.storyFile, 'story.missing', 'story file');
   const storyExports = readStoryExports(join(root, entry.paths.storyFile));
   for (const story of manifest.verification.stories) {

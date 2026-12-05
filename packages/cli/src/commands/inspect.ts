@@ -1,4 +1,5 @@
 import {
+  RENDER_SECTIONS,
   renderEntryMarkdown,
   searchEntries,
   type KnowledgeEntry,
@@ -8,18 +9,7 @@ import { defineCommand } from 'citty';
 import pc from 'picocolors';
 import { loadKnowledge } from '../knowledge';
 
-const SECTIONS: RenderSection[] = [
-  'intent',
-  'anatomy',
-  'api',
-  'behavior',
-  'states',
-  'accessibility',
-  'design',
-  'verification',
-];
-
-const SECTION_SET: ReadonlySet<string> = new Set(SECTIONS);
+const SECTION_SET: ReadonlySet<string> = new Set(RENDER_SECTIONS);
 
 function isRenderSection(value: string): value is RenderSection {
   return SECTION_SET.has(value);
@@ -46,7 +36,7 @@ export const inspectCommand = defineCommand({
     },
     section: {
       type: 'string',
-      description: `Comma-separated sections: ${SECTIONS.join(', ')}`,
+      description: `Comma-separated sections: ${RENDER_SECTIONS.join(', ')}`,
     },
   },
   run({ args }) {

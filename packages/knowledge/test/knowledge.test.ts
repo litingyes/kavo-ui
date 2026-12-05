@@ -80,7 +80,13 @@ describe('knowledge bundle', () => {
       'toolbar',
       'tooltip',
     ]);
-    expect(bundle.patterns.map((entry) => entry.id)).toEqual(['confirmation', 'data-table']);
+    expect(bundle.patterns.map((entry) => entry.id)).toEqual([
+      'confirmation',
+      'data-table',
+      'dialog-form',
+      'select-field',
+      'table-selection',
+    ]);
   });
 
   it('passes schema, file, story and traceability validation', () => {
@@ -128,6 +134,24 @@ describe('knowledge bundle', () => {
     expect(markdown).toContain('## Accessibility');
     expect(markdown).toContain('## Verification');
     expect(markdown).not.toContain('## State Matrix');
+  });
+
+  it('renders embedded guides and examples', () => {
+    const bundle = buildBundle();
+    const dialog = requireEntry(bundle.components, 'dialog');
+    const confirmation = requireEntry(bundle.patterns, 'confirmation');
+
+    const componentMarkdown = renderEntryMarkdown(dialog, ['guide', 'examples']);
+    expect(componentMarkdown).toContain('## Guide');
+    expect(componentMarkdown).toContain('Focus and dismissal');
+    expect(componentMarkdown).toContain('## Examples');
+    expect(componentMarkdown).toContain('### `./examples/confirmation.tsx`');
+    expect(componentMarkdown).toContain('```tsx');
+    expect(componentMarkdown).not.toContain('@storybook/addon-docs');
+
+    const patternMarkdown = renderEntryMarkdown(confirmation, ['guide']);
+    expect(patternMarkdown).toContain('## Recipe');
+    expect(patternMarkdown).toContain('## Rules');
   });
 
   it('requires automated visual coverage for beta', () => {

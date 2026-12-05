@@ -1,16 +1,6 @@
 import type { KnowledgeEntry } from './types';
 
-export type RenderSection =
-  | 'intent'
-  | 'anatomy'
-  | 'api'
-  | 'behavior'
-  | 'states'
-  | 'accessibility'
-  | 'design'
-  | 'verification';
-
-const DEFAULT_SECTIONS: RenderSection[] = [
+export const RENDER_SECTIONS = [
   'intent',
   'anatomy',
   'api',
@@ -18,8 +8,14 @@ const DEFAULT_SECTIONS: RenderSection[] = [
   'states',
   'accessibility',
   'design',
+  'guide',
+  'examples',
   'verification',
-];
+] as const;
+
+export type RenderSection = (typeof RENDER_SECTIONS)[number];
+
+const DEFAULT_SECTIONS: RenderSection[] = [...RENDER_SECTIONS];
 
 function escapeCell(value: string): string {
   return value.replaceAll('|', '\\|').replaceAll('\n', ' ');
@@ -284,6 +280,34 @@ function renderDesign(entry: KnowledgeEntry): string[] {
   return lines;
 }
 
+function renderGuide(entry: KnowledgeEntry): string[] {
+  const heading = entry.kind === 'pattern' ? '## Recipe' : '## Guide';
+
+  if (entry.docs.guide.length === 0) {
+    return [heading, '', '_No guide content available._', ''];
+  }
+
+  // The entry header already names the subject; drop the guide's own H1.
+  const body = entry.docs.guide.replace(/^#\s+.+\n+/u, '');
+  return [heading, '', body, ''];
+}
+
+function renderExamples(entry: KnowledgeEntry): string[] {
+  const lines: string[] = ['## Examples', ''];
+
+  if (entry.docs.examples.length === 0) {
+    lines.push('_No examples available._', '');
+    return lines;
+  }
+
+  for (const example of entry.docs.examples) {
+    const language = example.path.endsWith('.ts') ? 'ts' : 'tsx';
+    lines.push(`### \`${example.path}\``, '', `\`\`\`${language}`, example.code, '```', '');
+  }
+
+  return lines;
+}
+
 function renderVerification(entry: KnowledgeEntry): string[] {
   const manifest = entry.manifest;
   const { verification } = manifest;
@@ -307,7 +331,7 @@ function renderVerification(entry: KnowledgeEntry): string[] {
     }
   }
 
-  lines.push('', `Guide: \`${entry.paths.guide}\``, '');
+  lines.push('', `Guide: \`${entry.paths.guide}\` (embedded in this bundle)`, '');
 
   return lines;
 }
@@ -326,6 +350,8 @@ export function renderEntryMarkdown(
   if (sections.includes('accessibility')) lines.push(...renderAccessibility(entry));
   if (sections.includes('design')) lines.push(...renderDesign(entry));
   if (sections.includes('anatomy')) lines.push(...renderPatternStructure(entry));
+  if (sections.includes('guide')) lines.push(...renderGuide(entry));
+  if (sections.includes('examples')) lines.push(...renderExamples(entry));
   if (sections.includes('verification')) lines.push(...renderVerification(entry));
 
   return lines.join('\n');
