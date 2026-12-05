@@ -44,7 +44,9 @@ describe('CLI formatting', () => {
     const entry = requireFirst(bundle.components);
     expect(entry).toBeDefined();
 
-    expect(statusLabel(entry.manifest.status)).toBe(entry.manifest.status);
+    // The label is colorized when the test process supports color (CI forces
+    // it), so assert the status text rather than the raw bytes.
+    expect(statusLabel(entry.manifest.status)).toContain(entry.manifest.status);
     expect(entryKindLabel(entry)).toBe('component');
     expect(entrySummary(entry)).toBe(entry.manifest.identity.summary);
   });
