@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import * as React from 'react';
+import { Dialog } from '../dialog';
+import { Field } from '../field';
 import { Select } from './select';
 
 const meta = {
@@ -114,5 +116,58 @@ export const Open: Story = {
         </Select.Positioner>
       </Select.Portal>
     </Select.Root>
+  ),
+};
+
+export const InDialog: Story = {
+  render: () => (
+    <Dialog.Root defaultOpen>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Content size="sm">
+          <Dialog.Header>
+            <Dialog.Title>Filter members</Dialog.Title>
+            <Dialog.Description>Choose a role to narrow the list.</Dialog.Description>
+          </Dialog.Header>
+          <Field.Root name="role" required>
+            <Field.Label>Role</Field.Label>
+            <Select.Root
+              defaultValue="all"
+              items={[
+                { value: 'all', label: 'All roles' },
+                { value: 'admin', label: 'Admin' },
+                { value: 'editor', label: 'Editor' },
+              ]}
+            >
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Icon />
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Positioner>
+                  <Select.Popup>
+                    <Select.Item value="all">
+                      All roles
+                      <Select.ItemIndicator value="all" />
+                    </Select.Item>
+                    <Select.Item value="admin">
+                      Admin
+                      <Select.ItemIndicator value="admin" />
+                    </Select.Item>
+                    <Select.Item value="editor">
+                      Editor
+                      <Select.ItemIndicator value="editor" />
+                    </Select.Item>
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
+          </Field.Root>
+          <Dialog.Footer>
+            <Dialog.Close variant="secondary">Close</Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   ),
 };

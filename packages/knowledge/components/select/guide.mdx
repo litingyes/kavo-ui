@@ -5,3 +5,48 @@ A listbox selection trigger. Use `Select.Value` with an `items` map on the root 
 - Provide an accessible name on the trigger.
 - Arrow keys and Enter drive the listbox.
 - Use Combobox when the user needs to type to filter.
+
+## With Field
+
+Render `Select.Root` (not only the trigger) inside `Field.Root`. The trigger then takes the field's
+control id and `Field.Label` names it; `required` and `invalid` become `aria-required` and
+`aria-invalid`, and the description/error are wired through `aria-describedby`.
+
+```tsx
+<Field.Root name="role" required>
+  <Field.Label>Role</Field.Label>
+  <Select.Root defaultValue="viewer" items={roles}>
+    <Select.Trigger>
+      <Select.Value />
+      <Select.Icon />
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Positioner>
+        <Select.Popup>
+          {roles.map((role) => (
+            <Select.Item key={role.value} value={role.value}>
+              {role.label}
+            </Select.Item>
+          ))}
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
+  </Select.Root>
+  <Field.Error />
+</Field.Root>
+```
+
+- `Select.Root` inherits `name` from the field; pass `name` only when the select is used without a
+  field. The value is submitted as a hidden input, so `FormData` and `onFormSubmit` include it.
+- `Field.Root` `validate` receives the selected value. Changes dispatch a native `change` inside the
+  field, so dirty/filled state and server-error clearing stay in sync.
+
+## Inside a Dialog
+
+The listbox registers its own layer. Use the default `Select.Portal`:
+
+- The listbox paints above the modal dialog; Escape closes only the listbox.
+- Outside press closes only the listbox, not the dialog.
+- Selecting an option or pressing Escape returns focus to the trigger.
+- Do not pass `container={dialogContent}` to `Select.Portal`: the dialog content clips and transforms
+  the popup, and the listbox becomes unusable.

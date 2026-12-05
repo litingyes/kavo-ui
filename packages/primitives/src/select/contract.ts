@@ -1,6 +1,7 @@
 import type { FloatingAlign, FloatingSide } from '@kavo-ui/core';
 
 import { someTrue } from '@kavo-ui/core';
+import { getFieldDescribedBy, type FieldControlContext } from '../field/contract';
 
 export interface SelectState {
   open: boolean;
@@ -17,6 +18,11 @@ export function getSelectIds(baseId: string): SelectIds {
   return { triggerId: `${baseId}-trigger`, popupId: `${baseId}-popup` };
 }
 
+export interface SelectTriggerOptions {
+  /** The enclosing field, when `Select.Root` is rendered inside `Field.Root`. */
+  field?: FieldControlContext | null;
+}
+
 export interface SelectTriggerPartProps {
   type: 'button';
   id: string;
@@ -24,24 +30,38 @@ export interface SelectTriggerPartProps {
   'aria-haspopup': 'listbox';
   'aria-expanded': 'true' | 'false';
   'aria-controls'?: string;
+  'aria-required'?: 'true';
+  'aria-invalid'?: 'true';
+  'aria-describedby'?: string;
   disabled: boolean;
   'data-kavo-select-trigger': '';
   'data-state': 'open' | 'closed';
   'data-disabled'?: '';
+  'data-value': string;
 }
 
-export function getSelectTriggerProps(state: SelectState, ids: SelectIds): SelectTriggerPartProps {
+export function getSelectTriggerProps(
+  state: SelectState,
+  ids: SelectIds,
+  options: SelectTriggerOptions = {},
+): SelectTriggerPartProps {
+  const { field } = options;
+  const disabled = someTrue(state.disabled, field?.disabled);
   return {
     type: 'button',
-    id: ids.triggerId,
+    id: field?.ids.controlId ?? ids.triggerId,
     role: 'combobox',
     'aria-haspopup': 'listbox',
     'aria-expanded': state.open ? 'true' : 'false',
     'aria-controls': state.open ? ids.popupId : undefined,
-    disabled: state.disabled ?? false,
+    'aria-required': field?.required ? 'true' : undefined,
+    'aria-invalid': field?.invalid ? 'true' : undefined,
+    'aria-describedby': getFieldDescribedBy(field),
+    disabled,
     'data-kavo-select-trigger': '',
     'data-state': state.open ? 'open' : 'closed',
-    'data-disabled': state.disabled ? '' : undefined,
+    'data-disabled': disabled ? '' : undefined,
+    'data-value': state.value ?? '',
   };
 }
 

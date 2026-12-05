@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   registerLayer,
+  isNodeInLayerAbove,
   type DismissReason,
   __getLayerCountForTests,
   __getModalCountForTests,
@@ -196,5 +197,26 @@ describe('layer manager', () => {
     unregister();
 
     expect(background).toHaveAttribute('inert');
+  });
+
+  it('isNodeInLayerAbove: only counts layers that do not own the container', () => {
+    const { background, node } = setup();
+    const container = document.createElement('div');
+    background.append(container);
+    const target = node.querySelector('button');
+    expect(target).not.toBeNull();
+
+    expect(isNodeInLayerAbove(target, container)).toBe(false);
+
+    const unregisterPopup = registerLayer({ nodeRef: { current: node } });
+    expect(isNodeInLayerAbove(target, container)).toBe(true);
+
+    const unregisterOwner = registerLayer({ nodeRef: { current: background } });
+    expect(isNodeInLayerAbove(target, container)).toBe(true);
+    expect(isNodeInLayerAbove(container, container)).toBe(false);
+
+    unregisterOwner();
+    unregisterPopup();
+    expect(isNodeInLayerAbove(target, container)).toBe(false);
   });
 });

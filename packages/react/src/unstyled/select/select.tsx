@@ -23,11 +23,26 @@ import {
   useControllableState,
   useFocusScope,
   useIsomorphicLayoutEffect,
-  usePopup,
+  useLayer,
   usePosition,
   useStableId,
 } from '../../runtime';
 import { SelectContext, useSelectContext, type SelectContextValue } from './context';
+import { useFieldContext } from '../field/context';
+
+/**
+ * The listbox unmounts before the focus scope can restore focus, so the popup
+ * hands focus back to the trigger once the layer is gone (same pattern as Menu).
+ */
+function focusAfterClose(
+  target: React.RefObject<HTMLElement | null>,
+  container: React.RefObject<HTMLElement | null>,
+): void {
+  queueMicrotask(() => {
+    if (container.current?.isConnected) return;
+    target.current?.focus({ preventScroll: true });
+  });
+}
 
 export interface SelectRootProps {
   value?: string | null;
@@ -37,6 +52,8 @@ export interface SelectRootProps {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  /** Submitted field name. Falls back to the enclosing Field.Root name. */
+  name?: string;
   items?: ReadonlyArray<{ value: string; label: string }>;
   children?: React.ReactNode;
 }
@@ -49,9 +66,11 @@ export function SelectRoot({
   defaultOpen = false,
   onOpenChange,
   disabled = false,
+  name,
   items,
   children,
 }: SelectRootProps): React.ReactElement {
+  const field = useFieldContext();
   const [value, setValue] = useControllableState<string | null>({
     value: controlledValue,
     defaultValue,
@@ -66,6 +85,7 @@ export function SelectRoot({
   });
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const popupRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
   const baseId = useStableId();
   const ids = React.useMemo(() => getSelectIds(baseId), [baseId]);
   const labelsRef = React.useRef(new Map<string, string>());
@@ -89,6 +109,17 @@ export function SelectRoot({
     [],
   );
 
+  const previousValueRef = React.useRef(value);
+  React.useEffect(() => {
+    if (previousValueRef.current === value) return;
+    previousValueRef.current = value;
+    // Field.Root already listens for native change events in its subtree. The
+    // hidden input carries the submitted value and gives the field a change
+    // signal, so dirty/filled, server-error clearing and onChange validation
+    // work without a Select-specific Field API.
+    inputRef.current?.dispatchEvent(new Event('change', { bubbles: true }));
+  }, [value]);
+
   const state = React.useMemo<SelectState>(
     () => ({ open, value, disabled }),
     [open, value, disabled],
@@ -108,7 +139,12 @@ export function SelectRoot({
     [state, ids, setOpen, setValue, registerLabel, getLabel, labelVersion],
   );
 
-  return <SelectContext.Provider value={context}>{children}</SelectContext.Provider>;
+  return (
+    <SelectContext.Provider value={context}>
+      {children}
+      <input ref={inputRef} type="hidden" name={name ?? field?.name} value={value ?? ''} />
+    </SelectContext.Provider>
+  );
 }
 
 export interface SelectTriggerProps
@@ -116,12 +152,13 @@ export interface SelectTriggerProps
 
 export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   function SelectTrigger({ onClick, ...props }, ref) {
+    const field = useFieldContext();
     const { state, setOpen, ids, triggerRef } = useSelectContext('Select.Trigger');
     const mergedRef = useComposedRefs(ref, triggerRef);
     return (
       <button
         ref={mergedRef}
-        {...getSelectTriggerProps(state, ids)}
+        {...getSelectTriggerProps(state, ids, { field })}
         onClick={(event) => {
           onClick?.(event);
           if (event.defaultPrevented) return;
@@ -254,11 +291,22 @@ export const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(fu
 ) {
   const { state, ids, setOpen, setValue, triggerRef, popupRef } = useSelectContext('Select.Popup');
   const mergedRef = useComposedRefs(ref, popupRef);
-  usePopup({
-    open: state.open,
-    onOpenChange: setOpen,
-    anchorRef: triggerRef,
-    contentRef: popupRef,
+
+  const closeAndRestoreFocus = React.useCallback(() => {
+    setOpen(false);
+    focusAfterClose(triggerRef, popupRef);
+  }, [setOpen, triggerRef, popupRef]);
+
+  useLayer({
+    active: state.open,
+    nodeRef: popupRef,
+    triggerRef,
+    closeOnEscape: true,
+    closeOnOutsidePress: true,
+    onDismiss: (reason) => {
+      setOpen(false);
+      if (reason === 'escape') focusAfterClose(triggerRef, popupRef);
+    },
   });
   useFocusScope({
     active: state.open,
@@ -280,7 +328,7 @@ export const SelectPopup = React.forwardRef<HTMLDivElement, SelectPopupProps>(fu
 
   const handleKeyDown = getSelectListKeyDownHandler({
     state,
-    onClose: () => setOpen(false),
+    onClose: closeAndRestoreFocus,
     onSelect: (next) => setValue(next),
   });
 
@@ -318,7 +366,8 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(func
   { value, disabled = false, onClick, children, ...props },
   ref,
 ) {
-  const { state, setValue, setOpen, registerLabel } = useSelectContext('Select.Item');
+  const { state, setValue, setOpen, registerLabel, triggerRef, popupRef } =
+    useSelectContext('Select.Item');
   const itemRef = React.useRef<HTMLDivElement>(null);
   const mergedRef = useComposedRefs(ref, itemRef);
 
@@ -335,6 +384,7 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(func
         if (event.defaultPrevented || disabled || state.disabled) return;
         setValue(value);
         setOpen(false);
+        focusAfterClose(triggerRef, popupRef);
       }}
       {...props}
     >

@@ -1,4 +1,5 @@
 import type { DataAttributes } from '@kavo-ui/core';
+import { isNodeInLayerAbove } from '@kavo-ui/core';
 import { getFieldIds, getFieldRootProps } from '@kavo-ui/primitives';
 import * as React from 'react';
 import { useComposedRefs, useIsomorphicLayoutEffect, useStableId } from '../../runtime';
@@ -162,7 +163,12 @@ export const FieldRoot = React.forwardRef<HTMLDivElement, FieldRootProps>(functi
     };
 
     const handleFocusOut = (event: FocusEvent): void => {
-      if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) return;
+      const related = event.relatedTarget;
+      if (related instanceof Node && root.contains(related)) return;
+      // Focus moving into a portaled popup opened from this field (Select,
+      // future date pickers) is not the field losing focus. Layers that own
+      // this field, such as the dialog it renders in, do not count.
+      if (related instanceof Node && isNodeInLayerAbove(related, root)) return;
       setFocusedState(false);
       setTouchedState(true);
       if (resolvedMode === 'onBlur') void validateField();

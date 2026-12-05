@@ -12,10 +12,7 @@
   },
   "intent": {
     "useWhen": ["Choosing one option from a known set", "Compact settings and filters"],
-    "avoidWhen": [
-      "Free-text search \u2014 use Combobox",
-      "Multiple selection \u2014 use CheckboxGroup"
-    ],
+    "avoidWhen": ["Free-text search — use Combobox", "Multiple selection — use CheckboxGroup"],
     "alternatives": []
   },
   "implementation": {
@@ -128,6 +125,34 @@
       "source": "apg",
       "level": "should",
       "testIds": ["select.typeahead"]
+    },
+    {
+      "id": "select.layer",
+      "description": "Inside a modal dialog the listbox registers a layer: it paints above the dialog, Escape closes only the listbox and outside press does not close the dialog.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select.layer"]
+    },
+    {
+      "id": "select.focus-return",
+      "description": "Selecting an option or pressing Escape returns focus to the trigger.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select.focus-return"]
+    },
+    {
+      "id": "select.field",
+      "description": "Inside Field.Root the trigger takes the field control id plus aria-required, aria-invalid and aria-describedby, and the field counts focus moving into the listbox as still focused.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select.field"]
+    },
+    {
+      "id": "select.form-value",
+      "description": "With a name (own or inherited from Field.Root) the selected value is submitted with the form and changes clear server errors.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["select.form-value"]
     }
   ],
   "states": {
@@ -200,7 +225,7 @@
   },
   "relationships": {
     "related": ["combobox", "menu"],
-    "composedWith": []
+    "composedWith": ["field", "form", "dialog"]
   },
   "documentation": {
     "guide": "./guide.mdx",
@@ -208,11 +233,12 @@
   },
   "verification": {
     "storyFile": "packages/react/src/components/select/select.stories.tsx",
-    "stories": ["Default", "Groups", "Disabled", "Open"],
+    "stories": ["Default", "Groups", "Disabled", "Open", "InDialog"],
     "testFiles": [
       "packages/primitives/src/select/contract.test.ts",
       "packages/react/src/unstyled/select/select.test.tsx",
-      "packages/react/src/components/select/select.test.tsx"
+      "packages/react/src/components/select/select.test.tsx",
+      "tests/browser/select.spec.ts"
     ],
     "tests": [
       "select.trigger",
@@ -220,7 +246,11 @@
       "select.keyboard",
       "select.disabled",
       "select.styles",
-      "select.typeahead"
+      "select.typeahead",
+      "select.layer",
+      "select.focus-return",
+      "select.field",
+      "select.form-value"
     ],
     "a11y": {
       "axe": true,
@@ -238,7 +268,7 @@
           "packages/knowledge/evidence/visual/select/light.png",
           "packages/knowledge/evidence/visual/select/dark.png"
         ],
-        "notes": "\u9009\u4e2d\u9879\u5bf9\u52fe\u53ef\u89c1\uff1b\u5f39\u5c42\u6700\u5c0f\u5bbd\u5ea6\u4e0e trigger \u4e00\u81f4\uff08\u672c\u6b21\u4fee\u590d\uff09\u3002",
+        "notes": "选中项对勾可见；弹层最小宽度与 trigger 一致（本次修复）。",
         "issues": []
       }
     ]

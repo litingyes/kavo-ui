@@ -74,7 +74,7 @@
       "gaps": [],
       "excludedScenarios": [],
       "reason": "",
-      "notes": "Composes the Dialog primitives with alertdialog defaults; no separate focus or layer implementation."
+      "notes": "Composes the Dialog primitives with alertdialog defaults; Header and Footer are layout parts and Content.size maps sm/md/lg to dialog width tokens."
     },
     {
       "id": "autocomplete",
@@ -753,7 +753,7 @@
       "gaps": [],
       "excludedScenarios": [],
       "reason": "",
-      "notes": ""
+      "notes": "When onFormSubmit is provided the native form renders with noValidate so custom field errors are not blocked by constraint validation; pass noValidate={false} to opt out."
     },
     {
       "id": "input",
@@ -1343,7 +1343,7 @@
       "excludedParts": [
         {
           "part": "Label",
-          "reason": "Kavo uses an external label with aria-labelledby instead of a Select.Label part."
+          "reason": "Kavo composes Select with Field.Label and Field.Root instead of a Select.Label part."
         },
         {
           "part": "Backdrop",
@@ -1415,7 +1415,7 @@
         }
       ],
       "reason": "",
-      "notes": ""
+      "notes": "Composes with Field.Root for the control id and ARIA state. Inside a modal dialog the listbox registers its own layer and paints in the modal band."
     },
     {
       "id": "separator",

@@ -1,6 +1,8 @@
 @layer kavo.components {
   .kavo-select-positioner {
-    z-index: var(--kavo-z-popover);
+    /* The listbox shares the portal root with modal surfaces; without the modal
+       band it would paint behind the dialog backdrop. Toasts and tooltips stay higher. */
+    z-index: calc(var(--kavo-z-modal) + 2);
   }
 
   .kavo-select-trigger {

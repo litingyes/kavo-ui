@@ -31,9 +31,13 @@ export function readControlValue(root: HTMLElement | null, name?: string): unkno
   const form = root.closest('form');
   if (form instanceof HTMLFormElement && name) {
     const values = new FormData(form).getAll(name);
-    if (values.length === 0) return undefined;
-    return values.length === 1 ? values[0] : values;
+    if (values.length > 0) return values.length === 1 ? values[0] : values;
   }
+
+  // Select and other popup controls expose their value as a contract hook
+  // instead of a native input value.
+  const selectTrigger = root.querySelector<HTMLElement>('[data-kavo-select-trigger]');
+  if (selectTrigger) return selectTrigger.dataset.value ?? undefined;
 
   const control = getControl(root);
   if (!control) return undefined;
@@ -57,6 +61,7 @@ export function readFormValues(root: HTMLElement | null): FormValues {
 }
 
 export function focusFirstControl(root: HTMLElement | null): void {
-  const control = getControl(root);
+  const control =
+    getControl(root) ?? root?.querySelector<HTMLElement>('[data-kavo-select-trigger]') ?? null;
   control?.focus();
 }

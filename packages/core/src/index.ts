@@ -30,6 +30,7 @@ export {
 } from './focus/focus-scope';
 export {
   registerLayer,
+  isNodeInLayerAbove,
   type DismissReason,
   type LayerOptions,
   __getLayerCountForTests,

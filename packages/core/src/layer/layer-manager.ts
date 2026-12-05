@@ -151,6 +151,23 @@ export function registerLayer(layer: LayerOptions): () => void {
   };
 }
 
+/**
+ * True when `target` sits in an open layer that does not contain `container`.
+ *
+ * Field uses this to distinguish "focus moved into a portaled popup opened from
+ * this field" from "focus left the field". Layers that own the container (the
+ * dialog the field is rendered in) do not count.
+ */
+export function isNodeInLayerAbove(target: Node | null, container: Node | null): boolean {
+  if (!target) return false;
+  return layers.some((layer) => {
+    const node = layer.nodeRef.current;
+    if (!node) return false;
+    if (container && node.contains(container)) return false;
+    return node.contains(target);
+  });
+}
+
 /** @internal Test helper. */
 export function __resetLayerStackForTests(): void {
   const modalLayers = layers.filter((layer) => layer.modal).length;
