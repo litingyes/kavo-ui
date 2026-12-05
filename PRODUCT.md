@@ -66,12 +66,16 @@ behavior. There is no Vue package and no committed Vue consumer yet — see
 ## Status
 
 v0.1 is complete: 37 Base UI parity components plus seven Kavo-specific app surfaces (44 components
-total), and two patterns (Confirmation and Data Table). All 44 components are beta; both patterns are
-experimental. No component is stable — stable needs a recorded VoiceOver/Safari review. Not
-published to npm.
+total), and five patterns (Confirmation, Data Table, Select in Field, Dialog Form and Table
+Selection). All 44 components are beta; all five patterns are experimental. No component is stable —
+stable needs a recorded VoiceOver/Safari review. Not published to npm.
 
 Wave 8 adds the first consumer proof: a standalone app (`examples/console`) that installs the packed
 tarballs, builds, server-renders, runs React 18 and passes browser accessibility checks, plus an
 8-run agent pilot whose blind review favours the knowledge condition (4.25 vs 3.75) but surfaces
 real composition defects to fix before publishing. See
 [`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md).
+
+Wave 9C makes knowledge consumable on its own: guides and example source are embedded in
+`knowledge.json`, `kavo inspect` renders the guide/recipe and examples, and the three composition
+recipes (Select in Field, Dialog Form, Table Selection) ship with stories and browser evidence.

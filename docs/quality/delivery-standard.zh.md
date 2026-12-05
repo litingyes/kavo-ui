@@ -12,7 +12,7 @@
 | Beta         | Experimental + 自动视觉契约全绿（VD-1–VD-10）+ `verification.visual: true`       | `pnpm test`、`pnpm test:browser`、`kavo validate`               |
 | Stable       | Beta + 模型视觉走查 `pass`（`verification.visualReview`）+ 人工 VoiceOver `pass` | `packages/knowledge/evidence/`                                  |
 
-当前 44 个组件全部为 beta；2 个 pattern 为 experimental；没有组件标记 stable。
+当前 44 个组件全部为 beta；5 个 pattern 为 experimental；没有组件标记 stable。
 
 ## 2. 视觉交付标准（VD）
 

@@ -28,6 +28,18 @@ The schema is authored with Zod and published as Draft 2020-12 JSON Schema:
 - `packages/knowledge/schema/component.schema.json`
 - `packages/knowledge/schema/pattern.schema.json`
 
+## Guides and examples ship with the bundle
+
+The build embeds each guide body and example source in `knowledge.json`. The Storybook-only import
+and `<Meta>` wrapper are stripped; code fences and ordinary imports are kept. That makes the
+installed package self-contained: `kavo inspect` renders the guide/recipe and the runnable example
+without repository paths.
+
+```bash
+pnpm kavo inspect dialog --section guide,examples
+pnpm kavo inspect select-field
+```
+
 ## API is generated, not copied
 
 `react-docgen-typescript` reads the TypeScript source. The manifest never stores prop types, so the
@@ -44,6 +56,7 @@ pnpm kavo list
 pnpm kavo search "user management"
 pnpm kavo inspect dialog
 pnpm kavo inspect dialog --json
+pnpm kavo inspect dialog --section guide,examples
 pnpm kavo validate --trace
 ```
 

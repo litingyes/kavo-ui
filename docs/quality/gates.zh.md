@@ -8,7 +8,7 @@
 | Beta         | Story 文件与导出存在；至少一个 test 文件；axe 开启；`verification.visual: true`；anatomy 部件均有 story；所有 `must` 行为有 testId；键盘/焦点/ARIA 测试通过 |
 | Stable       | Beta + 模型视觉走查 `pass` + 人工 VoiceOver/Safari `pass` + 所有行为可追溯 + RTL/forced-colors/reduced-motion/320px reflow 证据                             |
 
-当前 44 个组件全部为 beta；confirmation 与 data-table 两个 pattern 为 experimental。所有组件都通过自动视觉契约与模型截图走查，人工 VoiceOver 尚未记录，因此不虚标 stable。
+当前 44 个组件全部为 beta；confirmation、data-table、select-field、dialog-form、table-selection 五个 pattern 为 experimental。所有组件都通过自动视觉契约与模型截图走查，人工 VoiceOver 尚未记录，因此不虚标 stable。
 
 ## 2. 自动化门禁
 

@@ -4,11 +4,12 @@
 
 Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
 
-> 当前状态：**Wave 8 完成**。44 个组件（37 个 Base UI parity + 7 个 Kavo 自有应用层组件）全部
-> beta；2 个 pattern（Confirmation、Data Table）experimental。打包/tarball 安装、独立消费应用、
-> SSR、React 18 与消费端 CLI 已证明；4 任务 × 2 条件的 agent pilot 8/8 通过验收，下一步主线见
-> [`docs/roadmap.zh.md`](docs/roadmap.zh.md)。`pnpm kavo parity --strict` 仍为 0 planned / 0 partial，
-> stable 需要人工 VoiceOver 证据。覆盖台账见
+> 当前状态：**Wave 9C 完成**。44 个组件（37 个 Base UI parity + 7 个 Kavo 自有应用层组件）全部
+> beta；5 个 pattern（Confirmation、Data Table、Select Field、Dialog Form、Table Selection）
+> experimental。打包/tarball 安装、独立消费应用、SSR、React 18 与消费端 CLI 已证明；guide 与
+> 示例已内嵌进 `knowledge.json`，安装后 `kavo inspect` 可直接读取；4 任务 × 2 条件的 agent pilot
+> 8/8 通过验收，下一步主线见 [`docs/roadmap.zh.md`](docs/roadmap.zh.md)。`pnpm kavo parity --strict`
+> 仍为 0 planned / 0 partial，stable 需要人工 VoiceOver 证据。覆盖台账见
 > [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)，范围与排除项见
 > [`docs/parity/base-ui.zh.md`](docs/parity/base-ui.zh.md)。
 
@@ -50,6 +51,7 @@ CLI：
 ```bash
 pnpm kavo list
 pnpm kavo inspect dialog
+pnpm kavo inspect dialog --section guide,examples
 pnpm kavo search "confirmation"
 pnpm kavo validate --trace
 pnpm kavo parity --strict
@@ -76,17 +78,17 @@ pnpm test:consumer
 Agent pilot 的设计、8 次运行结果、盲评与摩擦清单见
 [`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md)。
 
-## 验证状态（Wave 0–8）
+## 验证状态（Wave 9C）
 
 | 项               | 结果                                                                                                                                                                                          |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript       | `tsc --noEmit` 通过                                                                                                                                                                           |
 | Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                                                               |
-| Vitest           | 615 tests / 150 files                                                                                                                                                                         |
-| Playwright       | 2304 tests：1901 passed / 403 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                                                             |
-| axe              | 163 个组件级扫描（light/dark）零 violation                                                                                                                                                    |
+| Vitest           | 636 tests / 152 files                                                                                                                                                                         |
+| Playwright       | 2400 tests：1997 passed / 403 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                                                             |
+| axe              | 169 个组件/pattern 级扫描（light/dark）零 violation                                                                                                                                           |
 | ARIA snapshot    | 30 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer、Table、Pagination、Breadcrumb |
-| Knowledge trace  | 44 components + 2 patterns；293 个行为（224 个 must），0 missing                                                                                                                              |
+| Knowledge trace  | 44 components + 5 patterns；313 个行为（243 个 must），0 missing                                                                                                                              |
 | Token            | 241 tokens，含 light/dark 对比度测试                                                                                                                                                          |
 | 视觉契约         | 44 组件 × light/dark computed-style；原生控件隐藏、焦点环、主题表面、story console sweep                                                                                                      |
 | 模型视觉走查     | 44/44 pass；88 张 light/dark 截图（`packages/knowledge/evidence/visual/`）；reviewer `model:deepseek-v4.1-flash`                                                                              |
@@ -97,7 +99,9 @@ Agent pilot 的设计、8 次运行结果、盲评与摩擦清单见
 
 每个 beta 组件都通过自动视觉契约（`verification.visual: true`）与模型截图走查
 （`verification.visualReview` 44/44 pass），但人工 VoiceOver/Safari 证据尚未记录，因此 44 个组件
-全部保持 **beta**，不标 stable；2 个 pattern 为 experimental。`covered` 表示台账范围内
+全部保持 **beta**，不标 stable；5 个 pattern 为 experimental。Wave 9C 后的知识统计：
+44 components + 5 patterns、313 个行为（243 个 `must`）、0 missing；guide 与示例源码内嵌在
+`knowledge.json`，`kavo inspect` 默认输出 `## Guide` / `## Recipe` 与代码块。`covered` 表示台账范围内
 parts/scenarios 已覆盖；Menu 顶层 hover、多选/chips、async、toast priority/limit、drawer swipe/snap
 等排除项逐条记录在台账，不静默略过。Wave 7 的 Card/Badge/Skeleton/Empty/Table/Pagination/Breadcrumb
 不改变 Base UI 的 37 项覆盖结论，只在 `extensions` 中登记。
@@ -116,6 +120,9 @@ parts/scenarios 已覆盖；Menu 顶层 hover、多选/chips、async、toast pri
 - 设计记录：`docs/superpowers/specs/2026-11-30-kavo-ui-initialization-design.zh.md`
 - Base UI parity：`docs/parity/base-ui.zh.md`、`docs/superpowers/plans/2026-12-02-base-ui-parity.zh.md`
 - Wave 7 App Surfaces：`docs/superpowers/plans/2026-12-04-app-surfaces.zh.md`
+- Wave 8 Consumer First：`docs/benchmarks/2026-12-04-consumer-first.zh.md`、`docs/superpowers/plans/2026-12-04-consumer-first.zh.md`
+- Wave 9A/9B 组合阻塞：`docs/superpowers/specs/2026-12-05-composition-blockers-design.zh.md`
+- Wave 9C 知识随包与 recipe：`docs/superpowers/specs/2026-12-05-knowledge-recipes-design.zh.md`、`docs/superpowers/plans/2026-12-05-knowledge-recipes.zh.md`
 - 架构：`docs/architecture/`
 - 设计语言：`docs/design/foundations.zh.md`
 - 质量门槛：`docs/quality/gates.zh.md`

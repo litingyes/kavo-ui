@@ -20,11 +20,20 @@ ARIA、validate 读值、FormData 提交、change 同步）。设计记录见
 实施计划见
 [`docs/superpowers/plans/2026-12-05-composition-blockers.zh.md`](./superpowers/plans/2026-12-05-composition-blockers.zh.md)。
 
+Wave 9C 已完成（2026-12-05）：`knowledge.json` 内嵌去 Storybook 包装的 guide 与示例源码，
+`kavo inspect` 默认输出 `## Guide` / `## Recipe` 与代码块，安装 tarball 后即可读取；Data Table
+明确“表头只作用于当前页、行选择跨页保留”的范围，并补跨页回归；新增 `select-field`、
+`dialog-form`、`table-selection` 三个 experimental recipe，各自带 guide、示例、`Patterns/*` story
+和四个浏览器项目的回归。设计记录见
+[`docs/superpowers/specs/2026-12-05-knowledge-recipes-design.zh.md`](./superpowers/specs/2026-12-05-knowledge-recipes-design.zh.md)，
+实施计划见
+[`docs/superpowers/plans/2026-12-05-knowledge-recipes.zh.md`](./superpowers/plans/2026-12-05-knowledge-recipes.zh.md)。
+
 | 交付 | 内容                                                                                                                                          | 状态   |
 | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | 9A   | P0 组合缺陷：Select 在 Dialog 内的 layer/焦点/Escape；Field required 的 label；Form 原生校验；AlertDialog Header/Footer/size                  | 已完成 |
 | 9B   | P1：Select.Trigger 接 Field、Select 关闭后焦点恢复、`FormValues` 类型导出、Dialog 关闭时序文档                                                | 已完成 |
-| 9C   | guide/示例随 knowledge 发布；`kavo inspect` 输出 guide/recipe；修正 Data Table 选择语义；补 Select+Field、Dialog+Form、Table selection recipe | 待开始 |
+| 9C   | guide/示例随 knowledge 发布；`kavo inspect` 输出 guide/recipe；修正 Data Table 选择语义；补 Select+Field、Dialog+Form、Table selection recipe | 已完成 |
 | 9D   | v0.2 发布就绪：npm org、changesets、去 private、publishConfig、per-package README、发布后冒烟                                                 | 待开始 |
 | 9E   | Stable 核心 8–10 组件的人工 VoiceOver/Safari 证据（并行，需人工）                                                                             | 待开始 |
 
@@ -90,7 +99,7 @@ Base UI Parity 已闭环（Wave 0–6）。Parity 解决的是交互原语；真
 ## 后续 Pattern（Wave 9 之后）
 
 Wave 8 证明 agent 能组合现有组件；缺的是 Select+Field、Dialog+Form、Table selection 这类
-recipe，而不是更多组件。先把 recipe 沉淀进 knowledge，再按真实需求评估：
+recipe，而不是更多组件。9C 已把这三条 recipe 沉淀进 knowledge；下一步按真实需求评估：
 
 - Settings Form。
 - CRUD / User Management（基于 Data Table pattern + Checkbox + Menu）。

@@ -98,15 +98,21 @@ it('dialog.escape-to-close: closes on Escape', ...)
 component.json + guide.mdx + examples
            │
            ├── Zod 校验
+           ├── guide 去 Storybook 包装 + 示例源码 → docs
            ├── react-docgen-typescript 提取 API
            ▼
-   knowledge.json（components + patterns + paths + api）
+   knowledge.json（components + patterns + paths + api + docs）
            │
-           ├── kavo list / search / inspect
+           ├── kavo list / search / inspect（默认输出 guide/recipe 与示例）
            ├── Storybook 文档
            ├── kavo validate --trace
            └── 未来 MCP / Registry metadata
 ```
+
+`docs` 是生成字段：`guide` 保存去掉 `@storybook/addon-docs` import 与 `<Meta />` 的 Markdown 正文，
+`examples` 保存 manifest 相对路径与源码。这样安装后的 knowledge 包不依赖仓库路径，
+`kavo inspect` 与 `--json` 都能直接返回可读内容。`docs` 是 additive 字段，bundle 的
+`schemaVersion` 保持 `0.1.0`；版本与兼容策略留给发布波次。
 
 ## 7. 设计边界
 

@@ -30,6 +30,12 @@ import '@kavo-ui/react/styles.css';
    ```bash
    pnpm exec kavo inspect dialog --section intent,behavior,accessibility,api
    ```
+   Guides and examples are embedded in the installed knowledge bundle. Read the recipe and runnable
+   example when the task is a composition:
+   ```bash
+   pnpm exec kavo inspect dialog --section guide,examples
+   pnpm exec kavo inspect select-field
+   ```
 4. **Compose existing parts.** Prefer `@kavo-ui/react` components and documented compositions. Use
    `@kavo-ui/react/unstyled` when you need unstyled behavior. Do not import `@kavo-ui/primitives`:
    it holds framework-neutral contracts, not components.
@@ -67,38 +73,42 @@ import '@kavo-ui/react/styles.css';
 The catalog covers Base UI parity plus Kavo-owned app surfaces. `pnpm kavo list` and
 `packages/knowledge/dist/knowledge.json` are authoritative; do not assume this table is complete.
 
-| id                        | Use for                                       |
-| ------------------------- | --------------------------------------------- |
-| `button`                  | actions, submit, dialog footer                |
-| `card`                    | page sections, summaries, settings blocks     |
-| `badge`                   | status labels, counts, categories             |
-| `skeleton`                | loading placeholders that preserve layout     |
-| `empty`                   | no-results and first-run empty states         |
-| `table`                   | semantic rows/columns, sortable headers       |
-| `pagination`              | page navigation for long result sets          |
-| `breadcrumb`              | hierarchy and current location                |
-| `checkbox`                | independent choices, parent/child selection   |
-| `checkbox-group`          | array values, select-all parent               |
-| `switch`                  | immediate on/off settings                     |
-| `radio-group`             | exactly one option from a short list          |
-| `toggle` / `toggle-group` | pressed formatting/filter actions             |
-| `fieldset`                | native group + legend, disabled section       |
-| `form`                    | field registration, validation, server errors |
-| `field`                   | label + description + error + control wiring  |
-| `input`                   | single-line text/email/password/search        |
-| `select`                  | one option from a known set                   |
-| `menu`                    | command menus, row actions, checkbox/radio    |
-| `context-menu`            | right-click / Shift+F10 actions               |
-| `menubar`                 | application menu bar                          |
-| `combobox`                | filtered single-select with a text input      |
-| `autocomplete`            | type-ahead suggestions                        |
-| `navigation-menu`         | site navigation with hover/click panels       |
-| `toast`                   | transient status feedback                     |
-| `drawer`                  | modal edge panel / bottom sheet               |
-| `tabs`                    | related panels, settings sections             |
-| `dialog`                  | focused forms, confirmations, modal content   |
-| `confirmation` (pattern)  | destructive/irreversible confirmation         |
-| `data-table` (pattern)    | filtered, sorted, paged table with selection  |
+| id                          | Use for                                       |
+| --------------------------- | --------------------------------------------- |
+| `button`                    | actions, submit, dialog footer                |
+| `card`                      | page sections, summaries, settings blocks     |
+| `badge`                     | status labels, counts, categories             |
+| `skeleton`                  | loading placeholders that preserve layout     |
+| `empty`                     | no-results and first-run empty states         |
+| `table`                     | semantic rows/columns, sortable headers       |
+| `pagination`                | page navigation for long result sets          |
+| `breadcrumb`                | hierarchy and current location                |
+| `checkbox`                  | independent choices, parent/child selection   |
+| `checkbox-group`            | array values, select-all parent               |
+| `switch`                    | immediate on/off settings                     |
+| `radio-group`               | exactly one option from a short list          |
+| `toggle` / `toggle-group`   | pressed formatting/filter actions             |
+| `fieldset`                  | native group + legend, disabled section       |
+| `form`                      | field registration, validation, server errors |
+| `field`                     | label + description + error + control wiring  |
+| `input`                     | single-line text/email/password/search        |
+| `select`                    | one option from a known set                   |
+| `menu`                      | command menus, row actions, checkbox/radio    |
+| `context-menu`              | right-click / Shift+F10 actions               |
+| `menubar`                   | application menu bar                          |
+| `combobox`                  | filtered single-select with a text input      |
+| `autocomplete`              | type-ahead suggestions                        |
+| `navigation-menu`           | site navigation with hover/click panels       |
+| `toast`                     | transient status feedback                     |
+| `drawer`                    | modal edge panel / bottom sheet               |
+| `tabs`                      | related panels, settings sections             |
+| `dialog`                    | focused forms, confirmations, modal content   |
+| `alert-dialog`              | destructive confirmation, blocking decision   |
+| `confirmation` (pattern)    | destructive/irreversible confirmation         |
+| `data-table` (pattern)      | filtered, sorted, paged table with selection  |
+| `select-field` (pattern)    | labelled, validated select in a form          |
+| `dialog-form` (pattern)     | modal form with validation and focus return   |
+| `table-selection` (pattern) | row selection, batch action, confirmation     |
 
 ## Base UI parity
 
@@ -134,7 +144,7 @@ pnpm kavo parity --wave 5
 
 ## Status
 
-All 44 components are **beta**; the two patterns are **experimental**. Stable requires automated
+All 44 components are **beta**; the five patterns are **experimental**. Stable requires automated
 checks plus a recorded VoiceOver/Safari review. If the project pins an older Kavo version, inspect the generated
 `knowledge.json` rather than relying on this file.
 

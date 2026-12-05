@@ -84,8 +84,12 @@ Install the CLI in a project that has Kavo packages:
 pnpm add -D @kavo-ui/cli
 pnpm exec kavo list
 pnpm exec kavo inspect dialog --section intent,behavior,api
+pnpm exec kavo inspect dialog --section guide,examples
 pnpm exec kavo search "confirmation"
 ```
+
+Guides and example source are embedded in the installed `@kavo-ui/knowledge` bundle, so `inspect`
+works without the Kavo repository.
 
 `kavo validate` is a repository-maintainer command; project-level validation is not shipped yet.
 
