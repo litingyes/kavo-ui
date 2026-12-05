@@ -12,7 +12,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The browser suite runs ~2k tests at the CI worker cap; allow headroom
+    # beyond the 30 minutes a failed early step used to reveal.
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
