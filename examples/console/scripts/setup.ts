@@ -74,14 +74,23 @@ for (const [id, entry] of Object.entries(packages)) {
   overrides.push(`  '${name}': file:${tarball}`);
 }
 
+// Packed tarballs are rebuilt from the workspace on every run and are not
+// byte-stable (the primitives barrel export order can change), so a frozen
+// install would compare them against stale integrity in the committed
+// lockfile. Refresh checksums instead; `verifyDepsBeforeRun` stays off so the
+// automatic install before `pnpm run` does not hit the same stale entry.
 writeFileSync(
   join(exampleDirectory, 'pnpm-workspace.yaml'),
-  `packages: []\n\noverrides:\n${overrides.join('\n')}\n`,
+  `packages: []\n\nverifyDepsBeforeRun: false\n\noverrides:\n${overrides.join('\n')}\n`,
 );
 
-execFileSync('pnpm', ['install', '--ignore-scripts'], {
-  cwd: exampleDirectory,
-  stdio: 'inherit',
-});
+execFileSync(
+  'pnpm',
+  ['install', '--ignore-scripts', '--no-frozen-lockfile', '--update-checksums'],
+  {
+    cwd: exampleDirectory,
+    stdio: 'inherit',
+  },
+);
 
 console.log(`Installed ${Object.keys(packages).length} Kavo packages from .artifacts/pack.`);

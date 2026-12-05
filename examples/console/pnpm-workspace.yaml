@@ -1,5 +1,7 @@
 packages: []
 
+verifyDepsBeforeRun: false
+
 overrides:
   '@kavo-ui/tokens': file:../../.artifacts/pack/kavo-ui-tokens-0.1.0.tgz
   '@kavo-ui/core': file:../../.artifacts/pack/kavo-ui-core-0.1.0.tgz

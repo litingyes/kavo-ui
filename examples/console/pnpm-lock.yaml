@@ -296,7 +296,7 @@ packages:
     version: 0.1.0
 
   '@kavo-ui/primitives@file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz':
-    resolution: {integrity: sha512-1TgUyIN3yuIotaelSztG7f6atsMBt/v1FFSPMd/UEDQdrsFD2PA6KoBMLZxl/GHJ57lLQ/X/9vyIvGX3Pg+QsQ==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
+    resolution: {integrity: sha512-48bONAGw6E927KJ2hqlxU0pmicxSWQj5W8Du2IDIm46JDHFRlSF8kzVu+65qsGyOVoE+xsvBJBW2AjpIyMXqeA==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
     version: 0.1.0
 
   '@kavo-ui/react@file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz':
