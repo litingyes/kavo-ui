@@ -131,7 +131,9 @@ The example's `package.json` pins the package versions; bump both it and the tar
 
 ## Adding a component
 
-1. Add a manifest and guide under `packages/knowledge/components/<id>/`.
+1. Add a manifest and guide under `packages/knowledge/components/<id>/`. Give the guide a
+   `<Meta title="Components/<Name>/Guide" />` title so Storybook groups it with the component
+   (patterns: `Patterns/<Name>/Guide`).
 2. Add the framework-neutral contract under `packages/primitives/src/<id>/`: `contract.ts` (prop getters) plus `contract.test.ts` covering the state matrix.
 3. Add the unstyled React binding under `packages/react/src/unstyled/<id>/`, using the contract's prop getters.
 4. Add the styled component, CSS, stories, and tests under `packages/react/src/components/<id>/`.

@@ -52,7 +52,8 @@ A manifest without test evidence is not stable, no matter how complete the prose
 
 ## Adding a component
 
-1. Write the manifest and guide under `packages/knowledge/components/<id>/`.
+1. Write the manifest and guide under `packages/knowledge/components/<id>/`. Give the guide a
+   `<Meta title="Components/<Name>/Guide" />` title so Storybook keeps it under the component.
 2. Write the framework-neutral contract under `packages/primitives/src/<id>/`: `contract.ts` (prop
    getters) and `contract.test.ts` (state matrix).
 3. Write the unstyled React binding under `packages/react/src/unstyled/<id>/`.
