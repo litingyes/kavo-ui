@@ -39,11 +39,7 @@ export const FieldLabel = React.forwardRef<HTMLLabelElement, FieldLabelProps>(fu
   return (
     <PrimitiveFieldLabel ref={ref} className={cx('kavo-field-label', className)} {...props}>
       {children}
-      {context?.required ? (
-        <span className="kavo-field-required" aria-hidden="true">
-          *
-        </span>
-      ) : null}
+      {context?.required ? <span className="kavo-field-required" aria-hidden="true" /> : null}
     </PrimitiveFieldLabel>
   );
 });

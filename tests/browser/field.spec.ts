@@ -4,7 +4,7 @@ import { gotoStory } from './utils';
 test.describe('Field and Input', () => {
   test('invalid field wires the error and aria-invalid', async ({ page }) => {
     await gotoStory(page, 'components-field--invalid');
-    const input = page.getByLabel(/Email/u);
+    const input = page.getByLabel('Email');
     const alert = page.getByRole('alert');
 
     await expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -20,6 +20,21 @@ test.describe('Field and Input', () => {
     const input = page.getByLabel('Display name');
     await expect(input).toBeVisible();
     await expect(input).toHaveAccessibleName('Display name');
+  });
+
+  test('field.required-indicator-hidden: the required marker stays out of the label text', async ({
+    page,
+  }) => {
+    await gotoStory(page, 'components-field--required');
+    const input = page.getByLabel('Workspace name');
+    await expect(input).toHaveAccessibleName('Workspace name');
+
+    const marker = page.locator('.kavo-field-required').first();
+    await expect(marker).toHaveAttribute('aria-hidden', 'true');
+    expect(await marker.evaluate((element) => element.textContent)).toBe('');
+    expect(await marker.evaluate((element) => getComputedStyle(element, '::before').content)).toBe(
+      '"*"',
+    );
   });
 
   test('disabled and read-only states use native attributes', async ({ page }) => {

@@ -18,6 +18,11 @@
     line-height: var(--kavo-font-line-height-snug);
   }
 
+  /* The marker is generated so the label's text content stays exactly the label. */
+  .kavo-field-required::before {
+    content: '*';
+  }
+
   .kavo-field-required {
     color: var(--kavo-color-danger-text);
     font-weight: var(--kavo-font-weight-regular);
