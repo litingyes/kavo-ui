@@ -95,6 +95,30 @@ describe('Form', () => {
     await waitFor(() => expect(screen.getByRole('form')).not.toHaveAttribute('data-submitting'));
   });
 
+  it('form.no-validate: disables native constraint validation for custom submits', () => {
+    const { rerender } = render(
+      <FormRoot aria-label="Native form">
+        <input name="email" type="email" required />
+      </FormRoot>,
+    );
+
+    expect(screen.getByRole('form')).not.toHaveAttribute('novalidate');
+
+    rerender(
+      <FormRoot aria-label="Native form" onFormSubmit={() => {}}>
+        <input name="email" type="email" required />
+      </FormRoot>,
+    );
+    expect(screen.getByRole('form')).toHaveAttribute('novalidate');
+
+    rerender(
+      <FormRoot aria-label="Native form" onFormSubmit={() => {}} noValidate={false}>
+        <input name="email" type="email" required />
+      </FormRoot>,
+    );
+    expect(screen.getByRole('form')).not.toHaveAttribute('novalidate');
+  });
+
   it('form.server-errors: marks the form invalid and forwards clearErrors', async () => {
     const onClearErrors = vi.fn<(name?: string) => void>();
 

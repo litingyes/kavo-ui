@@ -56,7 +56,13 @@ export {
   type FieldsetLegendProps,
   type FieldsetRootProps,
 } from './components/fieldset';
-export { Form, FormRoot, type FormRootProps } from './components/form';
+export {
+  Form,
+  FormRoot,
+  type FormErrors,
+  type FormRootProps,
+  type FormValues,
+} from './components/form';
 export { Input, type InputProps, type InputSize } from './components/input';
 export {
   Radio,

@@ -34,6 +34,7 @@ export const FormRoot = React.forwardRef<HTMLFormElement, FormRootProps>(functio
     validationMode = 'onSubmit',
     onFormSubmit,
     onSubmit,
+    noValidate,
     children,
     ...props
   },
@@ -107,12 +108,15 @@ export const FormRoot = React.forwardRef<HTMLFormElement, FormRootProps>(functio
   );
 
   const invalid = Object.keys(errors).length > 0;
+  // A custom submit handler owns validation. Native constraint validation would
+  // block the submit event before Kavo's fields can render their messages.
+  const resolvedNoValidate = noValidate ?? Boolean(onFormSubmit);
 
   return (
     <FormContext.Provider value={context}>
       <form
         ref={ref}
-        {...getFormRootProps({ invalid, submitting })}
+        {...getFormRootProps({ invalid, submitting, noValidate: resolvedNoValidate })}
         onSubmit={composeEventHandlers(onSubmit, (event) => {
           void handleSubmit(event);
         })}

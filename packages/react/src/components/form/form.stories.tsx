@@ -21,6 +21,9 @@ type Story = StoryObj<typeof meta>;
 const requiredName = (value: unknown): string | undefined =>
   typeof value === 'string' && value.length > 0 ? undefined : 'Name is required.';
 
+const validEmail = (value: unknown): string | undefined =>
+  typeof value === 'string' && value.includes('@') ? undefined : 'Enter a valid email.';
+
 function Submitted(): React.ReactElement {
   const [submitted, setSubmitted] = React.useState<FormValues | null>(null);
 
@@ -65,6 +68,25 @@ export const Validation: Story = {
       </Field.Root>
       <div>
         <Button type="submit">Continue</Button>
+      </div>
+    </Form>
+  ),
+};
+
+export const NativeValidation: Story = {
+  render: () => (
+    <Form
+      aria-label="Native validation"
+      style={{ width: 'min(22rem, 80vw)' }}
+      onFormSubmit={() => {}}
+    >
+      <Field.Root name="email" required validate={validEmail}>
+        <Field.Label>Email</Field.Label>
+        <Input type="email" placeholder="ada@example.com" />
+        <Field.Error />
+      </Field.Root>
+      <div>
+        <Button type="submit">Save</Button>
       </div>
     </Form>
   ),

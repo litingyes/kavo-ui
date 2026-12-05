@@ -25,6 +25,8 @@ only then passes the submitted values to the handler.
 
 - Give every field a `name` so it can register, receive server errors and appear in submitted values.
 - Use `onFormSubmit` when Kavo should intercept the submit for validation.
+- A `Form` with `onFormSubmit` sets `noValidate`, so native constraint validation cannot block Kavo's
+  field errors. Pass `noValidate={false}` to restore native validation.
 - `errors` is keyed by field name; clear it with `onClearErrors` when the user edits the field.
 - `validationMode` on `Field.Root` takes precedence over `Form`.
 - Do not rely on `onSubmit` for validated submits; use `onFormSubmit` so async validation can finish first.

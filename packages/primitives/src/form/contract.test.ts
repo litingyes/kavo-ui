@@ -11,4 +11,10 @@ describe('form contract', () => {
     expect(props['data-invalid']).toBe('');
     expect(props['data-submitting']).toBe('');
   });
+
+  it('form.no-validate: turns off native constraint validation when requested', () => {
+    expect(getFormRootProps({ noValidate: true }).noValidate).toBe(true);
+    expect(getFormRootProps({ noValidate: false }).noValidate).toBeUndefined();
+    expect(getFormRootProps().noValidate).toBeUndefined();
+  });
 });

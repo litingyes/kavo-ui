@@ -27,6 +27,20 @@ test.describe('Form', () => {
     await expect(output).toContainText('"email":"ada@example.com"');
   });
 
+  test('form.no-validate: custom errors replace native constraint validation', async ({ page }) => {
+    await gotoStory(page, 'components-form--native-validation');
+    const form = page.getByRole('form', { name: 'Native validation' });
+    await expect(form).toHaveAttribute('novalidate');
+
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByRole('alert')).toHaveText('Enter a valid email.');
+    await expect(page.getByLabel('Email')).toBeFocused();
+
+    await page.getByLabel('Email').fill('ada@example.com');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByRole('alert')).toBeHidden();
+  });
+
   test('server errors mark the form invalid and are rendered by the field', async ({ page }) => {
     await gotoStory(page, 'components-form--server-errors');
     const form = page.getByRole('form', { name: 'Server errors' });

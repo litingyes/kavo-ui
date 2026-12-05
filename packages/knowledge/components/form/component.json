@@ -74,6 +74,13 @@
       "source": "kavo",
       "level": "must",
       "testIds": ["form.field-registration"]
+    },
+    {
+      "id": "form.no-validate",
+      "description": "A Form with onFormSubmit defaults to noValidate so native constraint validation cannot block custom field errors; noValidate={false} opts out.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["form.no-validate"]
     }
   ],
   "states": {
@@ -127,19 +134,21 @@
   },
   "verification": {
     "storyFile": "packages/react/src/components/form/form.stories.tsx",
-    "stories": ["Default", "Validation", "ServerErrors"],
+    "stories": ["Default", "Validation", "ServerErrors", "NativeValidation"],
     "testFiles": [
       "packages/primitives/src/form/contract.test.ts",
       "packages/react/src/unstyled/form/form.test.tsx",
       "packages/react/src/unstyled/field/field-validation.test.tsx",
-      "packages/react/src/components/form/form.test.tsx"
+      "packages/react/src/components/form/form.test.tsx",
+      "tests/browser/form.spec.ts"
     ],
     "tests": [
       "form.submit-values",
       "form.invalid-submit",
       "form.submitting",
       "form.server-errors",
-      "form.field-registration"
+      "form.field-registration",
+      "form.no-validate"
     ],
     "a11y": {
       "axe": true,
@@ -157,7 +166,7 @@
           "packages/knowledge/evidence/visual/form/light.png",
           "packages/knowledge/evidence/visual/form/dark.png"
         ],
-        "notes": "\u5b57\u6bb5\u4e0e\u4e3b\u64cd\u4f5c\u5c42\u7ea7\u6e05\u6670\u3002",
+        "notes": "字段与主操作层级清晰。",
         "issues": []
       }
     ]
