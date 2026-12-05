@@ -12,10 +12,18 @@ Wave 8 已完成：6 个包可打包、可校验、可从 tarball 安装；`exam
 Wave 9 的顺序由证据决定：先修 P0/P1，再把 guide/recipe 随 knowledge 发布，最后发布 v0.2；
 stable 作为并行人工线。
 
+Wave 9A/9B 已完成（2026-12-05）：Select 在模态 Dialog 内注册 layer 并落在模态 z 带，关闭还焦点；
+`Field.Root required` 的星号改为 CSS 生成，label 文本保持干净；`Form` 在 `onFormSubmit` 时默认
+`noValidate`；AlertDialog 补齐 `Header`/`Footer`/`size`；Select 接入 Field/Form（control id、
+ARIA、validate 读值、FormData 提交、change 同步）。设计记录见
+[`docs/superpowers/specs/2026-12-05-composition-blockers-design.zh.md`](./superpowers/specs/2026-12-05-composition-blockers-design.zh.md)，
+实施计划见
+[`docs/superpowers/plans/2026-12-05-composition-blockers.zh.md`](./superpowers/plans/2026-12-05-composition-blockers.zh.md)。
+
 | 交付 | 内容                                                                                                                                          | 状态   |
 | ---- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| 9A   | P0 组合缺陷：Select 在 Dialog 内的 layer/焦点/Escape；Field required 的 label；Form 原生校验；AlertDialog Header/Footer/size                  | 待开始 |
-| 9B   | P1：Select.Trigger 接 Field、Select 关闭后焦点恢复、`FormValues` 类型导出、Dialog 关闭时序文档                                                | 待开始 |
+| 9A   | P0 组合缺陷：Select 在 Dialog 内的 layer/焦点/Escape；Field required 的 label；Form 原生校验；AlertDialog Header/Footer/size                  | 已完成 |
+| 9B   | P1：Select.Trigger 接 Field、Select 关闭后焦点恢复、`FormValues` 类型导出、Dialog 关闭时序文档                                                | 已完成 |
 | 9C   | guide/示例随 knowledge 发布；`kavo inspect` 输出 guide/recipe；修正 Data Table 选择语义；补 Select+Field、Dialog+Form、Table selection recipe | 待开始 |
 | 9D   | v0.2 发布就绪：npm org、changesets、去 private、publishConfig、per-package README、发布后冒烟                                                 | 待开始 |
 | 9E   | Stable 核心 8–10 组件的人工 VoiceOver/Safari 证据（并行，需人工）                                                                             | 待开始 |
