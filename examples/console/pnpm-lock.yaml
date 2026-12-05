@@ -288,19 +288,19 @@ packages:
     hasBin: true
 
   '@kavo-ui/core@file:../../.artifacts/pack/kavo-ui-core-0.1.0.tgz':
-    resolution: {integrity: sha512-kR/gT0GEepybJgkOSDLNF4gEzJgVL4rkAsVwA5wcnd9i02RceMFq3lqA806fzwZukHDKTq9QIM4mIincpIdYgA==, tarball: file:../../.artifacts/pack/kavo-ui-core-0.1.0.tgz}
+    resolution: {integrity: sha512-7BOQECTJfRxX7oqXRp+/NHQDHSasX9jSB8mx8DisxgJYaBWY8NJwOyBqMW0N7pfhSbLX9S0wibK3m7kW6OxL2w==, tarball: file:../../.artifacts/pack/kavo-ui-core-0.1.0.tgz}
     version: 0.1.0
 
   '@kavo-ui/knowledge@file:../../.artifacts/pack/kavo-ui-knowledge-0.1.0.tgz':
-    resolution: {integrity: sha512-kVprt636ARSf7IxcURWeostgwQT3GBCmLWxYjvYEQNjTR6uDpa/anVE8q4pNUGcGMOcv9zfPt5hcsvmIMqCEDA==, tarball: file:../../.artifacts/pack/kavo-ui-knowledge-0.1.0.tgz}
+    resolution: {integrity: sha512-tz36r2fYwqf2w2IYOL9IHHeFy4J3IbzlgtFUwp34yl/t185vdYVSmRF5vjvq5es+gySz2Dh+oOzkUD/Z9jeKBg==, tarball: file:../../.artifacts/pack/kavo-ui-knowledge-0.1.0.tgz}
     version: 0.1.0
 
   '@kavo-ui/primitives@file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz':
-    resolution: {integrity: sha512-s2xM1vOOZj3lM0hb2aVQ+RQaCAjJPLj9IC/w68EbVjEC/zEw6+TQptMJ6dckFJWSSNrKh9I2opz4mt5ZzvWnkg==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
+    resolution: {integrity: sha512-YFZ9YWaVmK6jw+H8zN4gY5ZpSzKa2ubQCPHhsVfRi+DDsL84xAjz5fV/OWbRMeVCP2UttEE1tccFi69tWGyRKw==, tarball: file:../../.artifacts/pack/kavo-ui-primitives-0.1.0.tgz}
     version: 0.1.0
 
   '@kavo-ui/react@file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz':
-    resolution: {integrity: sha512-3czYlGrghqy98Vtlr6ZcMX0HJVOumF5CIKZfnHBK+4ul3JMk7bkXRtE2RREW+DF6DK2MPb4Adk47oQxqyNXwKA==, tarball: file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz}
+    resolution: {integrity: sha512-Wz3CbiVNAYTYUqiZD5YA3rf8hmm2mKgZI4PfvSzk/SdMa7NqUOupwCst7cx+edWFw385N3Qrj+M0Es4Pq+DPCw==, tarball: file:../../.artifacts/pack/kavo-ui-react-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
