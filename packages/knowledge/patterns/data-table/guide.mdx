@@ -43,15 +43,30 @@ recipe, not a runtime component: it composes `Field`, `Input`, `Table`, `Checkbo
 - `page` is 1-based; the current page is clamped to the filtered page count.
 - `selected` is a set of stable row ids (email or id).
 
+## Selection scope
+
+Selection is stored by stable row id. The header checkbox is page-scoped: it selects or clears only
+the rows on the visible page and reflects checked/indeterminate for that page. Rows selected on other
+pages stay selected, and the status output reports the total selected in the filtered set.
+
+- **Cross-page (default):** the batch action applies to every selected row, including rows that are
+  currently paged or filtered away. Say so in the UI.
+- **Page-scoped (opt-in):** if the action must affect only the current page, clear the selection when
+  the page or filter changes and state the scope next to the action. Do not mix the two scopes.
+
+The header checkbox never selects rows outside the visible page, and it never clears rows selected
+elsewhere. “Select all on this page” is not “select everything that matches the filter”.
+
 ## Rules
 
 - Reset to page one when the filter changes.
 - Clamp the page when the filtered count shrinks.
-- The header checkbox selects the current page only; state the count in the status output.
+- The header checkbox selects the current page only; state the total in the status output.
 - Keep the status output outside the table so it announces on every filter change.
 - Show `Empty` instead of an empty table body; offer a clear-filter action.
 - Keep focus in the filter input while results update.
 - Do not derive selection from row indexes; paging and sorting would move it.
+- Choose the selection scope up front and state it; see “Selection scope” above.
 
 ## Accessibility
 

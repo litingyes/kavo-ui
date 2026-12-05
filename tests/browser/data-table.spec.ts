@@ -65,6 +65,45 @@ test.describe('Data Table pattern', () => {
     await expect(page.getByRole('table').getByText('0 selected', { exact: true })).toBeVisible();
   });
 
+  test('data-table.selection-persist: selection survives paging and filtering', async ({
+    page,
+  }) => {
+    await gotoStory(page, story);
+    const selectAll = page.getByRole('checkbox', {
+      name: 'Select all members on this page',
+    });
+    const ada = page.getByRole('checkbox', { name: 'Select Ada Lovelace' });
+    const filter = page.getByLabel('Filter members');
+
+    await ada.check();
+    await expect(page.getByRole('status')).toHaveText(/1 selected/u);
+
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await selectAll.check();
+    await expect(page.getByRole('status')).toHaveText(/6 selected/u);
+
+    // Filtering narrows the visible rows but keeps the selection total.
+    await filter.fill('ada');
+    await expect(ada).toBeChecked();
+    await expect(page.getByRole('status')).toHaveText(/6 selected/u);
+
+    await filter.fill('');
+    await expect(ada).toBeChecked();
+    await expect(selectAll).toBeChecked({ indeterminate: true });
+
+    // The header is indeterminate here, so the first click selects the
+    // visible page; the second clears it. Neither touches page-two rows.
+    await selectAll.click();
+    await expect(page.getByRole('status')).toHaveText(/10 selected/u);
+    await selectAll.click();
+    await expect(page.getByRole('status')).toHaveText(/5 selected/u);
+    await expect(ada).not.toBeChecked();
+
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(selectAll).toBeChecked();
+    await expect(page.getByRole('status')).toHaveText(/5 selected/u);
+  });
+
   test('data-table.empty: shows the empty state and clears the filter', async ({ page }) => {
     await gotoStory(page, story);
     const filter = page.getByLabel('Filter members');

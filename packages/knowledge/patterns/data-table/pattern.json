@@ -83,10 +83,17 @@
     },
     {
       "id": "data-table.selection",
-      "description": "Selecting all applies to the current page; selection survives paging and filtering.",
+      "description": "The header checkbox selects or clears the visible page only and reflects checked/indeterminate for that page; the status reports the total selected in the filtered set.",
       "source": "kavo",
       "level": "must",
       "testIds": ["data-table.selection"]
+    },
+    {
+      "id": "data-table.selection-persist",
+      "description": "Row selection is keyed by stable row identity and survives paging, filtering and sorting; rows selected on another page stay selected and are never silently cleared by the header checkbox.",
+      "source": "kavo",
+      "level": "must",
+      "testIds": ["data-table.selection-persist"]
     },
     {
       "id": "data-table.empty",
@@ -112,6 +119,8 @@
     "Reset to page one when the filter changes.",
     "Clamp the current page when the filtered row count shrinks.",
     "Use the header checkbox only for the visible page; never claim to select filtered-off rows.",
+    "State the selection scope in the UI: by default selected rows persist across paging and filtering, and the status reports the total.",
+    "If a batch action must apply to the current page only, scope the selection to the page (clear it when the page or filter changes) and say so; do not reuse the cross-page default.",
     "Keep the status output outside the table so it is announced on every filter change.",
     "Use the Empty component, not an empty table body, for the no-results state.",
     "Use stable row identity (email or id) as the React key and selection key."
@@ -129,6 +138,7 @@
       "data-table.sort",
       "data-table.pagination",
       "data-table.selection",
+      "data-table.selection-persist",
       "data-table.empty",
       "data-table.focus"
     ],
