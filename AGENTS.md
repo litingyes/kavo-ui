@@ -104,7 +104,7 @@ The example's `package.json` pins the package versions; bump both it and the tar
 - **Visual acceptance is a gate.** beta requires `verification.visual: true` (automated contract);
   stable requires a passing `verification.visualReview`. Visual review is a model screenshot review:
   `pnpm visual:capture`, then judge `packages/knowledge/evidence/visual/<id>/*.png` against the VD
-  checklist. The standard is `docs/quality/delivery-standard.zh.md`.
+  checklist. The standard is `docs/quality/delivery-standard.md`.
 - **Keep visual baselines local.** Pixel snapshots are Chromium-only and gitignored; CI compares
   computed styles through `tests/browser/style.spec.ts`.
 - **Use native HTML first.** No `div role="button"`; no ARIA that duplicates native semantics.

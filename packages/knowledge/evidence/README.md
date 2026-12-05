@@ -43,4 +43,4 @@ array.
 }
 ```
 
-The checklist and rule ids live in `docs/quality/delivery-standard.zh.md`.
+The checklist and rule ids live in `docs/quality/delivery-standard.md`.

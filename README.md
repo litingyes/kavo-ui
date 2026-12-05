@@ -2,51 +2,55 @@
 
 **An Agent-native Design System.** Beautifully crafted components. Structured design knowledge. Reliable AI-generated interfaces.
 
-Kavo 是一套面向 AI 时代的 UI 基础设施：组件由人精心设计和维护，页面由 Agent 可靠组合。
+Kavo is UI infrastructure for the AI era: components are carefully designed and maintained by people, and pages are reliably composed by agents.
 
-> 当前状态：**Wave 9C 完成**。44 个组件（37 个 Base UI parity + 7 个 Kavo 自有应用层组件）全部
-> beta；5 个 pattern（Confirmation、Data Table、Select Field、Dialog Form、Table Selection）
-> experimental。打包/tarball 安装、独立消费应用、SSR、React 18 与消费端 CLI 已证明；guide 与
-> 示例已内嵌进 `knowledge.json`，安装后 `kavo inspect` 可直接读取；4 任务 × 2 条件的 agent pilot
-> 8/8 通过验收，下一步主线见 [`docs/roadmap.zh.md`](docs/roadmap.zh.md)。`pnpm kavo parity --strict`
-> 仍为 0 planned / 0 partial，stable 需要人工 VoiceOver 证据。覆盖台账见
-> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json)，范围与排除项见
-> [`docs/parity/base-ui.zh.md`](docs/parity/base-ui.zh.md)。
+> Current status: **Wave 9C complete**. 44 components (37 Base UI parity + 7 Kavo-specific app
+> surfaces) are all beta; 5 patterns (Confirmation, Data Table, Select Field, Dialog Form, Table
+> Selection) are experimental. Packaging and tarball installation, the standalone consumer app, SSR,
+> React 18 and the consumer CLI are proven; guides and examples are embedded in `knowledge.json`, so
+> `kavo inspect` can read them directly after installation; the 4-task × 2-condition agent pilot
+> passed 8/8 acceptance runs. The next major workstream is in
+> [`docs/roadmap.md`](docs/roadmap.md). `pnpm kavo parity --strict` remains 0 planned / 0
+> partial; stable requires manual VoiceOver evidence. The coverage ledger is in
+> [`packages/knowledge/parity/base-ui.json`](packages/knowledge/parity/base-ui.json); scope and
+> exclusions are in [`docs/parity/base-ui.md`](docs/parity/base-ui.md).
 
-## 四层模型
+## Four-layer model
 
-| 层              | 内容                                                         | 包                                     |
-| --------------- | ------------------------------------------------------------ | -------------------------------------- |
-| Runtime         | 框架无关 DOM 内核 + 无障碍契约（角色、ARIA、键盘、`data-*`） | `@kavo-ui/core`、`@kavo-ui/primitives` |
-| Design System   | React 绑定（`/unstyled`）、Ink & Cobalt 视觉、组件、主题     | `@kavo-ui/tokens`、`@kavo-ui/react`    |
-| Knowledge       | Component/Pattern Schema、manifest、API、验证                | `@kavo-ui/knowledge`                   |
-| Agent Interface | CLI、Skill、AGENTS.md；MCP 未来消费者                        | `@kavo-ui/cli`、`skills/kavo-ui`       |
+| Layer           | Contents                                                                                 | Packages                               |
+| --------------- | ---------------------------------------------------------------------------------------- | -------------------------------------- |
+| Runtime         | Framework-neutral DOM kernel + accessibility contracts (roles, ARIA, keyboard, `data-*`) | `@kavo-ui/core`, `@kavo-ui/primitives` |
+| Design System   | React bindings (`/unstyled`), Ink & Cobalt visuals, components, themes                   | `@kavo-ui/tokens`, `@kavo-ui/react`    |
+| Knowledge       | Component/Pattern Schema, manifests, API, validation                                     | `@kavo-ui/knowledge`                   |
+| Agent Interface | CLI, Skill, AGENTS.md; MCP as a future consumer                                          | `@kavo-ui/cli`, `skills/kavo-ui`       |
 
-`@kavo-ui/primitives` 不含 React，也不产出元素：它是可访问性契约的唯一来源。渲染由
-`@kavo-ui/react`（`/unstyled` 子路径）或未来的 Vue 绑定完成。决策记录见
-[`docs/architecture/framework-strategy.zh.md`](docs/architecture/framework-strategy.zh.md)。
+`@kavo-ui/primitives` contains no React and renders no elements: it is the single source of truth for
+accessibility contracts. Rendering is done by `@kavo-ui/react` (the `/unstyled` subpath) or a future
+Vue binding. See
+[`docs/architecture/framework-strategy.md`](docs/architecture/framework-strategy.md) for the
+decision record.
 
-## 快速开始（仓库内）
+## Quick start (in this repository)
 
 ```bash
 pnpm install
 pnpm build
-pnpm pack:verify        # 打包并校验 exports/bin/files
+pnpm pack:verify        # pack and verify exports/bin/files
 pnpm tokens:build
 pnpm storybook          # http://127.0.0.1:6006
 pnpm check              # Oxlint + Oxfmt + landmines
 pnpm test               # Vitest
 pnpm build-storybook:test
-pnpm test:browser       # Playwright（CI 用静态 Storybook）
-VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts   # 本地像素基线
-pnpm --dir examples/console run setup   # 从 tarball 安装消费示例
-pnpm test:consumer      # 消费示例的浏览器 a11y/样式/320px 检查
-pnpm visual:capture     # 生成模型走查截图（light/dark）
-CAPTURE_COMPONENTS=card,table pnpm visual:capture   # 只重拍指定组件
-# 或一条命令：pnpm test:browser:ci
+pnpm test:browser       # Playwright (CI uses a static Storybook)
+VISUAL=1 pnpm test:browser -- tests/browser/visual.spec.ts   # local pixel baselines
+pnpm --dir examples/console run setup   # install the consumer example from tarballs
+pnpm test:consumer      # consumer app browser a11y/style/320px checks
+pnpm visual:capture     # capture model review screenshots (light/dark)
+CAPTURE_COMPONENTS=card,table pnpm visual:capture   # re-capture only the named components
+# Or run everything with: pnpm test:browser:ci
 ```
 
-CLI：
+CLI:
 
 ```bash
 pnpm kavo list
@@ -58,10 +62,11 @@ pnpm kavo parity --strict
 pnpm kavo parity --missing
 ```
 
-## 消费示例（Wave 8）
+## Consumer example (Wave 8)
 
-[`examples/console`](examples/console/README.md) 是一个**不在根 workspace** 的独立 pnpm 项目。
-它不解析 workspace 源码，只从 `.artifacts/pack/*.tgz` 安装，用来证明真实的消费者路径：
+[`examples/console`](examples/console/README.md) is a standalone pnpm project **outside the root
+workspace**. It does not resolve workspace source; it installs from `.artifacts/pack/*.tgz`, proving
+the real consumer path:
 
 ```bash
 pnpm build
@@ -75,62 +80,68 @@ pnpm --dir examples/console run cli:smoke
 pnpm test:consumer
 ```
 
-Agent pilot 的设计、8 次运行结果、盲评与摩擦清单见
-[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md)。
+The agent pilot design, the eight run results, the blind reviews and the friction list are in
+[`docs/benchmarks/2026-12-04-consumer-first.md`](docs/benchmarks/2026-12-04-consumer-first.md).
 
-## 验证状态（Wave 9C）
+## Verification status (Wave 9C)
 
-| 项               | 结果                                                                                                                                                                                          |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TypeScript       | `tsc --noEmit` 通过                                                                                                                                                                           |
-| Vite+ `vp check` | Oxlint + Oxfmt + landmines 通过                                                                                                                                                               |
-| Vitest           | 636 tests / 152 files                                                                                                                                                                         |
-| Playwright       | 2400 tests：1997 passed / 403 skipped（Chromium、Firefox、WebKit、mobile-webkit）                                                                                                             |
-| axe              | 169 个组件/pattern 级扫描（light/dark）零 violation                                                                                                                                           |
-| ARIA snapshot    | 30 个场景：Dialog、Tabs、Field、Form、选择控件、disclosure、Tooltip、Popover、PreviewCard、Select、Menu（含 submenu）、Combobox、NavigationMenu、Toast、Drawer、Table、Pagination、Breadcrumb |
-| Knowledge trace  | 44 components + 5 patterns；313 个行为（243 个 must），0 missing                                                                                                                              |
-| Token            | 241 tokens，含 light/dark 对比度测试                                                                                                                                                          |
-| 视觉契约         | 44 组件 × light/dark computed-style；原生控件隐藏、焦点环、主题表面、story console sweep                                                                                                      |
-| 模型视觉走查     | 44/44 pass；88 张 light/dark 截图（`packages/knowledge/evidence/visual/`）；reviewer `model:deepseek-v4.1-flash`                                                                              |
-| Base UI parity   | 37 covered / 0 partial / 0 planned + 7 extensions；`pnpm kavo parity --strict`                                                                                                                |
-| 打包契约         | 6 个包；exports/bin/files 0 error；workspace/file 协议 0 残留                                                                                                                                 |
-| 消费应用         | `examples/console`：tarball 安装、SSR、React 18.3、consumer Playwright（light/dark axe 0、320px 无溢出）                                                                                      |
-| Agent pilot      | 8/8 验收通过；盲评 knowledge 4.25 / package 3.75；摩擦与 Wave 9 排序见 benchmark 报告                                                                                                         |
+| Item                | Result                                                                                                                                                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TypeScript          | `tsc --noEmit` passes                                                                                                                                                                                             |
+| Vite+ `vp check`    | Oxlint + Oxfmt + landmines pass                                                                                                                                                                                   |
+| Vitest              | 636 tests / 152 files                                                                                                                                                                                             |
+| Playwright          | 2400 tests: 1997 passed / 403 skipped (Chromium, Firefox, WebKit, mobile-webkit)                                                                                                                                  |
+| axe                 | 169 component/pattern scans (light/dark), zero violations                                                                                                                                                         |
+| ARIA snapshot       | 30 scenarios: Dialog, Tabs, Field, Form, selection controls, disclosure, Tooltip, Popover, PreviewCard, Select, Menu (including submenus), Combobox, NavigationMenu, Toast, Drawer, Table, Pagination, Breadcrumb |
+| Knowledge trace     | 44 components + 5 patterns; 313 behaviors (243 `must`), 0 missing                                                                                                                                                 |
+| Token               | 241 tokens, including light/dark contrast tests                                                                                                                                                                   |
+| Visual contract     | 44 components × light/dark computed-style; native control hiding, focus rings, theme surfaces, story console sweep                                                                                                |
+| Model visual review | 44/44 pass; 88 light/dark screenshots (`packages/knowledge/evidence/visual/`); reviewer `model:deepseek-v4.1-flash`                                                                                               |
+| Base UI parity      | 37 covered / 0 partial / 0 planned + 7 extensions; `pnpm kavo parity --strict`                                                                                                                                    |
+| Packaging contract  | 6 packages; exports/bin/files 0 errors; 0 workspace/file protocol leftovers                                                                                                                                       |
+| Consumer app        | `examples/console`: tarball install, SSR, React 18.3, consumer Playwright (light/dark axe 0, no 320px overflow)                                                                                                   |
+| Agent pilot         | 8/8 acceptance runs; blind review knowledge 4.25 / package 3.75; friction and Wave 9 ranking in the benchmark report                                                                                              |
 
-每个 beta 组件都通过自动视觉契约（`verification.visual: true`）与模型截图走查
-（`verification.visualReview` 44/44 pass），但人工 VoiceOver/Safari 证据尚未记录，因此 44 个组件
-全部保持 **beta**，不标 stable；5 个 pattern 为 experimental。Wave 9C 后的知识统计：
-44 components + 5 patterns、313 个行为（243 个 `must`）、0 missing；guide 与示例源码内嵌在
-`knowledge.json`，`kavo inspect` 默认输出 `## Guide` / `## Recipe` 与代码块。`covered` 表示台账范围内
-parts/scenarios 已覆盖；Menu 顶层 hover、多选/chips、async、toast priority/limit、drawer swipe/snap
-等排除项逐条记录在台账，不静默略过。Wave 7 的 Card/Badge/Skeleton/Empty/Table/Pagination/Breadcrumb
-不改变 Base UI 的 37 项覆盖结论，只在 `extensions` 中登记。
+Every beta component passes the automated visual contract (`verification.visual: true`) and a model
+screenshot review (`verification.visualReview`, 44/44 pass), but manual VoiceOver/Safari evidence is
+not recorded, so all 44 components stay **beta** and are not labeled stable; the 5 patterns are
+experimental. Knowledge statistics after Wave 9C: 44 components + 5 patterns, 313 behaviors (243
+`must`), 0 missing; guides and example source are embedded in `knowledge.json`, and `kavo inspect`
+emits `## Guide` / `## Recipe` plus code blocks by default. `covered` means the parts/scenarios in
+the ledger are covered; exclusions such as Menu top-level hover, multi-select/chips, async, toast
+priority/limit, and drawer swipe/snap are recorded item by item in the ledger, never silently
+skipped. Wave 7's Card/Badge/Skeleton/Empty/Table/Pagination/Breadcrumb do not change the 37-item
+Base UI coverage conclusion; they are only registered under `extensions`.
 
-## 设计原则
+## Design principles
 
-- **原生优先**：表单控件使用原生 HTML；复合/浮层组件使用 ARIA 组合，不把可交互元素降级为 `div`。
-- **契约先于实现**：`aria-*`、`data-*` 与键盘语义只写在 `packages/primitives`，框架层不得重复实现。
-- **Token 是唯一事实来源**：组件不硬编码颜色；Tailwind 只是可选适配层。
-- **知识可验证**：每个 `must` 无障碍行为都有 testId，`kavo validate --trace` 可证明。
-- **状态完整**：Appearance / Interaction / Data 三轴状态都要有 story 和测试。
-- **不虚标 stable**：stable 需要自动化 + 人工 VoiceOver 证据。
+- **Native first**: form controls use native HTML; composite/overlay components use ARIA composition
+  and never downgrade interactive elements to `div`.
+- **Contract before implementation**: `aria-*`, `data-*` and keyboard semantics live only in
+  `packages/primitives`; framework layers must not reimplement them.
+- **Tokens are the single source of truth**: components do not hard-code colors; Tailwind is only an
+  optional adapter.
+- **Knowledge is verifiable**: every `must` accessibility behavior has a testId, provable with
+  `kavo validate --trace`.
+- **Complete states**: every Appearance / Interaction / Data state needs a story and a test.
+- **No unearned stable**: **stable** requires automated plus manual VoiceOver evidence.
 
-## 文档
+## Documentation
 
-- 设计记录：`docs/superpowers/specs/2026-11-30-kavo-ui-initialization-design.zh.md`
-- Base UI parity：`docs/parity/base-ui.zh.md`、`docs/superpowers/plans/2026-12-02-base-ui-parity.zh.md`
-- Wave 7 App Surfaces：`docs/superpowers/plans/2026-12-04-app-surfaces.zh.md`
-- Wave 8 Consumer First：`docs/benchmarks/2026-12-04-consumer-first.zh.md`、`docs/superpowers/plans/2026-12-04-consumer-first.zh.md`
-- Wave 9A/9B 组合阻塞：`docs/superpowers/specs/2026-12-05-composition-blockers-design.zh.md`
-- Wave 9C 知识随包与 recipe：`docs/superpowers/specs/2026-12-05-knowledge-recipes-design.zh.md`、`docs/superpowers/plans/2026-12-05-knowledge-recipes.zh.md`
-- 架构：`docs/architecture/`
-- 设计语言：`docs/design/foundations.zh.md`
-- 质量门槛：`docs/quality/gates.zh.md`
-- 交付标准与视觉验收：`docs/quality/delivery-standard.zh.md`
-- 视觉审计：`docs/quality/visual-audit.zh.md`
-- Roadmap：`docs/roadmap.zh.md`
-- Agent 指南：`AGENTS.md`、`skills/kavo-ui/SKILL.md`
-- 产品与设计：`PRODUCT.md`、`DESIGN.md`
+- Design record: `docs/superpowers/specs/2026-11-30-kavo-ui-initialization-design.md`
+- Base UI parity: `docs/parity/base-ui.md`, `docs/superpowers/plans/2026-12-02-base-ui-parity.md`
+- Wave 7 App Surfaces: `docs/superpowers/plans/2026-12-04-app-surfaces.md`
+- Wave 8 Consumer First: `docs/benchmarks/2026-12-04-consumer-first.md`, `docs/superpowers/plans/2026-12-04-consumer-first.md`
+- Wave 9A/9B composition blockers: `docs/superpowers/specs/2026-12-05-composition-blockers-design.md`
+- Wave 9C knowledge shipping and recipes: `docs/superpowers/specs/2026-12-05-knowledge-recipes-design.md`, `docs/superpowers/plans/2026-12-05-knowledge-recipes.md`
+- Architecture: `docs/architecture/`
+- Design language: `docs/design/foundations.md`
+- Quality gates: `docs/quality/gates.md`
+- Delivery standard and visual acceptance: `docs/quality/delivery-standard.md`
+- Visual audit: `docs/quality/visual-audit.md`
+- Roadmap: `docs/roadmap.md`
+- Agent guides: `AGENTS.md`, `skills/kavo-ui/SKILL.md`
+- Product and design: `PRODUCT.md`, `DESIGN.md`
 
 ## License
 

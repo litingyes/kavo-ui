@@ -318,7 +318,7 @@
           "packages/knowledge/evidence/visual/field/light.png",
           "packages/knowledge/evidence/visual/field/dark.png"
         ],
-        "notes": "label 13px/500、description 13px；帮助与错误间距正常。",
+        "notes": "Label 13px/500, description 13px; helper and error spacing is normal.",
         "issues": []
       }
     ]

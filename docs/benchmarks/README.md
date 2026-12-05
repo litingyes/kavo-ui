@@ -44,7 +44,7 @@ node scripts/bench-evaluate.ts --id t1-knowledge --task t1
 4. A separate reviewer agent reads only `diff.patch`, the acceptance result and the task contract
    (never the condition) and scores the work 1–5 on five dimensions.
 5. Results land in `docs/benchmarks/results/`; the report is
-   `docs/benchmarks/2026-12-04-consumer-first.zh.md`.
+   `docs/benchmarks/2026-12-04-consumer-first.md`.
 
 ## Rules the agent receives
 

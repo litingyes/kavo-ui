@@ -210,7 +210,7 @@
           "packages/knowledge/evidence/visual/alert-dialog/light.png",
           "packages/knowledge/evidence/visual/alert-dialog/dark.png"
         ],
-        "notes": "Header/Footer 组合后标题与描述间距更紧；footer 右对齐、Cancel 初始焦点环可见；light/dark 表面与文字对比一致，无裁切。",
+        "notes": "Header/Footer composition tightens the title and description spacing; the footer is right-aligned and the initial Cancel focus ring is visible; light/dark surfaces and text contrast match, with no clipping.",
         "issues": []
       }
     ]

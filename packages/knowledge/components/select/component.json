@@ -268,7 +268,7 @@
           "packages/knowledge/evidence/visual/select/light.png",
           "packages/knowledge/evidence/visual/select/dark.png"
         ],
-        "notes": "选中项对勾可见；弹层最小宽度与 trigger 一致（本次修复）。",
+        "notes": "The selected item's check mark is visible; the popup minimum width matches the trigger (fixed in this pass).",
         "issues": []
       }
     ]

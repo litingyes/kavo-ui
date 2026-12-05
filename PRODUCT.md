@@ -52,7 +52,7 @@ Positioning:
 Multi-framework support is **not** a v0.1 deliverable, but the architecture is now prepared for it: the
 accessibility contract lives in a framework-neutral layer, so a Vue binding does not require rewriting
 behavior. There is no Vue package and no committed Vue consumer yet — see
-[`docs/architecture/framework-strategy.zh.md`](docs/architecture/framework-strategy.zh.md).
+[`docs/architecture/framework-strategy.md`](docs/architecture/framework-strategy.md).
 
 ## Principles
 
@@ -74,7 +74,7 @@ Wave 8 adds the first consumer proof: a standalone app (`examples/console`) that
 tarballs, builds, server-renders, runs React 18 and passes browser accessibility checks, plus an
 8-run agent pilot whose blind review favours the knowledge condition (4.25 vs 3.75) but surfaces
 real composition defects to fix before publishing. See
-[`docs/benchmarks/2026-12-04-consumer-first.zh.md`](docs/benchmarks/2026-12-04-consumer-first.zh.md).
+[`docs/benchmarks/2026-12-04-consumer-first.md`](docs/benchmarks/2026-12-04-consumer-first.md).
 
 Wave 9C makes knowledge consumable on its own: guides and example source are embedded in
 `knowledge.json`, `kavo inspect` renders the guide/recipe and examples, and the three composition

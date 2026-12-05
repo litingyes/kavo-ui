@@ -166,7 +166,7 @@
           "packages/knowledge/evidence/visual/form/light.png",
           "packages/knowledge/evidence/visual/form/dark.png"
         ],
-        "notes": "字段与主操作层级清晰。",
+        "notes": "The field and primary action hierarchy is clear.",
         "issues": []
       }
     ]
