@@ -17,9 +17,9 @@
       "A decision that must be acknowledged"
     ],
     "avoidWhen": [
-      "Non-blocking messages \u2014 use a status or inline alert",
-      "Routine forms \u2014 use Dialog",
-      "Informational content \u2014 use a popover"
+      "Non-blocking messages — use a status or inline alert",
+      "Routine forms — use Dialog",
+      "Informational content — use a popover"
     ],
     "alternatives": [
       {
@@ -74,6 +74,16 @@
       "name": "Close",
       "required": false,
       "description": "Explicit cancel/close action."
+    },
+    {
+      "name": "Header",
+      "required": false,
+      "description": "Wraps the title and description with the dialog header layout."
+    },
+    {
+      "name": "Footer",
+      "required": false,
+      "description": "Holds the actions, aligned to the end."
     }
   ],
   "behavior": [
@@ -104,6 +114,13 @@
       "source": "kavo",
       "level": "should",
       "testIds": ["alert-dialog.styles"]
+    },
+    {
+      "id": "alert-dialog.size",
+      "description": "Content defaults to sm and accepts md and lg; each size maps to a dialog width token.",
+      "source": "kavo",
+      "level": "should",
+      "testIds": ["alert-dialog.size"]
     }
   ],
   "states": {
@@ -163,17 +180,19 @@
   },
   "verification": {
     "storyFile": "packages/react/src/components/alert-dialog/alert-dialog.stories.tsx",
-    "stories": ["Default", "Open"],
+    "stories": ["Default", "Open", "Large"],
     "testFiles": [
       "packages/primitives/src/alert-dialog/contract.test.ts",
       "packages/react/src/unstyled/alert-dialog/alert-dialog.test.tsx",
-      "packages/react/src/components/alert-dialog/alert-dialog.test.tsx"
+      "packages/react/src/components/alert-dialog/alert-dialog.test.tsx",
+      "tests/browser/alert-dialog.spec.ts"
     ],
     "tests": [
       "alert-dialog.role",
       "alert-dialog.close",
       "alert-dialog.outside-press",
-      "alert-dialog.styles"
+      "alert-dialog.styles",
+      "alert-dialog.size"
     ],
     "a11y": {
       "axe": true,
@@ -182,7 +201,7 @@
     "visual": true,
     "visualReview": [
       {
-        "date": "2026-12-04",
+        "date": "2026-12-05",
         "environment": "storybook-static, Chromium 143, 1280x720",
         "reviewer": "model:deepseek-v4.1-flash",
         "result": "pass",
@@ -191,7 +210,7 @@
           "packages/knowledge/evidence/visual/alert-dialog/light.png",
           "packages/knowledge/evidence/visual/alert-dialog/dark.png"
         ],
-        "notes": "\u6807\u9898 18/600\u3001\u63cf\u8ff0 13px\uff1bCancel \u521d\u59cb\u7126\u70b9\u4e0e destructive \u64cd\u4f5c\u7b26\u5408 alertdialog \u9884\u671f\u3002",
+        "notes": "Header/Footer 组合后标题与描述间距更紧；footer 右对齐、Cancel 初始焦点环可见；light/dark 表面与文字对比一致，无裁切。",
         "issues": []
       }
     ]

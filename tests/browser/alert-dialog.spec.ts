@@ -29,4 +29,25 @@ test.describe('AlertDialog', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });
+
+  test('alert-dialog.size: the large size follows the dialog width token', async ({ page }) => {
+    await gotoStory(page, 'components-alertdialog--large');
+    const dialog = page.getByRole('alertdialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAttribute('data-size', 'lg');
+
+    const width = await dialog.evaluate((element) => getComputedStyle(element).width);
+    const expected = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.position = 'absolute';
+      probe.style.visibility = 'hidden';
+      probe.style.width =
+        'min(var(--kavo-dialog-width-lg), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)))';
+      document.body.append(probe);
+      const value = getComputedStyle(probe).width;
+      probe.remove();
+      return value;
+    });
+    expect(width).toBe(expected);
+  });
 });

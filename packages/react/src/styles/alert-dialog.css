@@ -3,6 +3,14 @@
     width: min(var(--kavo-dialog-width-sm), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
   }
 
+  .kavo-alert-dialog-content[data-size='md'] {
+    width: min(var(--kavo-dialog-width-md), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+  }
+
+  .kavo-alert-dialog-content[data-size='lg'] {
+    width: min(var(--kavo-dialog-width-lg), calc(100vw - 2 * var(--kavo-dialog-mobile-margin)));
+  }
+
   .kavo-alert-dialog-content .kavo-dialog-footer {
     justify-content: flex-end;
   }

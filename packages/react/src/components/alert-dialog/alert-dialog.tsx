@@ -12,12 +12,17 @@ import {
   DialogBackdrop,
   DialogClose,
   DialogDescription,
+  DialogFooter,
+  DialogHeader,
   DialogTitle,
   DialogTrigger,
   DialogViewport,
   type DialogBackdropProps,
   type DialogCloseProps,
   type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogSize,
   type DialogTitleProps,
   type DialogTriggerProps,
   type DialogViewportProps,
@@ -38,23 +43,35 @@ export const AlertDialogBackdrop = DialogBackdrop;
 export type AlertDialogViewportProps = DialogViewportProps;
 export const AlertDialogViewport = DialogViewport;
 
+export type AlertDialogHeaderProps = DialogHeaderProps;
+export const AlertDialogHeader = DialogHeader;
+
 export type AlertDialogTitleProps = DialogTitleProps;
 export const AlertDialogTitle = DialogTitle;
 
 export type AlertDialogDescriptionProps = DialogDescriptionProps;
 export const AlertDialogDescription = DialogDescription;
 
+export type AlertDialogFooterProps = DialogFooterProps;
+export const AlertDialogFooter = DialogFooter;
+
 export type AlertDialogCloseProps = DialogCloseProps;
 export const AlertDialogClose = DialogClose;
 
-export type AlertDialogContentProps = PrimitiveAlertDialogContentProps;
+export type AlertDialogSize = DialogSize;
+
+export type AlertDialogContentProps = PrimitiveAlertDialogContentProps & {
+  /** Alert dialogs default to `sm`; use `md` or `lg` for richer confirmations. */
+  size?: AlertDialogSize;
+};
 
 export const AlertDialogContent = React.forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  function AlertDialogContent({ className, ...props }, ref) {
+  function AlertDialogContent({ size = 'sm', className, ...props }, ref) {
     return (
       <PrimitiveAlertDialogContent
         ref={ref}
         className={cx('kavo-dialog-content', 'kavo-alert-dialog-content', className)}
+        data-size={size}
         {...props}
       />
     );
@@ -70,7 +87,9 @@ export const AlertDialog = {
   Backdrop: AlertDialogBackdrop,
   Viewport: AlertDialogViewport,
   Content: AlertDialogContent,
+  Header: AlertDialogHeader,
   Title: AlertDialogTitle,
   Description: AlertDialogDescription,
+  Footer: AlertDialogFooter,
   Close: AlertDialogClose,
 };
