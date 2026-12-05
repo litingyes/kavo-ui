@@ -97,6 +97,9 @@ jobs:
       - name: Check tarball resolution
         run: pnpm --dir examples/console run check:install
 
+      - name: Lint the consumer example
+        run: pnpm run lint:consumer
+
       - name: Typecheck and test the consumer app
         run: |
           pnpm --dir examples/console run typecheck

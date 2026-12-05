@@ -26,6 +26,7 @@ pnpm typecheck
 pnpm check
 pnpm check:fix
 pnpm lint
+pnpm lint:consumer                    # after examples/console setup; resolves packed tarballs
 pnpm format
 pnpm format:check
 pnpm staged
@@ -65,6 +66,7 @@ pnpm build
 pnpm pack:verify                      # packs 6 packages and checks exports/bin/files
 pnpm --dir examples/console run setup # writes tarball overrides and installs
 pnpm --dir examples/console run check:install
+pnpm lint:consumer                    # type-aware lint after the tarball install
 pnpm --dir examples/console run typecheck
 pnpm --dir examples/console run test
 pnpm --dir examples/console run build

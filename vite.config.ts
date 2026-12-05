@@ -64,6 +64,11 @@ export default defineConfig({
       '**/*.d.ts',
       'pnpm-lock.yaml',
       'packages/knowledge/schema/**',
+      // The standalone consumer example resolves @kavo-ui packages from packed
+      // tarballs that only the CI consumer job installs. Type-aware lint there
+      // would otherwise fail on unresolved imports; `pnpm lint:consumer` runs
+      // after that install instead.
+      'examples/console/**',
     ],
     jsPlugins: [{ name: 'landmines', specifier: '@interfere/landmines' }],
     rules: {

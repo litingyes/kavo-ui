@@ -25,6 +25,7 @@
     "check": "vp check",
     "check:fix": "vp check --fix",
     "lint": "vp lint",
+    "lint:consumer": "vp lint -c vite.consumer.lint.config.ts examples/console",
     "format": "vp fmt --write",
     "format:check": "vp fmt --check",
     "staged": "vp staged",
