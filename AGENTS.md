@@ -96,6 +96,10 @@ The example's `package.json` pins the package versions; bump both it and the tar
 - **Use tokens.** No raw colors, radii, shadows, or durations in component CSS when a token exists.
   `pnpm test` fails on raw values; use a documented waiver in `style-waivers.ts` instead of bypassing
   the check.
+- **Token aliases stay aliases.** Reuse a value with a DTCG reference (`{color.neutral.50}`), never a
+  copied literal; the build emits `var(--kavo-*)` so runtime overrides compose. Tailwind exposure is
+  declared with `$extensions.kavo.tailwind` on the token, not a code map. The pipeline decision is
+  ADR 0003 in `docs/architecture/token-pipeline.md`.
 - **Style hooks come from contracts.** Component CSS selects `kavo-*` classes emitted by the styled
   layer or `data-kavo-*` attributes from `packages/primitives/src/<id>/contract.ts`. Never style a
   class that no source file emits; the static style contract fails on orphans and unstyled hooks.

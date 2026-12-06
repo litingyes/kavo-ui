@@ -72,7 +72,7 @@ build-time tools and are no longer exported from the root entry, so that
 ## 4. Data flow
 
 ```text
-DTCG tokens ──build──> CSS variables / tokens.json / TS types / tailwind.css
+DTCG tokens ──build──> CSS variables (with references) / tokens.json / TS types / tailwind.css
 UI + Primitives source ──react-docgen-typescript──> generated API data
 manifest + guide + examples + API data ──knowledge build──> knowledge.json
 Base UI scenario ledger + Kavo manifest ──validate──> parity.json

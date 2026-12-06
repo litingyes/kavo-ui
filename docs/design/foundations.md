@@ -49,6 +49,17 @@ Components may only use semantic tokens and never reference primitive color scal
 - A subtree theme combined with a Portal is not supported yet; `portalContainer` will solve it
   later.
 
+### Token references
+
+- Semantic and component tokens reference primitives with DTCG aliases (`{color.neutral.50}`); the
+  three layers stay one source instead of copied literals.
+- The build emits a pure alias as `var(--kavo-*)`, so overriding a primitive propagates to every
+  token that references it. `dist/tokens.json` keeps the resolved `value` and adds `reference` /
+  `darkReference` metadata for tooling.
+- `light.css` and `dark.css` are theme overrides: load `tokens.css` first. Semantic tokens and
+  aliased component tokens are re-declared per theme; literal component tokens stay
+  theme-independent.
+
 ## 3. Typography
 
 - Geist Variable is recommended; the default token font stack includes Geist and falls back to
@@ -90,6 +101,8 @@ Components may only use semantic tokens and never reference primitive color scal
 - Component CSS uses logical properties (`padding-inline`, `inset-inline`) to support RTL.
 - Use native CSS Nesting; do not introduce SCSS.
 - Tailwind only emits an optional `@theme inline` adapter layer and is not a component dependency.
+  The adapter is generated from `$extensions.kavo.tailwind` on the tokens; do not keep a second
+  name map in code.
 
 ## 7. State contract
 
