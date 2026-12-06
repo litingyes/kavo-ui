@@ -58,7 +58,7 @@ export function buildTokenRecords(sources: TokenSources): TokenRecord {
       const definition: TokenDefinition = {
         type: token.type,
         cssVar: cssVarFor(token.path),
-        value: formatCssValue(token.type, token.resolved),
+        value: formatCssValue(token.type, token.resolved, token.path),
         layer,
       };
       if (token.description) definition.description = token.description;
@@ -77,7 +77,7 @@ export function buildTokenRecords(sources: TokenSources): TokenRecord {
     resolved.dark.map((token) => [
       token.path,
       {
-        value: formatCssValue(token.type, token.resolved),
+        value: formatCssValue(token.type, token.resolved, token.path),
         ...(token.reference ? { reference: token.reference } : {}),
       },
     ]),
