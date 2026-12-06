@@ -122,7 +122,8 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.xl}"
+      "$value": "{radius.xl}",
+      "$extensions": { "kavo": { "tailwind": "--radius-dialog" } }
     },
     "shadow": {
       "$type": "shadow",

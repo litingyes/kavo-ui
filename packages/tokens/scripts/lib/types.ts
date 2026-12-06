@@ -21,6 +21,8 @@ export interface TokenDefinition {
   reference?: string;
   /** Direct alias target in the dark theme. */
   darkReference?: string;
+  /** Tailwind `@theme` variables this token exposes. */
+  tailwind?: string[];
 }
 
 export type TokenRecord = Record<string, TokenDefinition>;

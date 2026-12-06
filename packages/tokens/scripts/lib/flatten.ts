@@ -3,9 +3,38 @@ export interface FlatToken {
   type: string;
   value: unknown;
   description?: string;
+  /** Tailwind `@theme` variables this token exposes, from `$extensions.kavo.tailwind`. */
+  tailwind?: string[];
 }
 
 type TokenNode = Record<string, unknown>;
+
+const tailwindVariablePattern = /^--(?:color|radius|font|shadow)-[a-z0-9-]+$/u;
+
+function readTailwindNames(node: TokenNode, path: string): string[] | undefined {
+  const extensions = node.$extensions;
+  if (!extensions || typeof extensions !== 'object' || Array.isArray(extensions)) return undefined;
+
+  const kavo = (extensions as Record<string, unknown>).kavo;
+  if (!kavo || typeof kavo !== 'object' || Array.isArray(kavo)) return undefined;
+
+  const raw = (kavo as Record<string, unknown>).tailwind;
+  if (raw === undefined) return undefined;
+
+  const list = typeof raw === 'string' ? [raw] : raw;
+  if (!Array.isArray(list) || list.length === 0) {
+    throw new Error(`Token "${path}" has an invalid $extensions.kavo.tailwind value.`);
+  }
+
+  const names: string[] = [];
+  for (const name of list) {
+    if (typeof name !== 'string' || !tailwindVariablePattern.test(name)) {
+      throw new Error(`Token "${path}" exposes an invalid Tailwind variable "${String(name)}".`);
+    }
+    names.push(name);
+  }
+  return names;
+}
 
 /**
  * Walk a DTCG token tree and return a flat, sorted list of tokens.
@@ -30,6 +59,8 @@ export function flattenTokens(tree: TokenNode, inheritedType?: string): FlatToke
       if (typeof node.$description === 'string') {
         token.description = node.$description;
       }
+      const tailwind = readTailwindNames(node, path);
+      if (tailwind) token.tailwind = tailwind;
       tokens.push(token);
       return;
     }

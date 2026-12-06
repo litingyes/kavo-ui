@@ -207,7 +207,8 @@
       "$value": "0.375rem"
     },
     "md": {
-      "$value": "0.5rem"
+      "$value": "0.5rem",
+      "$extensions": { "kavo": { "tailwind": "--radius-control" } }
     },
     "lg": {
       "$value": "0.75rem"
@@ -226,10 +227,12 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": "\"Geist Variable\", \"Geist\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+        "$value": "\"Geist Variable\", \"Geist\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+        "$extensions": { "kavo": { "tailwind": "--font-sans" } }
       },
       "mono": {
-        "$value": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace"
+        "$value": "\"Geist Mono Variable\", \"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+        "$extensions": { "kavo": { "tailwind": "--font-mono" } }
       }
     },
     "size": {
@@ -383,7 +386,8 @@
           "blur": "16px",
           "spread": "0"
         }
-      ]
+      ],
+      "$extensions": { "kavo": { "tailwind": "--shadow-overlay" } }
     }
   },
   "motion": {
