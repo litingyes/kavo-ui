@@ -2,13 +2,16 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildArtifacts } from './lib/format';
-import { loadTokenSources } from './lib/load';
+import { loadTokenSources, readJsonObject } from './lib/load';
 
 const packageDirectory = fileURLToPath(new URL('../', import.meta.url));
 const sourceDirectory = join(packageDirectory, 'tokens');
 const outputDirectory = join(packageDirectory, 'dist');
 
-const sources = loadTokenSources(sourceDirectory);
+const manifest = readJsonObject(join(packageDirectory, 'package.json'));
+const version = typeof manifest.version === 'string' ? manifest.version : '0.0.0';
+
+const sources = loadTokenSources(sourceDirectory, version);
 const artifacts = buildArtifacts(sources);
 
 await mkdir(outputDirectory, { recursive: true });

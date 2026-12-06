@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { TokenSources } from './format';
+import type { TokenSources } from './types';
 
 export function readJsonObject(path: string): Record<string, unknown> {
   const raw: unknown = JSON.parse(readFileSync(path, 'utf8'));
