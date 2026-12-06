@@ -2,6 +2,16 @@ import type { FlatToken } from './flatten';
 
 export interface ResolvedToken extends FlatToken {
   resolved: unknown;
+  /** Direct alias target when the value is a single DTCG reference. */
+  reference?: string;
+}
+
+const aliasPattern = /^\{([^}]+)\}$/u;
+
+/** Return the target path of a pure DTCG reference (`{color.neutral.50}`), if any. */
+export function referencePath(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  return aliasPattern.exec(value)?.[1];
 }
 
 export function createLookup(tokens: FlatToken[]): Map<string, FlatToken> {
@@ -22,13 +32,9 @@ export function resolveValue(
   stack: string[] = [],
 ): unknown {
   if (typeof value === 'string') {
-    const match = /^\{([^}]+)\}$/u.exec(value);
-    if (!match) return value;
+    const reference = referencePath(value);
+    if (!reference) return value;
 
-    const reference = match[1];
-    if (!reference) {
-      throw new Error(`Malformed token reference "${value}".`);
-    }
     if (stack.includes(reference)) {
       throw new Error(`Circular token reference: ${[...stack, reference].join(' -> ')}`);
     }
@@ -58,8 +64,12 @@ export function resolveTokens(
   tokens: FlatToken[],
   lookup: Map<string, FlatToken>,
 ): ResolvedToken[] {
-  return tokens.map((token) => ({
-    ...token,
-    resolved: resolveValue(token.value, lookup, [token.path]),
-  }));
+  return tokens.map((token) => {
+    const reference = referencePath(token.value);
+    return {
+      ...token,
+      resolved: resolveValue(token.value, lookup, [token.path]),
+      ...(reference ? { reference } : {}),
+    };
+  });
 }

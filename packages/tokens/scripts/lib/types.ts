@@ -17,6 +17,10 @@ export interface TokenDefinition {
   darkValue?: string;
   layer: TokenLayer;
   description?: string;
+  /** Direct alias target in the light theme. */
+  reference?: string;
+  /** Direct alias target in the dark theme. */
+  darkReference?: string;
 }
 
 export type TokenRecord = Record<string, TokenDefinition>;
